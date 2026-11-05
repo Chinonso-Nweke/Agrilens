@@ -15,6 +15,9 @@ function requireAuth(req, res, next) {
   if (!token) return res.status(401).json({ error: "Sign in required" });
   try {
     const payload = jwt.verify(token, process.env.JWT_SECRET);
+    // The account may be gone (e.g. database reset on a free host) while the token is still valid.
+    const exists = db.prepare("SELECT id FROM users WHERE id = ?").get(payload.id);
+    if (!exists) return res.status(401).json({ error: "Account not found, please sign in again" });
     req.userId = payload.id;
     next();
   } catch {
