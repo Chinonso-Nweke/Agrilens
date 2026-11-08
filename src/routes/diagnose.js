@@ -1,33 +1,27 @@
 const express = require("express");
 const multer = require("multer");
-const crypto = require("crypto");
-const fs = require("fs");
-const path = require("path");
 const Anthropic = require("@anthropic-ai/sdk");
-const db = require("../db");
+const { query } = require("../db");
 const { requireAuth } = require("../auth");
+const { wrap, toId } = require("../util");
+const { languagePrompt } = require("../languages");
+const { getForecast, weatherNote } = require("../weather");
 
 const router = express.Router();
 router.use(requireAuth);
 
-const uploadDir = path.join(__dirname, "..", "..", "uploads");
-fs.mkdirSync(uploadDir, { recursive: true });
+const ALLOWED = new Set(["image/jpeg", "image/png", "image/webp"]);
 
-const ALLOWED = {
-  "image/jpeg": ".jpg",
-  "image/png": ".png",
-  "image/webp": ".webp",
-};
-
+// Photos are kept in memory, then stored in the database.
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: uploadDir,
-    filename: (req, file, cb) =>
-      cb(null, crypto.randomBytes(16).toString("hex") + (ALLOWED[file.mimetype] || "")),
-  }),
+  storage: multer.memoryStorage(),
   limits: { fileSize: 8 * 1024 * 1024 },
   fileFilter: (req, file, cb) => {
-    if (!ALLOWED[file.mimetype]) return cb(new Error("Only JPG, PNG or WebP images are allowed"));
+    if (!ALLOWED.has(file.mimetype)) {
+      const err = new Error("Only JPG, PNG or WebP images are allowed");
+      err.status = 400;
+      return cb(err);
+    }
     cb(null, true);
   },
 });
@@ -37,6 +31,7 @@ Look at this photo of a crop leaf or plant and assess its health.
 
 Crop: {crop}{variety}
 Location: {location}
+{weather}
 
 Reply with ONLY a JSON object, no other text, using exactly these keys:
 {
@@ -51,7 +46,8 @@ Reply with ONLY a JSON object, no other text, using exactly these keys:
 Rules:
 - Prefer treatments that are affordable and available to small farmers; mention cultural practices before chemicals.
 - If the image is unclear, is not a plant, or you cannot tell, say so in the summary and set confidence to "low".
-- Never claim certainty. This is guidance, not a substitute for a local extension officer.`;
+- Never claim certainty. This is guidance, not a substitute for a local extension officer.
+- Language: write "summary", "treatment" and "prevention" in {language}, in simple words a farmer will understand. Keep the JSON keys, and the values of "confidence" and "severity", in English. Write "condition" in English and add its common local name in parentheses if you know one.`;
 
 function parseJson(text) {
   try {
@@ -71,103 +67,139 @@ function asText(v) {
   return Array.isArray(v) ? v.map((s) => `- ${s}`).join("\n") : v ? String(v) : null;
 }
 
-function getOwnedCrop(cropId, userId) {
-  return db
-    .prepare(
-      `SELECT c.*, f.location AS farm_location
-       FROM crops c JOIN farms f ON f.id = c.farm_id
-       WHERE c.id = ? AND f.user_id = ?`
-    )
-    .get(cropId, userId);
+async function ownedCrop(cropId, userId) {
+  const id = toId(cropId);
+  if (!id) return null;
+  const rows = await query(
+    `SELECT c.*, f.location AS farm_location, f.latitude, f.longitude
+     FROM crops c JOIN farms f ON f.id = c.farm_id
+     WHERE c.id = $1 AND f.user_id = $2`,
+    [id, userId]
+  );
+  return rows[0] || null;
 }
 
-router.post("/crops/:cropId/diagnose", upload.single("photo"), async (req, res) => {
-  const crop = getOwnedCrop(req.params.cropId, req.userId);
-  if (!crop) {
-    if (req.file) fs.unlink(req.file.path, () => {});
-    return res.status(404).json({ error: "Crop not found" });
-  }
-  if (!req.file) return res.status(400).json({ error: "Attach a leaf photo in the 'photo' field" });
-  if (!process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY === "your-api-key-here") {
-    fs.unlink(req.file.path, () => {});
-    return res.status(500).json({ error: "Server is missing ANTHROPIC_API_KEY" });
-  }
+router.post(
+  "/crops/:cropId/diagnose",
+  upload.single("photo"),
+  wrap(async (req, res) => {
+    const crop = await ownedCrop(req.params.cropId, req.userId);
+    if (!crop) return res.status(404).json({ error: "Crop not found" });
+    if (!req.file) {
+      return res.status(400).json({ error: "Attach a leaf photo in the 'photo' field" });
+    }
+    if (!process.env.ANTHROPIC_API_KEY || process.env.ANTHROPIC_API_KEY === "your-api-key-here") {
+      console.error("Diagnosis failed: ANTHROPIC_API_KEY is not set");
+      return res.status(500).json({ error: "Server is missing ANTHROPIC_API_KEY" });
+    }
 
-  try {
-    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
-    const data = fs.readFileSync(req.file.path).toString("base64");
-    const prompt = PROMPT.replace("{crop}", crop.name)
-      .replace("{variety}", crop.variety ? ` (${crop.variety})` : "")
-      .replace("{location}", crop.farm_location || "Nigeria");
+    try {
+      const users = await query("SELECT language FROM users WHERE id = $1", [req.userId]);
+      const language = users[0] ? users[0].language : "en";
 
-    const response = await client.messages.create({
-      model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
-      max_tokens: 1024,
-      messages: [
-        {
-          role: "user",
-          content: [
-            { type: "image", source: { type: "base64", media_type: req.file.mimetype, data } },
-            { type: "text", text: prompt },
-          ],
-        },
-      ],
-    });
+      // Recent weather helps the model, but the check still works without it.
+      let weather = "";
+      if (crop.latitude != null) {
+        try {
+          weather = weatherNote(await getForecast(crop.latitude, crop.longitude));
+        } catch {
+          weather = "";
+        }
+      }
 
-    const raw = response.content.filter((b) => b.type === "text").map((b) => b.text).join("");
-    const result = parseJson(raw);
-    if (!result) throw new Error("Could not read the model's answer");
+      const prompt = PROMPT.replace("{crop}", crop.name)
+        .replace("{variety}", crop.variety ? ` (${crop.variety})` : "")
+        .replace("{location}", crop.farm_location || "Nigeria")
+        .replace("{weather}", weather)
+        .replace("{language}", languagePrompt(language));
 
-    const info = db
-      .prepare(
+      const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+      const response = await client.messages.create({
+        model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
+        max_tokens: 1500,
+        messages: [
+          {
+            role: "user",
+            content: [
+              {
+                type: "image",
+                source: {
+                  type: "base64",
+                  media_type: req.file.mimetype,
+                  data: req.file.buffer.toString("base64"),
+                },
+              },
+              { type: "text", text: prompt },
+            ],
+          },
+        ],
+      });
+
+      const raw = response.content.filter((b) => b.type === "text").map((b) => b.text).join("");
+      const result = parseJson(raw);
+      if (!result) throw new Error("Could not read the model's answer");
+
+      const rows = await query(
         `INSERT INTO diagnoses
-         (crop_id, image_path, condition, confidence, severity, summary, treatment, prevention, raw_response)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
-      )
-      .run(
-        crop.id,
-        req.file.filename,
-        result.condition || "Unknown",
-        result.confidence || "low",
-        result.severity || "none",
-        result.summary || null,
-        asText(result.treatment),
-        asText(result.prevention),
-        raw
+           (crop_id, image, image_type, condition_name, confidence, severity, summary, treatment, prevention, language)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+         RETURNING id, crop_id, condition_name AS condition, confidence, severity, summary,
+                   treatment, prevention, language, created_at`,
+        [
+          crop.id,
+          req.file.buffer,
+          req.file.mimetype,
+          result.condition || "Unknown",
+          result.confidence || "low",
+          result.severity || "none",
+          result.summary || null,
+          asText(result.treatment),
+          asText(result.prevention),
+          language,
+        ]
       );
-    const diagnosis = db.prepare("SELECT * FROM diagnoses WHERE id = ?").get(info.lastInsertRowid);
-    res.status(201).json({ diagnosis });
-  } catch (err) {
-    fs.unlink(req.file.path, () => {});
-    console.error("Diagnosis failed:", err.message);
-    res.status(502).json({ error: "Diagnosis failed, please try again" });
-  }
-});
+      res.status(201).json({ diagnosis: rows[0] });
+    } catch (err) {
+      console.error("Diagnosis failed:", err.message);
+      res.status(502).json({ error: "Diagnosis failed, please try again" });
+    }
+  })
+);
 
-router.get("/crops/:cropId/diagnoses", (req, res) => {
-  const crop = getOwnedCrop(req.params.cropId, req.userId);
-  if (!crop) return res.status(404).json({ error: "Crop not found" });
-  const diagnoses = db
-    .prepare(
-      `SELECT id, crop_id, condition, confidence, severity, summary, treatment, prevention, created_at
-       FROM diagnoses WHERE crop_id = ? ORDER BY created_at DESC`
-    )
-    .all(crop.id);
-  res.json({ crop, diagnoses });
-});
+router.get(
+  "/crops/:cropId/diagnoses",
+  wrap(async (req, res) => {
+    const crop = await ownedCrop(req.params.cropId, req.userId);
+    if (!crop) return res.status(404).json({ error: "Crop not found" });
+    const diagnoses = await query(
+      `SELECT id, crop_id, condition_name AS condition, confidence, severity, summary,
+              treatment, prevention, language, created_at
+       FROM diagnoses WHERE crop_id = $1 ORDER BY created_at DESC`,
+      [crop.id]
+    );
+    res.json({ crop, diagnoses });
+  })
+);
 
-// Photos are served only to the owner.
-router.get("/diagnoses/:id/image", (req, res) => {
-  const row = db
-    .prepare(
-      `SELECT d.image_path FROM diagnoses d
-       JOIN crops c ON c.id = d.crop_id
-       JOIN farms f ON f.id = c.farm_id
-       WHERE d.id = ? AND f.user_id = ?`
-    )
-    .get(req.params.id, req.userId);
-  if (!row) return res.status(404).json({ error: "Image not found" });
-  res.sendFile(path.join(uploadDir, row.image_path));
-});
+// Photos are served only to their owner.
+router.get(
+  "/diagnoses/:id/image",
+  wrap(async (req, res) => {
+    const id = toId(req.params.id);
+    const rows = id
+      ? await query(
+          `SELECT d.image, d.image_type FROM diagnoses d
+           JOIN crops c ON c.id = d.crop_id
+           JOIN farms f ON f.id = c.farm_id
+           WHERE d.id = $1 AND f.user_id = $2`,
+          [id, req.userId]
+        )
+      : [];
+    if (!rows.length) return res.status(404).json({ error: "Image not found" });
+    res.set("Content-Type", rows[0].image_type);
+    res.set("Cache-Control", "private, max-age=86400");
+    res.send(rows[0].image);
+  })
+);
 
 module.exports = router;

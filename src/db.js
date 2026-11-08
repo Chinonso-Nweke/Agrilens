@@ -1,56 +1,87 @@
-const Database = require("better-sqlite3");
-const fs = require("fs");
-const path = require("path");
+const { Pool } = require("pg");
 
-const dataDir = path.join(__dirname, "..", "data");
-fs.mkdirSync(dataDir, { recursive: true });
+function buildConfig() {
+  const raw = process.env.DATABASE_URL;
+  if (!raw) return null;
+  const url = new URL(raw);
+  const isLocal = ["localhost", "127.0.0.1", "::1"].includes(url.hostname);
+  // We set SSL ourselves below, so remove the URL options that would override it.
+  url.searchParams.delete("sslmode");
+  url.searchParams.delete("channel_binding");
+  return {
+    connectionString: url.toString(),
+    // Hosted databases (Neon, Supabase) need SSL. The connection is still encrypted.
+    ssl: isLocal ? false : { rejectUnauthorized: false },
+    max: 5,
+  };
+}
 
-const db = new Database(path.join(dataDir, "agrilens.db"));
-db.pragma("journal_mode = WAL");
-db.pragma("foreign_keys = ON");
+const config = buildConfig();
+const pool = config ? new Pool(config) : null;
+if (pool) {
+  pool.on("error", (err) => console.error("Database connection error:", err.message));
+}
 
-db.exec(`
+function query(text, params) {
+  if (!pool) throw new Error("DATABASE_URL is not set");
+  return pool.query(text, params).then((r) => r.rows);
+}
+
+const SCHEMA = `
   CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id SERIAL PRIMARY KEY,
     name TEXT NOT NULL,
     email TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    language TEXT NOT NULL DEFAULT 'en',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   );
 
   CREATE TABLE IF NOT EXISTS farms (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id SERIAL PRIMARY KEY,
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     name TEXT NOT NULL,
     location TEXT,
-    size_hectares REAL,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    latitude DOUBLE PRECISION,
+    longitude DOUBLE PRECISION,
+    size_hectares DOUBLE PRECISION,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   );
 
   CREATE TABLE IF NOT EXISTS crops (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id SERIAL PRIMARY KEY,
     farm_id INTEGER NOT NULL REFERENCES farms(id) ON DELETE CASCADE,
     name TEXT NOT NULL,
     variety TEXT,
     planted_on TEXT,
     expected_harvest TEXT,
     notes TEXT,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   );
 
   CREATE TABLE IF NOT EXISTS diagnoses (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    id SERIAL PRIMARY KEY,
     crop_id INTEGER NOT NULL REFERENCES crops(id) ON DELETE CASCADE,
-    image_path TEXT NOT NULL,
-    condition TEXT,
+    image BYTEA NOT NULL,
+    image_type TEXT NOT NULL,
+    condition_name TEXT,
     confidence TEXT,
     severity TEXT,
     summary TEXT,
     treatment TEXT,
     prevention TEXT,
-    raw_response TEXT,
-    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    language TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   );
-`);
 
-module.exports = db;
+  CREATE INDEX IF NOT EXISTS idx_farms_user ON farms(user_id);
+  CREATE INDEX IF NOT EXISTS idx_crops_farm ON crops(farm_id);
+  CREATE INDEX IF NOT EXISTS idx_diagnoses_crop ON diagnoses(crop_id);
+`;
+
+async function init() {
+  if (!pool) throw new Error("DATABASE_URL is not set");
+  await pool.query(SCHEMA);
+}
+
+module.exports = { query, init };

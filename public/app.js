@@ -6,6 +6,13 @@
     authMode: "login",
   };
 
+  const LANGUAGES = { en: "English", pcm: "Pidgin", ig: "Igbo", ha: "Hausa", yo: "Yoruba" };
+  const currentLanguage = () => LANGUAGES[state.user?.language] || "English";
+  const languageOptions = (selected) =>
+    Object.entries(LANGUAGES)
+      .map(([code, label]) => `<option value="${code}"${code === (selected || "en") ? " selected" : ""}>${label}</option>`)
+      .join("");
+
   // ---------- helpers ----------
   const esc = (v) =>
     String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -63,7 +70,10 @@
         <header class="bar">
           <a class="brand" href="#/">Agri<span>Lens</span></a>
           <div class="who">
-            <span>${esc(state.user?.name || "")}</span>
+            <label class="lang"><span class="sr">Language for results</span>
+              <select id="lang">${languageOptions(state.user?.language)}</select>
+            </label>
+            <span class="username">${esc(state.user?.name || "")}</span>
             <button class="linkish" id="signout">Sign out</button>
           </div>
         </header>
@@ -75,6 +85,22 @@
   function bindShell() {
     const b = document.getElementById("signout");
     if (b) b.onclick = signOut;
+    const sel = document.getElementById("lang");
+    if (sel) {
+      sel.onchange = async () => {
+        const language = sel.value;
+        try {
+          await api("/auth/language", { method: "PATCH", body: { language } });
+          state.user = { ...state.user, language };
+          localStorage.setItem("agrilens_user", JSON.stringify(state.user));
+          const note = document.getElementById("langnote");
+          if (note) note.textContent = currentLanguage();
+        } catch (err) {
+          sel.value = state.user?.language || "en";
+          alert(err.message);
+        }
+      };
+    }
   }
 
   function showError(container, message) {
@@ -106,6 +132,7 @@
               <label class="field">Password${login ? "" : "<small>At least 8 characters</small>"}
                 <input name="password" type="password" autocomplete="${login ? "current-password" : "new-password"}" required>
               </label>
+              ${login ? "" : `<label class="field">Language for results<select name="language">${languageOptions("en")}</select></label>`}
               <button class="btn" type="submit">${login ? "Sign in" : "Create account"}</button>
             </form>
             <p class="switch">${login ? "New here?" : "Already have an account?"}
@@ -163,7 +190,7 @@
             <form class="stack" id="farmform">
               <label class="field">Farm name<input name="name" required></label>
               <div class="row2">
-                <label class="field">Location<input name="location" placeholder="Town or LGA"></label>
+                <label class="field">Location<small>Town and country, like Enugu, Nigeria. Used for weather alerts.</small><input name="location" placeholder="Enugu, Nigeria"></label>
                 <label class="field">Size (hectares)<input name="size_hectares" type="number" step="0.01" min="0"></label>
               </div>
               <button class="btn" type="submit">Save farm</button>
@@ -201,6 +228,7 @@
           <div><h2>${esc(farm.name)}</h2><p class="sub">${esc(farm.location || "No location")}${farm.size_hectares ? " · " + esc(farm.size_hectares) + " ha" : ""}</p></div>
           <button class="btn ghost small" id="delfarm">Delete farm</button>
         </div>
+        <div id="weather"></div>
         ${
           crops.length
             ? `<ul class="list">${crops
@@ -234,6 +262,7 @@
       );
       bindShell();
 
+      loadWeather(id);
       document.getElementById("delfarm").onclick = async () => {
         if (!confirm(`Delete ${farm.name} and all its crops and checks?`)) return;
         await api(`/farms/${id}`, { method: "DELETE" });
@@ -318,7 +347,7 @@
           </label>
           <button class="btn lime" type="submit" id="scanbtn" disabled>Check this leaf</button>
         </form>
-        <p class="note">AgriLens gives guidance, not a lab result. For severe or spreading damage, show the plant to your local extension officer.</p>
+        <p class="note">Results are written in <span id="langnote">${esc(currentLanguage())}</span>. Change this at the top of the page. AgriLens gives guidance, not a lab result. For severe or spreading damage, show the plant to your local extension officer.</p>
 
         <h2 style="margin-top:34px;font-size:1.3rem">Past checks</h2>
         <div class="history" id="history">
@@ -341,9 +370,19 @@
       const btn = document.getElementById("scanbtn");
       const form = document.getElementById("scanform");
 
-      photo.onchange = () => {
-        const file = photo.files[0];
+      let chosen = null; // the compressed photo that will be uploaded
+      photo.onchange = async () => {
+        const picked = photo.files[0];
         finder.querySelector("img.preview")?.remove();
+        chosen = null;
+        let file = null;
+        if (picked) {
+          btn.disabled = true;
+          btn.textContent = "Preparing photo…";
+          file = await compressImage(picked);
+          chosen = file;
+          btn.textContent = "Check this leaf";
+        }
         if (!file) {
           finder.classList.remove("has-photo");
           hint.style.display = "";
@@ -362,14 +401,14 @@
 
       form.onsubmit = async (e) => {
         e.preventDefault();
-        if (!photo.files[0]) return;
+        if (!chosen) return;
         showError(form, "");
         btn.disabled = true;
         btn.textContent = "Examining leaf…";
         finder.classList.add("scanning");
         try {
           const fd = new FormData();
-          fd.append("photo", photo.files[0]);
+          fd.append("photo", chosen, chosen.name || "leaf.jpg");
           await api(`/crops/${id}/diagnose`, { method: "POST", body: fd });
           viewCrop(id);
         } catch (err) {
@@ -382,6 +421,89 @@
     } catch (err) {
       app.innerHTML = shell(`<div class="msg err">${esc(err.message)}</div>`, `<a href="#/">Farms</a>`);
       bindShell();
+    }
+  }
+
+  // ---------- photo compression ----------
+  async function loadBitmap(file) {
+    if (window.createImageBitmap) {
+      try {
+        return await createImageBitmap(file, { imageOrientation: "from-image" });
+      } catch {
+        /* fall through to the <img> route */
+      }
+    }
+    const url = URL.createObjectURL(file);
+    try {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      return img;
+    } finally {
+      setTimeout(() => URL.revokeObjectURL(url), 10000);
+    }
+  }
+
+  // Shrinks a photo to at most 1280px on its longest side as a JPEG. Falls back to the original.
+  async function compressImage(file, maxSide = 1280, quality = 0.82) {
+    try {
+      const bitmap = await loadBitmap(file);
+      const w0 = bitmap.width;
+      const h0 = bitmap.height;
+      const scale = Math.min(1, maxSide / Math.max(w0, h0));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(w0 * scale);
+      canvas.height = Math.round(h0 * scale);
+      canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      if (bitmap.close) bitmap.close();
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+      if (!blob) return file;
+      const allowed = ["image/jpeg", "image/png", "image/webp"].includes(file.type);
+      if (allowed && blob.size >= file.size) return file;
+      return new File([blob], "leaf.jpg", { type: "image/jpeg" });
+    } catch {
+      return file;
+    }
+  }
+
+  // ---------- weather alerts ----------
+  const weekday = (date) =>
+    new Date(date + "T12:00:00").toLocaleDateString(undefined, { weekday: "short" });
+
+  async function loadWeather(farmId) {
+    const box = document.getElementById("weather");
+    if (!box) return;
+    box.innerHTML = `<section class="weather"><h3>Weather alerts</h3><p class="note">Checking the weather…</p></section>`;
+    try {
+      const w = await api(`/farms/${farmId}/weather`);
+      const target = document.getElementById("weather");
+      if (!target) return; // the person has moved to another page
+      if (!w.available) {
+        target.innerHTML = `<section class="weather"><h3>Weather alerts</h3><p class="note">${esc(w.reason)}</p></section>`;
+        return;
+      }
+      const chip = { high: ["severe", "Act now"], watch: ["moderate", "Watch"], ok: ["none", "All clear"] };
+      target.innerHTML = `
+        <section class="weather" aria-label="Weather alerts">
+          <h3>Weather alerts</h3>
+          <ul class="alerts">${w.alerts
+            .map((a) => {
+              const [cls, label] = chip[a.level] || chip.ok;
+              return `<li class="alert"><span class="chip ${cls}">${label}</span>
+                <strong>${esc(a.title)}</strong><span class="advice">${esc(a.advice)}</span></li>`;
+            })
+            .join("")}</ul>
+          <div class="forecast" role="list" aria-label="Five day forecast">${w.days
+            .map(
+              (d) => `<div class="fday" role="listitem"><b>${weekday(d.date)}</b>
+                <span>${d.tmax}°/${d.tmin}°</span><span>${d.rain} mm</span><span>${d.humidity}%</span></div>`
+            )
+            .join("")}</div>
+          <p class="note">Each day shows high/low temperature, rain and humidity for the next 5 days. Alerts are guidance only and are shown in English.</p>
+        </section>`;
+    } catch {
+      const target = document.getElementById("weather");
+      if (target) target.innerHTML = "";
     }
   }
 
