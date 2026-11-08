@@ -32,6 +32,7 @@ Look at this photo of a crop leaf or plant and assess its health.
 Crop: {crop}{variety}
 Location: {location}
 {weather}
+{previous}
 
 Reply with ONLY a JSON object, no other text, using exactly these keys:
 {
@@ -40,14 +41,17 @@ Reply with ONLY a JSON object, no other text, using exactly these keys:
   "severity": "none" | "mild" | "moderate" | "severe",
   "summary": "2-3 plain-language sentences on what you see and why you think so",
   "treatment": ["practical step 1", "practical step 2"],
-  "prevention": ["prevention tip 1", "prevention tip 2"]
+  "prevention": ["prevention tip 1", "prevention tip 2"],
+  "progress": "improving" | "same" | "worse" | null,
+  "progress_note": "one sentence comparing the new photo with the previous one, or null"
 }
 
 Rules:
 - Prefer treatments that are affordable and available to small farmers; mention cultural practices before chemicals.
 - If the image is unclear, is not a plant, or you cannot tell, say so in the summary and set confidence to "low".
 - Never claim certainty. This is guidance, not a substitute for a local extension officer.
-- Language: write "summary", "treatment" and "prevention" in {language}, in simple words a farmer will understand. Keep the JSON keys, and the values of "confidence" and "severity", in English. Write "condition" in English and add its common local name in parentheses if you know one.`;
+- If no previous photo is mentioned above, set "progress" and "progress_note" to null.
+- Language: write "summary", "treatment", "prevention" and "progress_note" in {language}, in simple words a farmer will understand. Keep the JSON keys, and the values of "confidence", "severity" and "progress", in English. Write "condition" in English and add its common local name in parentheses if you know one.`;
 
 function parseJson(text) {
   try {
@@ -107,44 +111,73 @@ router.post(
         }
       }
 
-      const prompt = PROMPT.replace("{crop}", crop.name)
-        .replace("{variety}", crop.variety ? ` (${crop.variety})` : "")
-        .replace("{location}", crop.farm_location || "Nigeria")
-        .replace("{weather}", weather)
-        .replace("{language}", languagePrompt(language));
+      // The latest earlier check (within 60 days) lets the model judge progress.
+      const prevRows = await query(
+        `SELECT condition_name, severity, image, image_type, created_at
+         FROM diagnoses
+         WHERE crop_id = $1 AND created_at > now() - interval '60 days'
+         ORDER BY created_at DESC LIMIT 1`,
+        [crop.id]
+      );
+      const prev = prevRows[0] || null;
+      const prevDays = prev
+        ? Math.max(0, Math.floor((Date.now() - new Date(prev.created_at).getTime()) / 86400000))
+        : 0;
+      const previousNote = prev
+        ? `Previous check, ${prevDays} day(s) ago: ${prev.condition_name}, severity ${prev.severity}. ` +
+          "The previous photo is shown first, then the new photo. Compare them and report whether the plant is improving, the same, or getting worse."
+        : "";
+
+      // Function replacers keep "$" in user text from being treated as a pattern.
+      const prompt = PROMPT.replace("{crop}", () => crop.name)
+        .replace("{variety}", () => (crop.variety ? ` (${crop.variety})` : ""))
+        .replace("{location}", () => crop.farm_location || "Nigeria")
+        .replace("{weather}", () => weather)
+        .replace("{previous}", () => previousNote)
+        .replace("{language}", () => languagePrompt(language));
+
+      const content = [];
+      if (prev) {
+        content.push({ type: "text", text: `Previous photo, taken ${prevDays} day(s) ago:` });
+        content.push({
+          type: "image",
+          source: { type: "base64", media_type: prev.image_type, data: prev.image.toString("base64") },
+        });
+        content.push({ type: "text", text: "New photo:" });
+      }
+      content.push({
+        type: "image",
+        source: {
+          type: "base64",
+          media_type: req.file.mimetype,
+          data: req.file.buffer.toString("base64"),
+        },
+      });
+      content.push({ type: "text", text: prompt });
 
       const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
       const response = await client.messages.create({
         model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
         max_tokens: 1500,
-        messages: [
-          {
-            role: "user",
-            content: [
-              {
-                type: "image",
-                source: {
-                  type: "base64",
-                  media_type: req.file.mimetype,
-                  data: req.file.buffer.toString("base64"),
-                },
-              },
-              { type: "text", text: prompt },
-            ],
-          },
-        ],
+        messages: [{ role: "user", content }],
       });
 
       const raw = response.content.filter((b) => b.type === "text").map((b) => b.text).join("");
       const result = parseJson(raw);
       if (!result) throw new Error("Could not read the model's answer");
 
+      const progress =
+        prev && ["improving", "same", "worse"].includes(result.progress) ? result.progress : null;
+      const progressNote =
+        progress && result.progress_note ? String(result.progress_note).slice(0, 300) : null;
+
       const rows = await query(
         `INSERT INTO diagnoses
-           (crop_id, image, image_type, condition_name, confidence, severity, summary, treatment, prevention, language)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)
+           (crop_id, image, image_type, condition_name, confidence, severity, summary, treatment,
+            prevention, language, progress, progress_note)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)
          RETURNING id, crop_id, condition_name AS condition, confidence, severity, summary,
-                   treatment, prevention, language, created_at`,
+                   treatment, prevention, language, progress, progress_note, created_at`,
         [
           crop.id,
           req.file.buffer,
@@ -156,6 +189,8 @@ router.post(
           asText(result.treatment),
           asText(result.prevention),
           language,
+          progress,
+          progressNote,
         ]
       );
       res.status(201).json({ diagnosis: rows[0] });
@@ -173,7 +208,7 @@ router.get(
     if (!crop) return res.status(404).json({ error: "Crop not found" });
     const diagnoses = await query(
       `SELECT id, crop_id, condition_name AS condition, confidence, severity, summary,
-              treatment, prevention, language, created_at
+              treatment, prevention, language, progress, progress_note, created_at
        FROM diagnoses WHERE crop_id = $1 ORDER BY created_at DESC`,
       [crop.id]
     );

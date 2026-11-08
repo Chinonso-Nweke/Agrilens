@@ -112,7 +112,12 @@ router.get(
     const farm = await ownedFarm(req.params.farmId, req.userId);
     if (!farm) return res.status(404).json({ error: "Farm not found" });
     const crops = await query(
-      `SELECT c.*, (SELECT COUNT(*)::int FROM diagnoses d WHERE d.crop_id = c.id) AS diagnosis_count
+      `SELECT c.*,
+         (SELECT COUNT(*)::int FROM diagnoses d WHERE d.crop_id = c.id) AS diagnosis_count,
+         (SELECT d.created_at FROM diagnoses d WHERE d.crop_id = c.id ORDER BY d.created_at DESC LIMIT 1) AS last_check_at,
+         (SELECT d.severity FROM diagnoses d WHERE d.crop_id = c.id ORDER BY d.created_at DESC LIMIT 1) AS last_severity,
+         (SELECT COALESCE(SUM(e.amount), 0) FROM expenses e WHERE e.crop_id = c.id)::float8 AS spent,
+         (SELECT COALESCE(SUM(h.revenue), 0) FROM harvests h WHERE h.crop_id = c.id)::float8 AS revenue
        FROM crops c WHERE c.farm_id = $1 ORDER BY c.created_at DESC`,
       [farm.id]
     );

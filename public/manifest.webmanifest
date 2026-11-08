@@ -1,0 +1,15 @@
+{
+  "name": "AgriLens",
+  "short_name": "AgriLens",
+  "description": "Check crop leaves for disease, track costs and harvests, and get weather alerts for your farm.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#E9EFDF",
+  "theme_color": "#14261C",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

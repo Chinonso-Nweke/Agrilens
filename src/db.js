@@ -74,6 +74,32 @@ const SCHEMA = `
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   );
 
+  ALTER TABLE diagnoses ADD COLUMN IF NOT EXISTS progress TEXT;
+  ALTER TABLE diagnoses ADD COLUMN IF NOT EXISTS progress_note TEXT;
+
+  CREATE TABLE IF NOT EXISTS expenses (
+    id SERIAL PRIMARY KEY,
+    crop_id INTEGER NOT NULL REFERENCES crops(id) ON DELETE CASCADE,
+    category TEXT NOT NULL,
+    amount DOUBLE PRECISION NOT NULL,
+    note TEXT,
+    spent_on TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  );
+
+  CREATE TABLE IF NOT EXISTS harvests (
+    id SERIAL PRIMARY KEY,
+    crop_id INTEGER NOT NULL REFERENCES crops(id) ON DELETE CASCADE,
+    quantity DOUBLE PRECISION NOT NULL,
+    unit TEXT NOT NULL,
+    revenue DOUBLE PRECISION NOT NULL DEFAULT 0,
+    note TEXT,
+    harvested_on TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_expenses_crop ON expenses(crop_id);
+  CREATE INDEX IF NOT EXISTS idx_harvests_crop ON harvests(crop_id);
   CREATE INDEX IF NOT EXISTS idx_farms_user ON farms(user_id);
   CREATE INDEX IF NOT EXISTS idx_crops_farm ON crops(farm_id);
   CREATE INDEX IF NOT EXISTS idx_diagnoses_crop ON diagnoses(crop_id);

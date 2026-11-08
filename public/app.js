@@ -7,6 +7,30 @@
   };
 
   const LANGUAGES = { en: "English", pcm: "Pidgin", ig: "Igbo", ha: "Hausa", yo: "Yoruba" };
+  const naira = (n) =>
+    new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(n || 0);
+
+  // A plant that was not healthy at its last check should be looked at again after a week.
+  const RECHECK_DAYS = 7;
+  const daysSince = (iso) => Math.floor((Date.now() - new Date(iso).getTime()) / 86400000);
+  const recheckDue = (c) =>
+    Boolean(c.last_severity && c.last_severity !== "none" && c.last_check_at) &&
+    daysSince(c.last_check_at) >= RECHECK_DAYS;
+
+  // Install-to-home-screen prompt (Chrome on Android and desktop).
+  let installPrompt = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    installPrompt = e;
+    const b = document.getElementById("install");
+    if (b) b.hidden = false;
+  });
+  window.addEventListener("appinstalled", () => {
+    installPrompt = null;
+    const b = document.getElementById("install");
+    if (b) b.hidden = true;
+  });
+
   const currentLanguage = () => LANGUAGES[state.user?.language] || "English";
   const languageOptions = (selected) =>
     Object.entries(LANGUAGES)
@@ -31,7 +55,12 @@
       headers["Content-Type"] = "application/json";
       body = JSON.stringify(body);
     }
-    const res = await fetch("/api" + path, { ...opts, headers, body });
+    let res;
+    try {
+      res = await fetch("/api" + path, { ...opts, headers, body });
+    } catch {
+      throw new Error("No internet connection. Check your data or Wi-Fi and try again.");
+    }
     if (res.status === 401 && state.token) {
       signOut();
       throw new Error("Please sign in again");
@@ -77,6 +106,7 @@
             <button class="linkish" id="signout">Sign out</button>
           </div>
         </header>
+        <div class="installrow"><button class="btn ghost small" id="install" hidden>Install AgriLens on this device</button></div>
         ${crumbs ? `<nav class="crumbs">${crumbs}</nav>` : ""}
         ${inner}
       </div>`;
@@ -85,6 +115,17 @@
   function bindShell() {
     const b = document.getElementById("signout");
     if (b) b.onclick = signOut;
+    const inst = document.getElementById("install");
+    if (inst) {
+      inst.hidden = !installPrompt;
+      inst.onclick = async () => {
+        if (!installPrompt) return;
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        inst.hidden = true;
+      };
+    }
     const sel = document.getElementById("lang");
     if (sel) {
       sel.onchange = async () => {
@@ -222,10 +263,16 @@
       const [{ farms }, { crops }] = await Promise.all([api("/farms"), api(`/farms/${id}/crops`)]);
       const farm = farms.find((f) => String(f.id) === String(id));
       if (!farm) throw new Error("Farm not found");
+      const farmSpent = crops.reduce((s, c) => s + (c.spent || 0), 0);
+      const farmRevenue = crops.reduce((s, c) => s + (c.revenue || 0), 0);
+      const farmMoney =
+        farmSpent || farmRevenue
+          ? ` · ${farmRevenue - farmSpent >= 0 ? "Profit" : "Loss"} ${naira(Math.abs(farmRevenue - farmSpent))}`
+          : "";
       app.innerHTML = shell(
         `
         <div class="head">
-          <div><h2>${esc(farm.name)}</h2><p class="sub">${esc(farm.location || "No location")}${farm.size_hectares ? " · " + esc(farm.size_hectares) + " ha" : ""}</p></div>
+          <div><h2>${esc(farm.name)}</h2><p class="sub">${esc(farm.location || "No location")}${farm.size_hectares ? " · " + esc(farm.size_hectares) + " ha" : ""}${farmMoney}</p></div>
           <button class="btn ghost small" id="delfarm">Delete farm</button>
         </div>
         <div id="weather"></div>
@@ -235,8 +282,9 @@
                 .map(
                   (c) => `<li><a class="item" href="#/crop/${c.id}">
                     <div><h3>${esc(c.name)}${c.variety ? " (" + esc(c.variety) + ")" : ""}</h3>
-                    <div class="meta">${c.planted_on ? "Planted " + esc(fmtDate(c.planted_on)) + " · " : ""}${c.diagnosis_count} check${c.diagnosis_count === 1 ? "" : "s"}</div></div>
-                    <span class="go">Check a leaf</span></a></li>`
+                    <div class="meta">${c.planted_on ? "Planted " + esc(fmtDate(c.planted_on)) + " · " : ""}${c.diagnosis_count} check${c.diagnosis_count === 1 ? "" : "s"}${c.spent || c.revenue ? " · " + (c.revenue - c.spent >= 0 ? "Profit " : "Loss ") + naira(Math.abs(c.revenue - c.spent)) : ""}</div>
+                    ${recheckDue(c) ? `<span class="chip moderate">Re-check due</span>` : ""}</div>
+                    <span class="go">Open</span></a></li>`
                 )
                 .join("")}</ul>`
             : `<div class="empty"><strong>No crops on this farm</strong>Add a crop to start checking leaves.</div>`
@@ -285,25 +333,51 @@
     }
   }
 
-  function diagnosisCard(d) {
+  // Banner shown at the top of a crop: prompts a follow-up check for plants that were unwell.
+  function recheckBanner(latest) {
+    if (!latest || !latest.severity || latest.severity === "none") return "";
+    const days = daysSince(latest.created_at);
+    const left = RECHECK_DAYS - days;
+    if (left <= 0) {
+      return `<div class="banner due" role="status"><strong>Time to re-check</strong>
+        It has been ${days} day${days === 1 ? "" : "s"} since the last check (${esc(latest.condition)}).
+        Take a new photo to see if the plant is improving.</div>`;
+    }
+    return `<div class="banner" role="status"><strong>Re-check in ${left} day${left === 1 ? "" : "s"}</strong>
+      The last check found ${esc(latest.condition)}. A photo in a week shows whether the treatment is working.</div>`;
+  }
+
+  function diagnosisCard(d, prev) {
     const treat = listItems(d.treatment);
     const prevent = listItems(d.prevention);
     const sev = ["none", "mild", "moderate", "severe"].includes(d.severity) ? d.severity : "none";
     const sevLabel = { none: "No damage", mild: "Mild", moderate: "Moderate", severe: "Severe" }[sev];
+    const progress = { improving: ["none", "Improving"], same: ["mild", "No change"], worse: ["severe", "Getting worse"] }[d.progress];
+    const compare = Boolean(progress && prev);
     return `
       <article class="diag" data-id="${d.id}">
-        <div class="top">
-          <img class="thumb" alt="Leaf photo from this check" data-img="${d.id}">
+        <div class="top${compare ? " solo" : ""}">
+          ${compare ? "" : `<img class="thumb" alt="Leaf photo from this check" data-img="${d.id}">`}
           <div>
             <h3>${esc(d.condition)}</h3>
             <div class="chips">
               <span class="chip ${sev}">${sevLabel}</span>
+              ${progress ? `<span class="chip ${progress[0]}">${progress[1]}</span>` : ""}
               <span class="chip conf">${esc(d.confidence || "low")} confidence</span>
             </div>
             <p class="when" style="margin-top:8px">${esc(fmtDate(d.created_at))}</p>
           </div>
         </div>
         <div class="body">
+          ${
+            compare
+              ? `<div class="compare">
+                  <figure><img alt="Previous photo" data-img="${prev.id}"><figcaption>Before, ${esc(fmtDate(prev.created_at))}</figcaption></figure>
+                  <figure><img alt="Latest photo" data-img="${d.id}"><figcaption>Now, ${esc(fmtDate(d.created_at))}</figcaption></figure>
+                </div>`
+              : ""
+          }
+          ${d.progress_note ? `<p class="progress">${esc(d.progress_note)}</p>` : ""}
           ${d.summary ? `<p>${esc(d.summary)}</p>` : ""}
           ${treat.length ? `<div><h4>What to do</h4><ul>${treat.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
           ${prevent.length ? `<div><h4>How to prevent it</h4><ul>${prevent.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
@@ -338,6 +412,7 @@
           <button class="btn ghost small" id="delcrop">Delete crop</button>
         </div>
         ${crop.notes ? `<p class="note" style="margin:-6px 0 14px">${esc(crop.notes)}</p>` : ""}
+        ${recheckBanner(diagnoses[0])}
 
         <form id="scanform">
           <label class="finder" id="finder">
@@ -349,14 +424,17 @@
         </form>
         <p class="note">Results are written in <span id="langnote">${esc(currentLanguage())}</span>. Change this at the top of the page. AgriLens gives guidance, not a lab result. For severe or spreading damage, show the plant to your local extension officer.</p>
 
+        <div id="ledger"></div>
+
         <h2 style="margin-top:34px;font-size:1.3rem">Past checks</h2>
         <div class="history" id="history">
-          ${diagnoses.length ? diagnoses.map(diagnosisCard).join("") : `<div class="empty"><strong>No checks yet</strong>Your first result will show up here.</div>`}
+          ${diagnoses.length ? diagnoses.map((d, i) => diagnosisCard(d, diagnoses[i + 1])).join("") : `<div class="empty"><strong>No checks yet</strong>Your first result will show up here.</div>`}
         </div>`,
         `<a href="#/">Farms</a> / <a href="#/farm/${crop.farm_id}">Back to farm</a> / ${esc(crop.name)}`
       );
       bindShell();
       loadImages(document.getElementById("history"));
+      renderLedger(id);
 
       document.getElementById("delcrop").onclick = async () => {
         if (!confirm(`Delete ${crop.name} and its checks?`)) return;
@@ -422,6 +500,125 @@
       app.innerHTML = shell(`<div class="msg err">${esc(err.message)}</div>`, `<a href="#/">Farms</a>`);
       bindShell();
     }
+  }
+
+  // ---------- costs and harvest ledger ----------
+  async function renderLedger(cropId) {
+    const box = document.getElementById("ledger");
+    if (!box) return;
+    let lb;
+    try {
+      lb = await api(`/crops/${cropId}/logbook`);
+    } catch (err) {
+      box.innerHTML = `<div class="msg err">${esc(err.message)}</div>`;
+      return;
+    }
+    if (!document.getElementById("ledger")) return; // the person has moved to another page
+
+    const t = lb.totals;
+    const maxCat = Math.max(1, ...lb.byCategory.map((c) => c.total));
+    const today = new Date().toLocaleDateString("en-CA");
+    const entries = [
+      ...lb.expenses.map((e) => ({ kind: "cost", id: e.id, date: e.spent_on, title: e.category, detail: e.note, amount: -e.amount })),
+      ...lb.harvests.map((h) => ({ kind: "harvest", id: h.id, date: h.harvested_on, title: `Harvest: ${h.quantity} ${h.unit}`, detail: h.note, amount: h.revenue })),
+    ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id));
+
+    box.innerHTML = `
+      <section class="ledger" aria-label="Costs and harvest">
+        <h2>Costs and harvest</h2>
+        <div class="tiles">
+          <div class="tile"><span>Spent</span><b>${naira(t.spent)}</b></div>
+          <div class="tile"><span>Sales</span><b>${naira(t.revenue)}</b></div>
+          <div class="tile ${t.profit >= 0 ? "gain" : "loss"}"><span>${t.profit >= 0 ? "Profit" : "Loss"}</span><b>${naira(Math.abs(t.profit))}</b></div>
+        </div>
+        ${lb.harvestTotals.length ? `<p class="note" style="margin:0">Harvested: ${lb.harvestTotals.map((h) => `${h.total} ${esc(h.unit)}`).join(", ")}</p>` : ""}
+        ${
+          lb.byCategory.length
+            ? `<div class="cats" role="list" aria-label="Spending by category">${lb.byCategory
+                .map(
+                  (c) => `<div class="cat" role="listitem"><span>${esc(c.category)}</span>
+                    <span class="track"><span class="fill" style="width:${Math.max(3, Math.round((c.total / maxCat) * 100))}%"></span></span>
+                    <b>${naira(c.total)}</b></div>`
+                )
+                .join("")}</div>`
+            : ""
+        }
+        <details class="addbox">
+          <summary>Add a cost</summary>
+          <div class="panel">
+            <form class="stack" id="expform">
+              <div class="row2">
+                <label class="field">What for<select name="category">${lb.categories.map((c) => `<option>${esc(c)}</option>`).join("")}</select></label>
+                <label class="field">Amount (₦)<input name="amount" type="number" inputmode="decimal" min="0" step="any" required></label>
+              </div>
+              <div class="row2">
+                <label class="field">Date<input name="spent_on" type="date" value="${today}"></label>
+                <label class="field">Note<input name="note" placeholder="Optional"></label>
+              </div>
+              <button class="btn" type="submit">Save cost</button>
+            </form>
+          </div>
+        </details>
+        <details class="addbox">
+          <summary>Record a harvest or sale</summary>
+          <div class="panel">
+            <form class="stack" id="harvform">
+              <div class="row2">
+                <label class="field">Amount harvested<input name="quantity" type="number" inputmode="decimal" min="0" step="any" required></label>
+                <label class="field">Unit<select name="unit">${lb.units.map((u) => `<option>${esc(u)}</option>`).join("")}</select></label>
+              </div>
+              <div class="row2">
+                <label class="field">Money from sales (₦)<input name="revenue" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
+                <label class="field">Date<input name="harvested_on" type="date" value="${today}"></label>
+              </div>
+              <label class="field">Note<input name="note" placeholder="Optional, such as who bought it"></label>
+              <button class="btn" type="submit">Save harvest</button>
+            </form>
+          </div>
+        </details>
+        ${
+          entries.length
+            ? `<ul class="list entries">${entries
+                .map(
+                  (e) => `<li class="entry">
+                    <div><strong>${esc(e.title)}</strong>
+                      <div class="meta">${esc(fmtDate(e.date))}${e.detail ? " · " + esc(e.detail) : ""}</div></div>
+                    <div class="amt ${e.amount < 0 ? "out" : "in"}">${e.amount < 0 ? "−" : "+"}${naira(Math.abs(e.amount))}
+                      <button class="linkish del" data-kind="${e.kind}" data-id="${e.id}" aria-label="Delete this entry">Delete</button></div>
+                  </li>`
+                )
+                .join("")}</ul>`
+            : `<div class="empty"><strong>Nothing recorded yet</strong>Add what you spend and what you harvest to see your profit.</div>`
+        }
+      </section>`;
+
+    const submit = (formId, path) => {
+      const form = box.querySelector(formId);
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        showError(form, "");
+        try {
+          await api(`/crops/${cropId}/${path}`, { method: "POST", body: Object.fromEntries(new FormData(form)) });
+          renderLedger(cropId);
+        } catch (err) {
+          showError(form, err.message);
+        }
+      };
+    };
+    submit("#expform", "expenses");
+    submit("#harvform", "harvests");
+
+    box.querySelectorAll("button.del").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm("Delete this entry?")) return;
+        try {
+          await api(`/${btn.dataset.kind === "cost" ? "expenses" : "harvests"}/${btn.dataset.id}`, { method: "DELETE" });
+          renderLedger(cropId);
+        } catch (err) {
+          alert(err.message);
+        }
+      };
+    });
   }
 
   // ---------- photo compression ----------
@@ -519,4 +716,11 @@
 
   window.addEventListener("hashchange", render);
   render();
+
+  // Makes the app installable and keeps its pages available offline.
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
 })();

@@ -13,6 +13,7 @@ const { init } = require("./db");
 const { router: authRouter } = require("./auth");
 const farmsRouter = require("./routes/farms");
 const diagnoseRouter = require("./routes/diagnose");
+const logbookRouter = require("./routes/logbook");
 
 const app = express();
 app.use(express.json());
@@ -21,6 +22,7 @@ app.use(express.static(path.join(__dirname, "..", "public")));
 app.use("/api/auth", authRouter);
 app.use("/api", farmsRouter);
 app.use("/api", diagnoseRouter);
+app.use("/api", logbookRouter);
 
 app.get("/api/health", (req, res) => res.json({ ok: true }));
 

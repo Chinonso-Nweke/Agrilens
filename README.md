@@ -7,6 +7,10 @@ Crop disease advisor with a farm and crop logbook. A farmer photographs a leaf, 
 - Results in English, Nigerian Pidgin, Igbo, Hausa or Yoruba
 - Weather-based disease alerts for each farm (fungal risk, heavy rain, heat, dry spells)
 - Farm and crop logbook with a history of past checks
+- Costs and harvest ledger per crop: spending by category, sales and profit (or loss), shown on the farm page too
+- Follow-up checks: the new photo is compared with the previous one and marked improving, no change or getting worse, with a before/after view
+- Re-check reminders for plants that were unwell at their last check
+- Installable on a phone (PWA); the app opens offline and says clearly when data needs a connection
 - Photos are compressed on the phone before upload to save mobile data
 - Data and photos are stored in Postgres, so nothing is lost when the app redeploys
 
@@ -61,6 +65,11 @@ All routes except `/api/auth/*` need `Authorization: Bearer <token>`.
 | POST | `/api/crops/:cropId/diagnose` | Upload `photo` (multipart), get a diagnosis |
 | GET | `/api/crops/:cropId/diagnoses` | Diagnosis history for a crop |
 | GET | `/api/diagnoses/:id/image` | The stored photo (owner only) |
+| GET | `/api/crops/:cropId/logbook` | Costs, harvests, totals and spending by category |
+| POST | `/api/crops/:cropId/expenses` | Add a cost (`category`, `amount`, optional `note`, `spent_on`) |
+| DELETE | `/api/expenses/:id` | Delete a cost |
+| POST | `/api/crops/:cropId/harvests` | Record a harvest (`quantity`, `unit`, optional `revenue`, `note`, `harvested_on`) |
+| DELETE | `/api/harvests/:id` | Delete a harvest |
 
 ## Project layout
 
@@ -71,14 +80,20 @@ src/auth.js            register, login, language, JWT middleware
 src/languages.js       supported result languages
 src/weather.js         Open-Meteo calls and disease-risk rules
 src/routes/farms.js    farms, crops, weather alerts
-src/routes/diagnose.js photo upload and AI diagnosis
+src/routes/diagnose.js photo upload, AI diagnosis and progress comparison
+src/routes/logbook.js  costs and harvests
 public/                frontend (index.html, app.js, styles.css)
+public/sw.js           service worker (offline app shell; never caches /api data)
+public/manifest.webmanifest and public/icons/   installable app files
 ```
+
+## Install it on a phone
+
+Open the live site in Chrome on Android and use the **Install AgriLens** button, or the browser menu's **Add to Home screen**. On iPhone, open it in Safari, tap Share, then **Add to Home Screen**.
 
 ## Ideas to extend it
 
-- Follow-up reminders to re-check a plant after 7 days
-- Costs, inputs and harvest tracking with profit per season
-- Installable offline-friendly PWA
+- Ask-about-this-crop chat that knows the logbook, past checks and weather
+- Cost-aware treatment advice with naira prices
 - Market price tracker
 - Extension officer view
