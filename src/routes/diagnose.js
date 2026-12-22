@@ -158,7 +158,7 @@ router.post(
       const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
       const response = await client.messages.create({
         model: process.env.ANTHROPIC_MODEL || "claude-sonnet-5-5",
-        max_tokens: 1500,
+        max_tokens: 4000,
         messages: [{ role: "user", content }],
       });
 
