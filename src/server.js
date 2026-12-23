@@ -40,8 +40,28 @@ app.use((err, req, res, next) => {
 });
 
 const port = process.env.PORT || 3000;
+// Render's free plan sleeps after 15 minutes without inbound traffic.
+// When running on Render, visit our own public health page every
+// 10 minutes so the service stays awake (GitHub's scheduled ping is
+// kept as a backup, but GitHub runs it only a few times a day).
+function startKeepAwake() {
+  const base = process.env.RENDER_EXTERNAL_URL;
+  if (!base) return;
+  const ping = () =>
+    fetch(`${base}/api/health`, { signal: AbortSignal.timeout(30000) }).catch((err) =>
+      console.warn("Keep-awake ping failed:", err.message)
+    );
+  setTimeout(ping, 60 * 1000);
+  setInterval(ping, 10 * 60 * 1000);
+}
+
 init()
-  .then(() => app.listen(port, () => console.log(`AgriLens running on http://localhost:${port}`)))
+  .then(() =>
+    app.listen(port, () => {
+      console.log(`AgriLens running on http://localhost:${port}`);
+      startKeepAwake();
+    })
+  )
   .catch((err) => {
     console.error("Could not connect to the database:", err.message);
     process.exit(1);
