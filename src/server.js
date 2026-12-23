@@ -19,12 +19,13 @@ const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "..", "public")));
 
+// Health page comes before the /api routers, which all require sign-in
+app.get("/api/health", (req, res) => res.json({ ok: true }));
+
 app.use("/api/auth", authRouter);
 app.use("/api", farmsRouter);
 app.use("/api", diagnoseRouter);
 app.use("/api", logbookRouter);
-
-app.get("/api/health", (req, res) => res.json({ ok: true }));
 
 // Error handler (covers upload errors such as oversized files)
 app.use((err, req, res, next) => {
