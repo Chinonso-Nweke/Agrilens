@@ -1,0 +1,19 @@
+# Keeps the free Render service awake by visiting its health page
+# every 10 minutes (Render's free plan sleeps after 15 idle minutes).
+name: Keep Agrilens awake
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping health page
+        run: |
+          curl --fail --silent --show-error \
+            --max-time 90 --retry 3 --retry-delay 20 --retry-all-errors \
+            https://agrilens-9i4m.onrender.com/api/health
