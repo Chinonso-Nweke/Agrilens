@@ -7,6 +7,7 @@ if ! grep -q "android.permission.CAMERA" "$MANIFEST"; then
 fi
 RES=android/app/src/main/res
 # Use our own icon for every density (drop Capacitor's adaptive icon so the plain icon is used everywhere).
+if command -v convert >/dev/null 2>&1; then
 rm -rf "$RES"/mipmap-anydpi-v26 || true
 for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
   d="${pair%%:*}"; px="${pair##*:}"
@@ -15,6 +16,9 @@ for pair in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
     convert ../public/icons/icon-512.png -resize "${px}x${px}" "$RES/mipmap-$d/$n.png"
   done
 done
+else
+  echo "ImageMagick not found: keeping the default app icon"
+fi
 
 # Sign every build with the same key, so a new APK installs over the old one without uninstalling first.
 # This is a sideload key kept in the repo on purpose. It is NOT for the Play Store.
