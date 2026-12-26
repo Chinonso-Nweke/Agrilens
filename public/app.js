@@ -41,6 +41,57 @@
       .map(([code, label]) => `<option value="${code}"${code === (selected || "en") ? " selected" : ""}>${label}</option>`)
       .join("");
 
+  // ---------- theme: auto (follows the phone), light or dark ----------
+  const ICONS = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    auto: '<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+    jobs: '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+    late: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    crops: '<path d="M7 20h10"/><path d="M12 20v-9"/><path d="M12 11C12 7 9 5 5 5c0 4 2 6 7 6z"/><path d="M12 13c0-3 2-5 6-5 0 4-2 6-6 6z"/>',
+    profit: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+  };
+  const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+  const THEMES = ["auto", "light", "dark"];
+  const THEME_NAMES = { auto: "Automatic", light: "Light", dark: "Dark" };
+  const getTheme = () => {
+    try {
+      const t = localStorage.getItem("agrilens_theme");
+      return THEMES.includes(t) ? t : "auto";
+    } catch {
+      return "auto";
+    }
+  };
+  function applyTheme(t) {
+    const root = document.documentElement;
+    if (t === "auto") delete root.dataset.theme;
+    else root.dataset.theme = t;
+    const dark = t === "dark" || (t === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+    const meta = document.getElementById("themecolor");
+    if (meta) meta.setAttribute("content", dark ? "#0D1611" : "#E9EFDF");
+    document.querySelectorAll("[data-themebtn]").forEach((b) => {
+      b.innerHTML = icon(t === "dark" ? "moon" : t === "light" ? "sun" : "auto");
+      b.setAttribute("aria-label", `Theme: ${THEME_NAMES[t]}. Tap to change.`);
+      b.title = `Theme: ${THEME_NAMES[t]}`;
+    });
+  }
+  const themeButton = () => `<button class="themebtn" type="button" data-themebtn></button>`;
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest && e.target.closest("[data-themebtn]");
+    if (!btn) return;
+    const next = THEMES[(THEMES.indexOf(getTheme()) + 1) % THEMES.length];
+    try { localStorage.setItem("agrilens_theme", next); } catch {}
+    applyTheme(next);
+    toast("Theme: " + THEME_NAMES[next]);
+  });
+  // Theme buttons are drawn with every screen, so fill each new one in as it appears.
+  new MutationObserver(() => {
+    if (document.querySelector("[data-themebtn]:empty")) applyTheme(getTheme());
+  }).observe(app, { childList: true, subtree: true });
+  if (window.matchMedia) {
+    matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { if (getTheme() === "auto") applyTheme("auto"); });
+  }
+
   // ---------- helpers ----------
   const esc = (v) =>
     String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -127,6 +178,7 @@
         <header class="bar">
           <a class="brand" href="#/">Agri<span>Lens</span></a>
           <div class="who">
+            ${themeButton()}
             <label class="lang"><span class="sr">Language for results</span>
               <select id="lang">${languageOptions(state.user?.language)}</select>
             </label>
@@ -320,13 +372,22 @@
     const profit = t.profit;
     return `
       <section class="today" aria-label="Today">
-        <p class="eyebrow">${esc(new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }))}</p>
-        <h2>${hello}, ${esc((state.user?.name || "").split(" ")[0] || "farmer")}</h2>
-        <div class="tiles">
-          <div class="tile"><b>${t.open_tasks}</b><span>open job${t.open_tasks === 1 ? "" : "s"}</span></div>
-          <div class="tile${t.overdue ? " warn" : ""}"><b>${t.overdue}</b><span>late</span></div>
-          <div class="tile"><b>${t.crops}</b><span>crop${t.crops === 1 ? "" : "s"} on ${t.farms} farm${t.farms === 1 ? "" : "s"}</span></div>
-          <div class="tile${profit < 0 ? " warn" : ""}"><b>${profit < 0 ? "-" : ""}₦${short(Math.abs(profit))}</b><span>${profit < 0 ? "loss" : "profit"} so far</span></div>
+        <div class="hero">
+          <p class="eyebrow">${esc(new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }))}</p>
+          <h2>${hello}, ${esc((state.user?.name || "").split(" ")[0] || "farmer")}</h2>
+          <p class="hero-line">${
+            d.tasks.length
+              ? `${d.tasks.length} job${d.tasks.length === 1 ? "" : "s"} to do today${attention.length ? ` and ${attention.length} thing${attention.length === 1 ? "" : "s"} to watch` : ""}.`
+              : attention.length
+              ? `${attention.length} thing${attention.length === 1 ? "" : "s"} to watch on your farms.`
+              : "All clear. Nothing is due today."
+          }</p>
+          <div class="tiles">
+            <div class="tile"><span class="ti"><b>${t.open_tasks}</b>${icon("jobs")}</span><span>open job${t.open_tasks === 1 ? "" : "s"}</span></div>
+            <div class="tile${t.overdue ? " warn" : ""}"><span class="ti"><b>${t.overdue}</b>${icon("late")}</span><span>late</span></div>
+            <div class="tile"><span class="ti"><b>${t.crops}</b>${icon("crops")}</span><span>crop${t.crops === 1 ? "" : "s"} on ${t.farms} farm${t.farms === 1 ? "" : "s"}</span></div>
+            <div class="tile${profit < 0 ? " warn" : ""}"><span class="ti"><b>${profit < 0 ? "-" : ""}₦${short(Math.abs(profit))}</b>${icon("profit")}</span><span>${profit < 0 ? "loss" : "profit"} so far</span></div>
+          </div>
         </div>
         ${attention.length ? `<h3 class="sec">Needs your attention</h3><ul class="attn">${attention.join("")}</ul>` : ""}
         <h3 class="sec">Jobs for today</h3>
@@ -368,6 +429,8 @@
     try {
       const d = await api("/dashboard?today=" + localISO());
       if (!d.totals.farms) { box.innerHTML = ""; return; }
+      box.classList.toggle("fresh", !box.dataset.loaded); // charts animate only the first time
+      box.dataset.loaded = "1";
       box.innerHTML = dashboardHtml(d);
       bindTasks(box, () => loadDashboard(box));
     } catch (err) {
@@ -380,6 +443,7 @@
     const login = state.authMode === "login";
     app.innerHTML = `
       <div class="wrap">
+        <div class="authbar"><a class="brand" href="#/">Agri<span>Lens</span></a>${themeButton()}</div>
         <div class="auth">
           <div class="pitch">
             <h1>Know what is wrong with your crop before it spreads.</h1>
@@ -438,7 +502,7 @@
           farms.length
             ? `<ul class="list">${farms
                 .map(
-                  (f) => `<li><a class="item" href="#/farm/${f.id}">
+                  (f) => `<li><a class="item farm" href="#/farm/${f.id}">
                     <div><h3>${esc(f.name)}</h3>
                     <div class="meta">${esc(f.location || "No location")}${f.size_hectares ? " · " + esc(f.size_hectares) + " ha" : ""} · ${f.crop_count} crop${f.crop_count === 1 ? "" : "s"}</div></div>
                     <span class="go">Open</span></a></li>`

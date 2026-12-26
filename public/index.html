@@ -3,7 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#14261C">
+  <meta name="theme-color" content="#E9EFDF" id="themecolor">
+  <script>
+    // Apply the saved theme before the page paints, so there is no flash.
+    try {
+      var t = localStorage.getItem("agrilens_theme");
+      if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      var dark = t === "dark" || (t !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+      document.getElementById("themecolor").setAttribute("content", dark ? "#0D1611" : "#E9EFDF");
+    } catch (e) {}
+  </script>
   <meta name="description" content="Check crop leaves for disease, track costs and harvests, and get weather alerts for your farm.">
   <title>AgriLens</title>
   <link rel="manifest" href="/manifest.webmanifest">

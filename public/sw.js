@@ -1,6 +1,6 @@
 // AgriLens service worker: keeps the app shell available offline.
 // Farm data and photos (/api/*) are never cached, because they are private.
-const CACHE = "agrilens-shell-v6";
+const CACHE = "agrilens-shell-v7";
 const SHELL = [
   "/",
   "/styles.css",
