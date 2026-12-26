@@ -194,8 +194,8 @@
           </div>
         </header>
         <div class="installrow"><button class="btn ghost small" id="install" hidden>Install AgriLens on this device</button>${
-          !IS_NATIVE && /Android/i.test(navigator.userAgent)
-            ? ` <a class="btn ghost small" href="${APK_URL}">Download the Android app</a>`
+          !IS_NATIVE && /Android/i.test(navigator.userAgent) && !apkDone()
+            ? ` <a class="btn ghost small" id="apklink" href="${APK_URL}">Download the Android app</a>`
             : ""
         }</div>
         ${crumbs ? `<nav class="crumbs">${crumbs}</nav>` : ""}
@@ -203,7 +203,17 @@
       </div>`;
   }
 
+  // Once the person has tapped the download link (or installed the PWA), stop offering it.
+  function apkDone() {
+    try { return localStorage.getItem("agrilens_apk") === "1" || matchMedia("(display-mode: standalone)").matches; } catch { return false; }
+  }
+
   function bindShell() {
+    const apk = document.getElementById("apklink");
+    if (apk) apk.addEventListener("click", () => {
+      try { localStorage.setItem("agrilens_apk", "1"); } catch {}
+      setTimeout(() => apk.remove(), 800);
+    });
     const b = document.getElementById("signout");
     if (b) b.onclick = signOut;
     const inst = document.getElementById("install");
