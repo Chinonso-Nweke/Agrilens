@@ -205,6 +205,11 @@
 
   // Once the person has tapped the download link (or installed the PWA), stop offering it.
   function apkDone() {
+    // Inside the Android app's WebView (Capacitor), whatever way it loads the screens.
+    const cap = window.Capacitor;
+    if (cap && ((cap.isNativePlatform && cap.isNativePlatform()) || (cap.getPlatform && cap.getPlatform() !== "web"))) return true;
+    if (/; wv\)|\bwv\b/.test(navigator.userAgent)) return true;
+    if (location.hostname === "localhost" && location.protocol === "https:") return true;
     try { return localStorage.getItem("agrilens_apk") === "1" || matchMedia("(display-mode: standalone)").matches; } catch { return false; }
   }
 
