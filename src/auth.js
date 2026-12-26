@@ -1,11 +1,32 @@
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
+const crypto = require("crypto");
 const { query } = require("./db");
 const { wrap } = require("./util");
 const { isValidLanguage } = require("./languages");
 
 const router = express.Router();
+
+// Recovery codes: 16 characters from an alphabet without look-alikes (about 80 bits), shown as XXXX-XXXX-XXXX-XXXX.
+const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+function newRecoveryCode() {
+  let raw = "";
+  for (let i = 0; i < 16; i++) raw += CODE_ALPHABET[crypto.randomInt(CODE_ALPHABET.length)];
+  return raw.match(/.{4}/g).join("-");
+}
+function normaliseCode(code) {
+  return String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+// Stores a fresh code (only its hash) and returns the readable code to show once.
+async function issueRecoveryCode(userId) {
+  const code = newRecoveryCode();
+  const hash = await bcrypt.hash(normaliseCode(code), 10);
+  await query("UPDATE users SET recovery_hash = $1 WHERE id = $2", [hash, userId]);
+  return code;
+}
+// Used to keep the "wrong email or code" answer the same speed whether or not the account exists.
+const DUMMY_HASH = bcrypt.hashSync("not-a-real-code", 10);
 
 function sign(user) {
   return jwt.sign({ id: user.id }, process.env.JWT_SECRET, { expiresIn: "7d" });
@@ -59,7 +80,8 @@ router.post(
       throw err;
     }
     const user = rows[0];
-    res.status(201).json({ token: sign(user), user });
+    const recovery_code = await issueRecoveryCode(user.id);
+    res.status(201).json({ token: sign(user), user, recovery_code });
   })
 );
 
@@ -82,11 +104,50 @@ router.post(
   })
 );
 
+// Forgot password: email + recovery code + new password. The code works once, then a new one is issued.
+router.post(
+  "/reset",
+  wrap(async (req, res) => {
+    const { email, code, password } = req.body || {};
+    if (!email || !code || !password) {
+      return res.status(400).json({ error: "Email, recovery code and a new password are required" });
+    }
+    if (String(password).length < 8) {
+      return res.status(400).json({ error: "Password must be at least 8 characters" });
+    }
+    const rows = await query("SELECT * FROM users WHERE email = $1", [String(email).trim().toLowerCase()]);
+    const row = rows[0];
+    const ok = await bcrypt.compare(normaliseCode(code), (row && row.recovery_hash) || DUMMY_HASH);
+    if (!row || !row.recovery_hash || !ok) {
+      return res.status(401).json({ error: "That email and recovery code do not match" });
+    }
+    const hash = await bcrypt.hash(String(password), 10);
+    await query("UPDATE users SET password_hash = $1 WHERE id = $2", [hash, row.id]);
+    const recovery_code = await issueRecoveryCode(row.id);
+    const user = { id: row.id, name: row.name, email: row.email, language: row.language, share_signals: row.share_signals };
+    res.json({ token: sign(user), user, recovery_code });
+  })
+);
+
+// Make a new recovery code (the old one stops working). Needs the current password.
+router.post(
+  "/recovery-code",
+  requireAuth,
+  wrap(async (req, res) => {
+    const { password } = req.body || {};
+    const rows = await query("SELECT password_hash FROM users WHERE id = $1", [req.userId]);
+    if (!password || !rows[0] || !(await bcrypt.compare(String(password), rows[0].password_hash))) {
+      return res.status(401).json({ error: "Wrong password" });
+    }
+    res.json({ recovery_code: await issueRecoveryCode(req.userId) });
+  })
+);
+
 router.get(
   "/me",
   requireAuth,
   wrap(async (req, res) => {
-    const rows = await query("SELECT id, name, email, language, share_signals FROM users WHERE id = $1", [
+    const rows = await query("SELECT id, name, email, language, share_signals, (recovery_hash IS NOT NULL) AS has_recovery FROM users WHERE id = $1", [
       req.userId,
     ]);
     if (!rows.length) return res.status(404).json({ error: "User not found" });

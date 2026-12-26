@@ -1,6 +1,6 @@
 {
   "name": "agrilens",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Crop disease advisor with a farm and crop logbook",
   "main": "src/server.js",
   "scripts": {

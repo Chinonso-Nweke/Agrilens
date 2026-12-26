@@ -1,0 +1,455 @@
+0|Taal van de resultaten
+1|Uitloggen
+2|AgriLens op dit apparaat installeren
+3|De Android-app downloaden
+4|Voeg kosten en oogsten toe in het logboek van een gewas en je geld van de afgelopen 6 maanden verschijnt hier.
+5|Uitgegeven
+6|Verdiend
+7|Je bladcontroles van de afgelopen 8 weken verschijnen hier, verdeeld naar hoe ernstig elke bevinding was.
+8|Gezond
+9|Licht
+10|Matig
+11|Ernstig
+12|Open ze hieronder en vink ze af als ze klaar zijn.
+13|Vraagt je aandacht
+14|Klussen voor vandaag
+15|Niets te doen. Klussen uit je behandelplannen verschijnen hier als ze aan de beurt zijn.
+16|Binnenkort
+17|Geld en gezondheid van het gewas
+18|Geld erin en eruit, laatste 6 maanden
+19|Waar het geld naartoe ging
+20|Winst per gewas
+21|Bladcontroles, laatste 8 weken
+22|Geen groepen ziektemeldingen in de buurt van dit landbouwbedrijf in de afgelopen 3 weken.
+23|Gemeld bij jou in de buurt
+24|Anonieme meldingen van andere boeren in de afgelopen 3 weken.
+25|Weet wat er mis is met je gewas voordat het zich verspreidt.
+26|Fotografeer een blad, krijg de waarschijnlijke oorzaak en wat je eraan kunt doen, en houd alles bij voor elk veld.
+27|Je naam
+28|E-mail
+29|Minimaal 8 tekens
+30|Wachtwoord vergeten?
+31|Wachtwoord vergeten?
+32|Gebruik de herstelcode die je kreeg toen je je account maakte, of de laatste die je maakte onder
+33|Privacy en gegevens
+34|Herstelcode
+35|Ziet eruit als ABCD-EFGH-JKLM-NPQR. Hoofdletters en streepjes maken niet uit.
+36|Nieuw wachtwoord
+37|Wachtwoord opnieuw instellen
+38|Terug naar inloggen
+39|Bewaar deze code goed.
+40|Je herstelcode
+41|Kopiëren
+42|Downloaden
+43|Ik heb mijn herstelcode op een veilige plek bewaard
+44|Doorgaan
+45|Je bedrijven laden…
+46|Je bedrijven
+47|Kies een bedrijf om de gewassen te zien.
+48|Openen
+49|Nog geen bedrijven
+50|Voeg hieronder je eerste bedrijf toe en daarna de gewassen die je erop verbouwt.
+51|Een bedrijf toevoegen
+52|Naam van het bedrijf
+53|Locatie
+54|Plaats en land, bijvoorbeeld Enugu, Nigeria. Wordt gebruikt voor weerswaarschuwingen.
+55|Grootte (hectare)
+56|Bedrijf opslaan
+57|Je bedrijven, kosten, oogsten en bladfoto's worden in je account bewaard. Foto's worden ook naar een AI-dienst gestuurd voor elke diagnose. Je kunt je gegevens op elk moment downloaden of je account verwijderen.
+58|Mijn ziektecontroles anoniem delen met boeren in de buurt
+59|Alleen de naam van de ziekte, het gewas en een ruwe afstand worden gebruikt, en alleen als minstens 2 verschillende boeren hetzelfde melden. Je naam en bedrijf worden nooit getoond.
+60|Mijn gegevens downloaden
+61|Mijn account verwijderen
+62|Dit verwijdert alles en kan niet ongedaan worden gemaakt. Vul je wachtwoord in om te bevestigen.
+63|Account en alle gegevens verwijderen
+64|Laden…
+65|Bedrijfsdossier
+66|Bedrijf verwijderen
+67|Opnieuw controleren
+68|Geen gewassen op dit bedrijf
+69|Voeg een gewas toe om bladeren te controleren.
+70|Een gewas toevoegen
+71|Gewas
+72|Variëteit
+73|Geplant op
+74|Gebruikt voor de gewaskalender
+75|Verwachte oogst
+76|Notities
+77|Gewas opslaan
+78|Bedrijven
+79|Tijd om opnieuw te controleren
+80|Kan zich verspreiden
+81|Het kan ook zijn:
+82|Wat te doen
+83|Hoe je het voorkomt
+84|Delen via WhatsApp
+85|Gewas verwijderen
+86|Een bladfoto toevoegen
+87|Vul het beeld met één aangetast blad in goed licht.
+88|Dit blad controleren
+89|Resultaten worden getoond in:
+90|. Je kunt dit bovenaan de pagina wijzigen. AgriLens geeft advies, geen laboratoriumuitslag. Laat de plant bij ernstige of zich verspreidende schade zien aan je plaatselijke landbouwadviseur.
+91|Eerdere controles
+92|Nog geen controles
+93|Je eerste resultaat verschijnt hier.
+94|Terug naar het bedrijf
+95|Je plan
+96|Nog geen klussen. Na een controle worden de behandelstappen hier klussen met een datum.
+97|Toevoegen
+98|Kosten en oogst
+99|Verkoop
+100|Een kost toevoegen
+101|Waarvoor
+102|Bedrag (₦)
+103|Datum
+104|Notitie
+105|Kost opslaan
+106|Een oogst of verkoop vastleggen
+107|Geoogste hoeveelheid
+108|Eenheid
+109|Geld uit verkoop (₦)
+110|Oogst opslaan
+111|Verwijderen
+112|Nog niets vastgelegd
+113|Voeg toe wat je uitgeeft en wat je oogst om je winst te zien.
+114|Plantdatum
+115|Datum opslaan
+116|Gebruikelijke termijnen voor veelvoorkomende variëteiten in Nigeria. Je variëteit, bodem en regenval kunnen ze veranderen, volg dus het advies van je landbouwadviseur als dat afwijkt.
+117|Gewaskalender
+118|Het oogstvenster is open
+119|Nu doen
+120|Geen taken deze week.
+121|Afdrukken of opslaan als PDF
+122|CSV downloaden
+123|Kosten
+124|Oogsten en verkoop
+125|Gezondheidscontroles van planten
+126|Voor dit gewas is nog niets vastgelegd.
+127|Voor dit bedrijf zijn nog geen gewassen vastgelegd.
+128|Opgesteld met AgriLens op basis van de cijfers die de boer heeft ingevoerd. De gezondheidscontroles van planten komen van een AI-hulpmiddel en zijn advies, geen laboratoriumuitslagen.
+129|Rapport voorbereiden…
+130|Nu controleren
+131|Weerswaarschuwingen
+132|Het weer controleren…
+133|Elke dag toont de hoogste en laagste temperatuur, regen en luchtvochtigheid voor de komende 5 dagen. Waarschuwingen zijn alleen advies en worden in het Engels getoond.
+134|Klus verwijderen
+135|Vandaag
+136|Enugu, Nigeria
+137|Cassave, maïs, tomaat…
+138|Optioneel
+139|Bodem, gebruikte meststof, alles wat het onthouden waard is
+140|Bladfoto van deze controle
+141|Vorige foto
+142|Laatste foto
+143|Bladfoto
+144|Voeg een klus toe, zoals spuiten of wieden
+145|Klus
+146|Uiterste datum
+147|Uitgaven per categorie
+148|Optioneel, bijvoorbeeld wie het kocht
+149|Deze invoer verwijderen
+150|Voortgang tot het einde van het oogstvenster
+151|Weersverwachting voor vijf dagen
+152|Gekopieerd.
+153|Kopiëren mislukt. Selecteer de code en kopieer hem met de hand.
+154|Je hebt nog geen herstelcode. Maak er een onder Privacy en gegevens.
+155|Je account en al je gegevens zijn verwijderd.
+156|Geen verbinding. De foto is op je telefoon opgeslagen en wordt gecontroleerd zodra je weer online bent.
+157|Het bestand kon niet worden gedeeld:
+158|Nog steeds geen verbinding. De foto's staan veilig op deze telefoon.
+159|Geen internetverbinding. Controleer je data of wifi en probeer het opnieuw.
+160|Log opnieuw in
+161|Bedrijf niet gevonden
+162|Opslaan op dit apparaat wordt niet ondersteund
+163|Automatisch
+164|Licht
+165|Donker
+166|Morgen
+167|Klaar
+168|Goedemorgen
+169|Goedemiddag
+170|Goedenavond
+171|Alles in orde. Vandaag staat er niets op de planning.
+172|Inloggen
+173|Maak je account
+174|Account maken
+175|Nieuw hier?
+176|Heb je al een account?
+177|Een account maken
+178|Jouw controles helpen boeren in de buurt.
+179|Jouw controles worden niet meer gedeeld.
+180|Winst
+181|Verlies
+182|Geplant
+183|Geen schade
+184|Plantdatum niet ingesteld
+185|Plantdatum niet vastgelegd
+186|Opslaan of verzenden
+187|Maïs
+188|Kieming en vestiging
+189|Vegetatieve groei
+190|Pluim- en kolfvorming
+191|Korrelvulling
+192|Rijping en drogen
+193|Zaden vervangen die niet zijn opgekomen
+194|Vul gaten binnen de eerste 10 dagen aan zodat het gewas gelijkmatig blijft.
+195|Eerste keer wieden, planten uitdunnen en NPK geven
+196|Dun uit tot 1 of 2 gezonde planten per plantplaats en leg NPK-meststof een paar centimeter van de planten.
+197|Tweede keer wieden en stikstof als kopbemesting geven
+198|Geef ureum of KAS als de planten kniehoog zijn en er vocht in de grond zit.
+199|Letten op herfstlegerworm
+200|Kijk in de bladkokers naar rupsen en rafelige gaten. Controleer twee keer per week en grijp vroeg in.
+201|Het gewas water geven tijdens de pluimvorming
+202|Droge periodes tijdens de bloei verlagen de opbrengst sterk. Mulch of bevloei als dat kan.
+203|Controleren of de kolven klaar zijn
+204|De bladscheden worden droog en bruin en de korrels hard. Oogst als ze rijp zijn.
+205|Kolven goed drogen voor het opslaan
+206|Vochtig graan krijgt schimmel die aflatoxine kan bevatten. Droog tot de korrels hard zijn en bewaar ze in schone, droge zakken.
+207|Cassave
+208|Uitlopen
+209|Bladontwikkeling
+210|Knolvorming
+211|Rijpheid
+212|Stekken vervangen die niet zijn uitgelopen
+213|Plant gaten opnieuw met verse, gezonde stengels.
+214|Eerste keer wieden
+215|Cassave groeit eerst langzaam, dus onkruid kan snel de overhand nemen.
+216|NPK-meststof geven en opnieuw wieden
+217|Leg de meststof in een ring op korte afstand van elke plant.
+218|Derde keer wieden voordat het bladerdek sluit
+219|Zodra de bladeren de grond bedekken, krijgt onkruid geen licht meer.
+220|Bladeren controleren op mozaïek en bladziekte
+221|Verwijder en verbrand planten met gele mozaïekvlekken of verwelkende scheuten zodat ze zich niet verspreiden.
+222|Eén plant uitgraven om de knolgrootte te controleren
+223|Zo zie je hoe dicht het veld bij de oogst is.
+224|Het oogstvenster gaat open
+225|Oogst als de knollen groot genoeg zijn voor je markt. Cassave bederft binnen een paar dagen na het rooien, dus graaf alleen uit wat je snel kunt verkopen of verwerken.
+226|Yam
+227|Ranken groeien
+228|Wied voorzichtig zodat heuvels en jonge ranken niet beschadigen.
+229|De ranken opbinden
+230|Geef elke uitlopende rank een stok of steun zodat de bladeren meer licht krijgen.
+231|Tweede keer wieden en mulchen
+232|Mulch houdt de heuvels koel en vochtig.
+233|Derde keer wieden
+234|Houd onkruid laag zolang de ranken nog uitgroeien.
+235|Letten op antracnose en yamkevers
+236|Zoek naar donkere bladvlekken, afsterving en aangevreten knollen. Verwijder sterk aangetaste ranken.
+237|Oogst als de ranken geel worden en verdrogen. Behandel de knollen voorzichtig om sneden te voorkomen.
+238|Rijst
+239|Vestiging
+240|Uitstoeling
+241|Pluimvorming en bloei
+242|Eerste keer wieden en NPK geven
+243|Wied vroeg, want rijst kan in de eerste weken niet tegen onkruid op.
+244|Stikstof als kopbemesting geven bij de uitstoeling
+245|Geef ureum als de planten zijscheuten maken.
+246|Water in het veld houden en letten op bladvlekkenziekte
+247|Zoek naar ruitvormige bladvlekken met een grijs midden.
+248|Het veld nat houden tijdens de bloei
+249|Waterstress tijdens de bloei geeft lege korrels.
+250|Het veld afwateren voor de oogst
+251|Laat 1 tot 2 weken voor het maaien afwateren zodat de grond stevig is.
+252|Oogst als de meeste korrels strokleurig zijn en de rest stevig is.
+253|Tomaat
+254|Vestiging na het verplanten
+255|Bloei en vruchtzetting
+256|Oogstperiode
+257|De planten opbinden en mulchen
+258|Opbinden houdt de vruchten van de natte grond, wat rot vermindert.
+259|Wieden en meststof geven
+260|Geef NPK op korte afstand van de stengels.
+261|Zijscheuten snoeien en de planten vastbinden
+262|Verwijder onderste bladeren die de grond raken.
+263|Letten op bladziekten, bladkrul en witte vlieg
+264|Controleer de bladeren twee keer per week. Verwijder aangetaste bladeren vroeg en grijp in bij de eerste vlekken.
+265|Kaliumrijke meststof geven tijdens de bloei
+266|Kalium helpt bij vruchtzetting en kwaliteit.
+267|Pluk als de vruchten rood beginnen te worden en behandel ze voorzichtig om schade tijdens het transport te voorkomen.
+268|Peper
+269|Wieden en NPK-meststof geven
+270|Houd meststof van de bladeren en stengels af.
+271|Mulch beperkt onkruid en houdt vocht vast.
+272|Letten op bladkrul, trips en mijten
+273|Kijk onder de bladeren. Krullende bladeren of zilverachtige plekken zijn vroege tekenen.
+274|Dit helpt bij de vruchtzetting.
+275|Pluk de vruchten als ze kleuren en blijf regelmatig plukken om meer te stimuleren.
+276|Kouseband (bonen)
+277|Bloei en peulvorming
+278|Peulvulling en drogen
+279|Eerste keer wieden en uitdunnen
+280|Verwijder onkruid voordat het jonge planten beschaduwt.
+281|Tweede keer wieden
+282|Houd het veld schoon tot de bloei.
+283|Letten op bladluizen en peulboorders
+284|Tijdens de bloei richten plagen de meeste schade aan. Controleer bloemen en jonge peulen twee keer per week.
+285|Pluk de peulen als ze droog en bruin zijn en oogst in porties naarmate ze rijpen.
+286|Drogen en bewaren in luchtdichte zakken
+287|Goed gesloten zakken beschermen tegen graankevers.
+288|Pinda
+289|Bloei en prikkelvorming
+290|Peulvulling
+291|Wieden en aanaarden rond de planten
+292|Losse grond rond de stengels helpt de vruchtstelen in de grond te dringen.
+293|Gips geven tijdens de bloei
+294|Calcium helpt de peulen goed te vullen.
+295|Letten op bladvlekkenziekte
+296|Zoek naar donkere vlekken op de bladeren en grijp vroeg in.
+297|Oogst als de bladeren geel worden en de peulen rammelen. Trek een paar planten uit om te controleren.
+298|De peulen snel drogen
+299|Langzaam drogen laat schimmel groeien die aflatoxine kan bevatten.
+300|Okra
+301|Bloei
+302|Planten uitdunnen en wieden
+303|Houd 1 gezonde plant per plantplaats.
+304|Meststof geven
+305|Letten op aardvlooien en bladkrul
+306|Zoek naar kleine gaatjes in de bladeren en gekrulde scheuten.
+307|Pluk de peulen elke 2 of 3 dagen zolang ze zacht zijn. Oude peulen laten de plant stoppen met produceren.
+308|Groot risico op schimmelziekten
+309|Schimmelziekten kunnen zich verspreiden
+310|Zeer hete dagen op komst
+311|Droge periode
+312|Geen grote weerrisico's
+313|Inloggen vereist
+314|Sessie verlopen, log opnieuw in
+315|Account niet gevonden, log opnieuw in
+316|Naam, e-mail en wachtwoord zijn verplicht
+317|Het wachtwoord moet minstens 8 tekens hebben
+318|Dit e-mailadres is al geregistreerd
+319|E-mail en wachtwoord zijn verplicht
+320|Verkeerd e-mailadres of wachtwoord
+321|Dit e-mailadres en deze herstelcode komen niet overeen
+322|Verkeerd wachtwoord
+323|Gebruiker niet gevonden
+324|Taal wordt niet ondersteund
+325|Dat wachtwoord is niet juist
+326|De foto is te groot (max. 8 MB)
+327|Gewas niet gevonden
+328|De diagnose is mislukt, probeer het opnieuw
+329|Afbeelding niet gevonden
+330|Naam van het bedrijf is verplicht
+331|Naam van het gewas is verplicht
+332|Vul een geldige plantdatum in
+333|Kies een kostencategorie
+334|Vul het uitgegeven bedrag in als een getal groter dan 0
+335|Kost niet gevonden
+336|Vul de geoogste hoeveelheid in als een getal groter dan 0
+337|Kies een eenheid (kg, zakken, ton of manden)
+338|Verkoop moet een getal zijn, of laat het leeg
+339|Oogst niet gevonden
+340|Beschrijf de klus
+341|Kies een uiterste datum
+342|Klus niet gevonden
+343|Wachtwoord
+344|Naam
+345|Zaad
+346|Meststof
+347|Bestrijdingsmiddel
+348|Arbeid
+349|Water
+350|Vervoer
+351|Overig
+352|kg
+353|zakken
+354|ton
+355|manden
+356|{n} klus voor vandaag
+357|{n} klussen voor vandaag
+358|{n} ding om in de gaten te houden
+359|{n} dingen om in de gaten te houden
+360|{n} klus voor vandaag.
+361|{n} klussen voor vandaag.
+362|{n} ding om in de gaten te houden op je bedrijven.
+363|{n} dingen om in de gaten te houden op je bedrijven.
+364|{a} en {b}.
+365|openstaande klus
+366|openstaande klussen
+367|te laat
+368|verlies tot nu toe
+369|winst tot nu toe
+370|gewas op {n} bedrijf
+371|gewas op {n} bedrijven
+372|gewassen op {n} bedrijf
+373|gewassen op {n} bedrijven
+374|Geen locatie
+375|{n} ha
+376|{n} gewas
+377|{n} gewassen
+378|{n} dag te laat
+379|{n} dagen te laat
+380|{name} en alle bijbehorende gewassen en controles verwijderen?
+381|{name} en de bijbehorende controles verwijderen?
+382|Je account en al je gegevens verwijderen? Dit kan niet ongedaan worden gemaakt.
+383|Deze invoer verwijderen?
+384|Oogst: {q} {u}
+385|Geoogst: {list}
+386|{hello}, {name}
+387|tot {date}
+388|Oogstvenster: {from} tot {to}
+389|Het gebruikelijke oogstvenster is voorbij ({from} tot {to}). Staat het gewas nog op het veld, controleer dan of het klaar is.
+390|· Week {n} van ongeveer {total}
+391|De plantdatum is {date}. Zo zien de eerste weken eruit.
+392|Voeg de plantdatum toe om te zien wat je elke week moet doen voor {crop} en wanneer je de oogst kunt verwachten.
+393|We hebben nog geen tijdlijn voor dit gewas. Vraag je landbouwadviseur om de plaatselijke plantkalender.
+394|{n} te late klus
+395|{n} te late klussen
+396|{crop} opnieuw controleren
+397|{farm}: {condition} werd {n} dagen geleden gevonden.
+398|{condition} bij {farm}
+399|{n} bedrijven meldden het bij {crop} binnen {km} km
+400|. Jij hebt het ook gezien.
+401|. Controleer je eigen planten.
+402|Geplant op {date}
+403|Oogst {date}
+404|{n} controle
+405|{n} controles
+406|Winst {amount}
+407|Verlies {amount}
+408|{n} taak open
+409|{n} taken open
+410|Het is {n} dag geleden sinds de laatste controle ({condition}). Maak een nieuwe foto om te zien of de plant herstelt.
+411|Het is {n} dagen geleden sinds de laatste controle ({condition}). Maak een nieuwe foto om te zien of de plant herstelt.
+412|Opnieuw controleren over {n} dag
+413|Opnieuw controleren over {n} dagen
+414|De laatste controle vond {condition}. Een foto over een week laat zien of de behandeling werkt.
+415|{n} andere bedrijven binnen {km} km meldden dit ook
+416|Het verspreidt zich mogelijk in jouw omgeving. Bekijk de velden in de buurt en waarschuw je landbouwadviseur.
+417|{n} klus toegevoegd aan je plan
+418|{n} klussen toegevoegd aan je plan
+419|Vink ze hieronder af terwijl je ze doet.
+420|Verbetert
+421|Geen verandering
+422|Verslechtert
+423|lage zekerheid
+424|gemiddelde zekerheid
+425|hoge zekerheid
+426|Eerder, {date}
+427|Nu, {date}
+428|Je hebt alle {limit} controles van vandaag gebruikt. Elke controle komt 24 uur na gebruik weer vrij.
+429|Nog {remaining} van {limit} controles vandaag.
+430|Totaal uitgegeven
+431|Totale verkoop
+432|Resultaat
+433|AI-controles
+434|Opgesteld op {date}
+435|Bevinding
+436|Ernst
+437|Voortgang
+438|Geoogst
+439|Bedrag
+440|Uitgegeven {amount}
+441|Verkoop {amount}
+442|AgriLens-controle voor {crop}: {condition} ({severity}).
+443|AgriLens-controle: {condition} ({severity}).
+444|Wat te doen:
+445|Foto voorbereiden…
+446|Blad onderzoeken…
+447|De server wordt wakker gemaakt. De eerste keer kan dit tot een minuut duren. Even geduld...
+448|Thema: {name}
+449|{n} opgeslagen foto is gecontroleerd.
+450|{n} opgeslagen foto's zijn gecontroleerd.
+451|We konden de locatie van dit bedrijf niet vinden. Gebruik de naam van een stad, bijvoorbeeld Enugu, Nigeria.
+452|Wijzig de plantdatum
+453|Als je ooit je wachtwoord vergeet, is deze code de enige manier om weer in je account te komen. Hij werkt één keer, daarna krijg je een nieuwe.
+454|Plantdatum instellen

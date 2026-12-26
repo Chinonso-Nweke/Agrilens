@@ -1,0 +1,455 @@
+0|Asụsụ nsonaazụ
+1|Pụọ
+2|Wụnye AgriLens na ngwa a
+3|Budata ngwa Android
+4|Tinye ọnụ ahịa na owuwe ihe ubi n'akwụkwọ ndekọ ihe ubi, ego gị nke ọnwa 6 gara aga ga-apụta ebe a.
+5|Ego e mefuru
+6|Ego e nwetara
+7|Nlele akwụkwọ osisi gị nke izu 8 gara aga ga-apụta ebe a, e kewara ya dịka ihe ọ bụla siri dị njọ.
+8|Dị mma
+9|Dị nta
+10|Dị etiti
+11|Dị njọ
+12|Meghee ha n'okpuru wee tụọ akara mgbe i mechara.
+13|Chọrọ nlebara anya gị
+14|Ọrụ taa
+15|Ọ dịghị ihe a ga-eme. Ọrụ si n'atụmatụ ọgwụgwọ gị ga-apụta ebe a mgbe oge ha ruru.
+16|Na-abịa n'oge na-adịghị anya
+17|Ego na ahụike ihe ubi
+18|Ego batara na nke pụrụ, ọnwa 6 gara aga
+19|Ebe ego gara
+20|Uru site n'ihe ubi
+21|Nlele akwụkwọ osisi, izu 8 gara aga
+22|Ọ dịghị otu akụkọ ọrịa e kọrọ nso ubi a n'izu 3 gara aga.
+23|E kọrọ nso gị
+24|Akụkọ ezoro aha site n'aka ndị ọrụ ugbo ndị ọzọ n'izu 3 gara aga.
+25|Mara ihe na-adịghị mma n'ihe ubi gị tupu ọ gbasaa.
+26|See foto akwụkwọ osisi, nweta ihe nwere ike ibute ya na ihe i kwesịrị ime, ma debe ndekọ maka ubi ọ bụla.
+27|Aha gị
+28|Email
+29|Opekata mpe mkpụrụ edemede 8
+30|Echefuru okwuntughe?
+31|Echefuru okwuntughe gị?
+32|Jiri koodu mgbake e gosiri gị mgbe i mere akaụntụ gị, ma ọ bụ nke ikpeazụ i mere na
+33|Nzuzo na data
+34|Koodu mgbake
+35|Dị ka ABCD-EFGH-JKLM-NPQR. Mkpụrụ edemede ukwu na ahịrị ntakịrị adịghị mkpa.
+36|Okwuntughe ọhụrụ
+37|Tọgharịa okwuntughe
+38|Laghachi na nbanye
+39|Debe koodu a nke ọma.
+40|Koodu mgbake gị
+41|Detuo
+42|Budata
+43|Edebere m koodu mgbake m n'ebe nchekwa
+44|Gaa n'ihu
+45|Na-ebugo ubi gị…
+46|Ubi gị
+47|Họrọ otu ubi ka ị hụ ihe ubi ya.
+48|Meghee
+49|Ọ nweghị ubi ọ bụla ugbu a
+50|Tinye ubi mbụ gị n'okpuru, ma tinye ihe ubi ndị i na-akọ na ya.
+51|Tinye ubi
+52|Aha ubi
+53|Ebe
+54|Obodo na mba, dịka Enugu, Nigeria. A na-eji ya maka ọkwa ihu igwe.
+55|Nha (hectares)
+56|Chekwaa ubi
+57|A na-echekwa ubi gị, ọnụ ahịa, owuwe ihe ubi na foto akwụkwọ osisi n'akaụntụ gị. A na-ezipụkwa foto n'ọrụ AI iji nweta nchọpụta ọ bụla. Ị nwere ike ibudata data gị ma ọ bụ hichapụ akaụntụ gị n'oge ọ bụla.
+58|Kerịta nlele ọrịa m n'ezoghị aha na ndị ọrụ ugbo dị nso
+59|A na-eji naanị aha ọrịa, ihe ubi na ogologo ụzọ dị nso, naanị mgbe ndị ọrụ ugbo 2 dị iche iche kọrọ otu ihe ahụ. A naghị egosi aha gị ma ọ bụ ubi gị.
+60|Budata data m
+61|Hichapụ akaụntụ m
+62|Nke a na-ehichapụ ihe niile ma enweghị ike ịlaghachi azụ. Tinye okwuntughe gị iji kwenye.
+63|Hichapụ akaụntụ na data niile
+64|Na-ebugo…
+65|Ndekọ ubi
+66|Hichapụ ubi
+67|Oge ịlele ọzọ
+68|Ọ nweghị ihe ubi n'ubi a
+69|Tinye ihe ubi ka ịmalite ilele akwụkwọ osisi.
+70|Tinye ihe ubi
+71|Ihe ubi
+72|Ụdị
+73|E kụrụ ya na
+74|A na-eji ya maka kalịnda ihe ubi
+75|Owuwe ihe ubi a tụrụ anya ya
+76|Ndetu
+77|Chekwaa ihe ubi
+78|Ubi
+79|Oge ịlele ọzọ
+80|Nwere ike ịgbasa
+81|Ọ nwekwara ike ịbụ:
+82|Ihe a ga-eme
+83|Otu esi egbochi ya
+84|Kerịta na WhatsApp
+85|Hichapụ ihe ubi
+86|Tinye foto akwụkwọ osisi
+87|Mejuo ihe nkiri na otu akwụkwọ osisi e merụrụ emerụ n'ìhè dị mma.
+88|Lelee akwụkwọ a
+89|E dere nsonaazụ n'asụsụ
+90|. Ị nwere ike ịgbanwe nke a n'elu ibe. AgriLens na-enye ndụmọdụ, ọ bụghị nsonaazụ ụlọ nnwale. Ma ọ bụrụ na mmebi dị njọ ma ọ bụ na-agbasa, gosi osisi ahụ onye ọrụ ndụmọdụ ugbo n'obodo gị.
+91|Nlele gara aga
+92|Enwebeghị nlele ọ bụla
+93|Nsonaazụ mbụ gị ga-apụta ebe a.
+94|Laghachi na ubi
+95|Atụmatụ gị
+96|Ọ nweghị ọrụ ọ bụla ugbu a. Mgbe nlele gasịrị, usoro ọgwụgwọ na-aghọ ọrụ nwere ụbọchị ebe a.
+97|Tinye
+98|Ọnụ ahịa na owuwe ihe ubi
+99|Ire ahịa
+100|Tinye ọnụ ahịa
+101|Maka gịnị
+102|Ego (₦)
+103|Ụbọchị
+104|Ndetu
+105|Chekwaa ọnụ ahịa
+106|Dee owuwe ihe ubi ma ọ bụ ire ahịa
+107|Ọnụọgụ e wepụtara
+108|Nkeji
+109|Ego si n'ire ahịa (₦)
+110|Chekwaa owuwe ihe ubi
+111|Hichapụ
+112|Ọ nweghị ihe edere ugbu a
+113|Tinye ihe i na-emefu na ihe i na-ewepụta ka ị hụ uru gị.
+114|Ụbọchị ịkụ
+115|Chekwaa ụbọchị
+116|Oge a na-ahụkarị maka ụdị ihe ubi ndị a na-ahụkarị na Nigeria. Ụdị gị, ala na mmiri ozuzo nwere ike ịgbanwe ha,ya mere soro ndụmọdụ onye ọrụ ndụmọdụ ugbo gị ma ọ bụrụ na ọ dị iche.
+117|Kalịnda ihe ubi
+118|Oge owuwe ihe ubi emeghere
+119|Meenụ ugbu a
+120|Ọ nweghị ọrụ ọ bụla n'izu a.
+121|Bipụta ma ọ bụ chekwaa dị ka PDF
+122|Budata CSV
+123|Ọnụ ahịa
+124|Owuwe ihe ubi na ire ahịa
+125|Nlele ahụike osisi
+126|Ọ nweghị ihe edere maka ihe ubi a ugbu a.
+127|Ọ nweghị ihe ubi edere n'ubi a ugbu a.
+128|E jiri AgriLens kwadebe ya site n'ọnụọgụ onye ọrụ ugbo tinyere. Nlele ahụike osisi sitere n'ngwa AI ma bụrụ ndụmọdụ, ọ bụghị nsonaazụ ụlọ nnwale.
+129|Na-akwado akụkọ…
+130|Lelee ugbu a
+131|Ọkwa ihu igwe
+132|Na-elele ihu igwe…
+133|Ụbọchị ọ bụla na-egosi okpomọkụ kacha elu na nke kacha ala, mmiri ozuzo na iru mmiri maka ụbọchị 5 na-abịa. Ọkwa ndị a bụ ndụmọdụ naanị ma a na-egosi ha n'asụsụ Bekee.
+134|Hichapụ ọrụ
+135|Taa
+136|Enugu, Nigeria
+137|Akpụ, ọka, tomato…
+138|Ọ bụghị ihe ịkwesịrị ime
+139|Ala, ihe ọmụmị e jiri, ihe ọ bụla kwesịrị icheta
+140|Foto akwụkwọ osisi si n'nlele a
+141|Foto gara aga
+142|Foto kacha ọhụrụ
+143|Foto akwụkwọ osisi
+144|Tinye ọrụ, dịka ịgbanye ọgwụ ma ọ bụ ịkụcha ahịhịa
+145|Ọrụ
+146|Ụbọchị ọ ga-agwụ
+147|Ego e mefuru dịka ụdị
+148|Ọ bụghị ihe ịkwesịrị ime, dịka onye zụtara ya
+149|Hichapụ ndenye a
+150|Ọganihu ruo ọgwụgwụ oge owuwe ihe ubi
+151|Amụma ihu igwe maka ụbọchị ise
+152|Edetuola.
+153|Enweghị ike idetu. Họrọ koodu ahụ ma detuo ya n'aka.
+154|Ị nweghị koodu mgbake ugbu a. Mee otu na Nzuzo na data.
+155|E hichapụla akaụntụ gị na data gị niile.
+156|Enweghị njikọ. A chekwara foto ahụ na ekwentị gị a ga-elele ya mgbe i weghachiri n'ịntanetị.
+157|Enweghị ike ikerịta faịlụ ahụ:
+158|Ka enweghị njikọ. Foto ndị ahụ nọ n'udo na ekwentị a.
+159|Enweghị njikọ ịntanetị. Lelee data gị ma ọ bụ Wi-Fi ma nwaa ọzọ.
+160|Biko banye ọzọ
+161|Ahụghị ubi ahụ
+162|Echekwa na ngwa a anaghị akwado
+163|Nke onwe ya
+164|Ọkụ
+165|Ọchịchịrị
+166|Echi
+167|E mechara
+168|Ụtụtụ ọma
+169|Ehihie ọma
+170|Mgbede ọma
+171|Ihe niile dị mma. Ọ nweghị ihe a ga-eme taa.
+172|Banye
+173|Mepụta akaụntụ gị
+174|Mepụta akaụntụ
+175|Ị bụ onye ọhụrụ ebe a?
+176|Ị nwere akaụntụ ugbu a?
+177|Mepụta akaụntụ
+178|Nlele gị ga-enyere ndị ọrụ ugbo dị nso aka.
+179|A naghịzi ekerịta nlele gị.
+180|Uru
+181|Mfu
+182|E kụrụ
+183|Ọ nweghị mmebi
+184|Etinyebeghị ụbọchị ịkụ
+185|Edeghị ụbọchị ịkụ
+186|Chekwaa ma ọ bụ zipu
+187|Ọka
+188|Mkpụrụ na-eto na ịkwụsi ike
+189|Uto akwụkwọ
+190|Ịpụta okooko na ntụ
+191|Ịjuputa mkpụrụ
+192|Ịtozu oke na ịmịkọrọ
+193|Dochie mkpụrụ ndị na-epupụtaghị
+194|Jupụta oghere ndị ahụ n'ime ụbọchị 10 mbụ ka ihe ubi ahụ ghara ịdị ka nke na-ezughi ezu.
+195|Ịkụcha ahịhịa nke mbụ, ịgbanwe osisi na itinye NPK
+196|Hapụ osisi 1 ma ọ bụ 2 ahụike ọma n'ebe ọ bụla ma tinye fatịlaịza NPK n'ebe dị ntakịrị site na osisi ndị ahụ.
+197|Ịkụcha ahịhịa nke abụọ na itinye nitrogen n'elu
+198|Tinye urea ma ọ bụ CAN mgbe osisi ruru ikiri ụkwụ ma ala nwere mmiri.
+199|Lelee ikpuru fall armyworm
+200|Lelee n'ime akwụkwọ ndị a pịrị apị maka ikpuru na oghere ndị e rụrụ. Lelee ugboro abụọ n'izu ma mee ihe ngwa ngwa.
+201|Na-agbazi ihe ubi mmiri mgbe ọ na-apụta okooko
+202|Oge ụkọ mmiri mgbe okooko na-apụta na-ebelata owuwe ihe ubi nke ukwuu. Kpuchie ala ma ọ bụ gbazie mmiri ma ọ bụrụ na ị nwere ike.
+203|Lelee ma ọka ndị ahụ dị njikere
+204|Akpụkpọ ọka na-akpọnwụ ma na-acha aja aja, mkpụrụ ya na-esikwa ike. Wee ya mgbe o toworo.
+205|Mịkọrọ ọka nke ọma tupu ichekwa ya
+206|Mkpụrụ jupụtara mmiri na-ewepụta mmiri nwere ike ibu aflatoxin. Mịkọrọ ya ruo mgbe mkpụrụ siri ike, wee chekwaa ya n'akpa dị ọcha, kpọrọ nkụ.
+207|Akpụ
+208|Ịkpụpụta
+209|Uto akwụkwọ
+210|Ịdị oke nke mkpụrụ ala
+211|Ịtozu oke
+212|Dochie osisi e gbutere ndị na-epupụtaghị
+213|Kụgharịa oghere ndị ahụ osisi ọhụrụ, dị mma.
+214|Ịkụcha ahịhịa nke mbụ
+215|Akpụ na-eto nwayọọ na mbụ, ya mere ahịhịa nwere ike ijupụta ya ngwa ngwa.
+216|Tinye fatịlaịza NPK ma kụchaa ahịhịa ọzọ
+217|Tinye fatịlaịza n'ọgbọ gburugburu n'ebe dị nso na osisi ọ bụla.
+218|Ịkụcha ahịhịa nke atọ tupu akwụkwọ ejiri kpuchie ala
+219|Ozugbo akwụkwọ kpuchiri ala, ahịhịa anaghị ahụ anyanwụ.
+220|Lelee akwụkwọ maka mosaic na blight
+221|Wepụ ma kpọọ osisi ndị nwere akara mosaic edo edo ma ọ bụ ọkpụkpụ na-akpọnwụ ka ha ghara ịgbasa.
+222|Gwuo otu osisi ka ị lee nha mkpụrụ ala
+223|Nke a na-egosi ka ubi ahụ si dị nso n'owuwe ihe ubi.
+224|Oge owuwe ihe ubi na-emepe
+225|Wee ya mgbe mkpụrụ ala buru ibu zuru oke maka ahịa gị. Akpụ na-emebi n'ime ụbọchị ole na ole ka e gwuchara ya, ya mere gwuo naanị ihe ị nwere ike ire ma ọ bụ hazie ngwa ngwa.
+226|Ji
+227|Uto akwụkwọ ji
+228|Kụcha ahịhịa n'ịkwụsị ike ka ewepụ ụlọ ji na akwụkwọ ọhụrụ merụọ.
+229|Kwado akwụkwọ ji
+230|Nye akwụkwọ ji ọ bụla na-epupụta osisi nkwado ka akwụkwọ nweta ìhè karịa.
+231|Ịkụcha ahịhịa nke abụọ na ịkpuchi ala
+232|Ikpuchi ala na-eme ka ụlọ ji dị jụụ ma nwee mmiri.
+233|Ịkụcha ahịhịa nke atọ
+234|Debe ahịhịa n'ala mgbe akwụkwọ ji ka na-eto.
+235|Lelee anthracnose na ikpuru ji
+236|Chọọ ntụpọ ojii n'akwụkwọ, ịkpọnwụ na ji ndị a taghere. Wepụ akwụkwọ ndị merụrụ nke ukwuu.
+237|Wee ya mgbe akwụkwọ ji na-acha odo odo ma na-akpọnwụ. Jide ji n'ụzọ dị nwayọọ ka ị ghara ịtụ ya.
+238|Osikapa
+239|Ịkwụsi ike
+240|Ịmịpụta ọtụtụ osisi
+241|Ịmịpụta panicle na okooko
+242|Ịkụcha ahịhịa nke mbụ na itinye NPK
+243|Kụcha ahịhịa n'oge, n'ihi na osikapa enweghị ike iso ahịhịa asọ mpi n'izu ya mbụ.
+244|Tinye nitrogen n'elu mgbe osisi na-emịpụta osisi ọzọ
+245|Tinye urea mgbe osisi na-emịpụta alaka ọzọ.
+246|Debe mmiri n'ubi ma lelee blast
+247|Chọọ ntụpọ akwụkwọ dị ka diamond nwere etiti ntụ.
+248|Debe mmiri n'ubi mgbe okooko na-apụta
+249|Ụkọ mmiri mgbe okooko na-apụta na-ahapụ mkpụrụ efu.
+250|Wepụ mmiri n'ubi tupu owuwe ihe ubi
+251|Wepụ mmiri izu 1 ma ọ bụ 2 tupu ịkpụ ka ala sie ike.
+252|Wee mgbe ọtụtụ mkpụrụ na-acha ka ahịhịa akpọnwụrụ akpọnwụ, ndị ọzọ siri ike.
+253|Tomato
+254|Ịkwụsi ike mgbe ịkwanyere
+255|Okooko na ịmịpụta mkpụrụ
+256|Oge owuwe ihe ubi
+257|Kwado osisi ma kpuchie ala
+258|Ịkwado osisi na-eme ka mkpụrụ ghara imetụ ala mmiri, nke na-ebelata ire ure.
+259|Kụcha ahịhịa ma tinye fatịlaịza
+260|Tinye NPK n'ebe dị ntakịrị site n'ọkpụkpụ.
+261|Gbutuo alaka ndị ọzọ ma kee osisi
+262|Wepụ akwụkwọ ndị dị n'ala metụrụ ala.
+263|Lelee blight, akwụkwọ na-agba gburugburu na whiteflies
+264|Lelee akwụkwọ ugboro abụọ n'izu. Wepụ akwụkwọ ndị butere ọrịa n'oge ma mee ihe n'ntụpọ mbụ.
+265|Tinye fatịlaịza nwere potassium dị ukwuu mgbe okooko na-apụta
+266|Potassium na-enyere mkpụrụ na ogo aka.
+267|Kpụrụ mgbe mkpụrụ malitere ịghọ uhie ma jide ya n'ụzọ dị nwayọọ ka ọ ghara imebi n'ụzọ.
+268|Ose
+269|Kụcha ahịhịa ma tinye fatịlaịza NPK
+270|Debe fatịlaịza n'akwụkwọ na ọkpụkpụ.
+271|Ikpuchi ala na-ebelata ahịhịa ma na-ejide mmiri.
+272|Lelee akwụkwọ na-agba gburugburu, thrips na mites
+273|Lelee n'okpuru akwụkwọ. Akwụkwọ na-agba gburugburu ma ọ bụ akara ọla ọcha bụ ihe ịrịba ama mbụ.
+274|Nke a na-enyere mkpụrụ aka.
+275|Kpụrụ mkpụrụ mgbe ha na-acha ma na-aga n'ihu na-akpụ ya mgbe niile ka ọ pụta karịa.
+276|Akidi (agwa)
+277|Okooko na ịmịpụta mkpọ
+278|Ịjuputa na ịmịkọrọ mkpọ
+279|Ịkụcha ahịhịa nke mbụ na ịgbanwe osisi
+280|Wepụ ahịhịa tupu ha ekpuchie osisi ọhụrụ.
+281|Ịkụcha ahịhịa nke abụọ
+282|Debe ubi ahụ ọcha ruo mgbe okooko pụtara.
+283|Lelee aphids na pod borers
+284|Mgbe okooko na-apụta bụ mgbe ụmụ ahụhụ na-emebi ihe kacha. Lelee okooko na mkpọ ọhụrụ ugboro abụọ n'izu.
+285|Kpụrụ mkpọ mgbe ha kpọnwụrụ akpọnwụ ma na-acha aja aja, wee ha n'ìgwè ka ha na-atozu.
+286|Mịkọrọ ma chekwaa n'akpa na-adịghị ekwe ikuku
+287|Akpa e mechiri nke ọma na-echebe pụọ n'ebe weevils.
+288|Ahụekere
+289|Okooko na ịbanye n'ala
+290|Ịjuputa mkpọ
+291|Kụcha ahịhịa ma kpọkọta ala gburugburu osisi
+292|Ala dị nwayọọ gburugburu ọkpụkpụ na-enyere ka mkpụrụ banye n'ala.
+293|Tinye gypsum mgbe okooko na-apụta
+294|Calcium na-enyere mkpọ aka ịjupụta nke ọma.
+295|Lelee ntụpọ akwụkwọ
+296|Chọọ ntụpọ ojii n'akwụkwọ ma mee ihe n'oge.
+297|Wee ya mgbe akwụkwọ na-acha odo odo ma mkpọ na-ada ụda. Wepụta ole na ole ka ị lelee.
+298|Mịkọrọ mkpọ ahụ ngwa ngwa
+299|Ịmịkọrọ nwayọọ na-eme ka ero too, nke nwere ike ibu aflatoxin.
+300|Okwuru
+301|Okooko
+302|Gbanwee osisi ma kụchaa ahịhịa
+303|Hapụ osisi 1 ahụike ọma n'ebe ọ bụla.
+304|Tinye fatịlaịza
+305|Lelee flea beetles na akwụkwọ na-agba gburugburu
+306|Chọọ oghere ntakịrị n'akwụkwọ na ọkpụkpụ na-agba gburugburu.
+307|Kpụrụ mkpọ n'ụbọchị 2 ma ọ bụ 3 ọ bụla mgbe ha dị nro. Mkpọ ochie na-eme ka osisi ghara ịmịpụta.
+308|Ihe ize ndụ dị elu nke ọrịa ero
+309|Ọrịa ero nwere ike ịgbasa
+310|Ụbọchị ọkụ na-abịa
+311|Oge ụkọ mmiri
+312|Ọ nweghị ihe ize ndụ ihu igwe dị mkpa
+313|A chọrọ nbanye
+314|Oge gị agwụla, biko banye ọzọ
+315|Ahụghị akaụntụ ahụ, biko banye ọzọ
+316|A chọrọ aha, email na okwuntughe
+317|Okwuntughe ga-adị opekata mpe mkpụrụ edemede 8
+318|Edebanyela email ahụ
+319|A chọrọ email na okwuntughe
+320|Email ma ọ bụ okwuntughe ezighi ezi
+321|Email ahụ na koodu mgbake adabaghị
+322|Okwuntughe ezighi ezi
+323|Ahụghị onye ọrụ ahụ
+324|Asụsụ a akwadoghị
+325|Okwuntughe ahụ ezighi ezi
+326|Foto ahụ buru oke ibu (kacha 8 MB)
+327|Ahụghị ihe ubi ahụ
+328|Nchọpụta emeghị, biko nwaa ọzọ
+329|Ahụghị onyonyo ahụ
+330|A chọrọ aha ubi
+331|A chọrọ aha ihe ubi
+332|Tinye ụbọchị ịkụ ziri ezi
+333|Họrọ ụdị ọnụ ahịa
+334|Tinye ego e mefuru dị ka ọnụọgụ karịrị 0
+335|Ahụghị ọnụ ahịa ahụ
+336|Tinye ọnụọgụ owuwe ihe ubi dị ka ọnụọgụ karịrị 0
+337|Họrọ nkeji (kg, akpa, tọn ma ọ bụ nkata)
+338|Ire ahịa ga-abụ ọnụọgụ, ma ọ bụ hapụ ya efu
+339|Ahụghị owuwe ihe ubi ahụ
+340|Kọwaa ọrụ ahụ
+341|Họrọ ụbọchị ọ ga-agwụ
+342|Ahụghị ọrụ ahụ
+343|Okwuntughe
+344|Aha
+345|Mkpụrụ
+346|Fatịlaịza
+347|Ọgwụ ụmụ ahụhụ
+348|Ndị ọrụ
+349|Mmiri
+350|Njem
+351|Ọzọ
+352|kg
+353|akpa
+354|tọn
+355|nkata
+356|Ọrụ {n} taa
+357|Ọrụ {n} taa
+358|Ihe {n} ị ga-elebara anya
+359|Ihe {n} ị ga-elebara anya
+360|Ọrụ {n} taa.
+361|Ọrụ {n} taa.
+362|Ihe {n} ị ga-elebara anya n'ubi gị.
+363|Ihe {n} ị ga-elebara anya n'ubi gị.
+364|{a} na {b}.
+365|ọrụ meghere
+366|ọrụ meghere
+367|ruru oge
+368|mfu ruo ugbu a
+369|uru ruo ugbu a
+370|ihe ubi na ubi {n}
+371|ihe ubi na ubi {n}
+372|ihe ubi na ubi {n}
+373|ihe ubi na ubi {n}
+374|Enweghị ebe
+375|{n} ha
+376|Ihe ubi {n}
+377|Ihe ubi {n}
+378|Ụbọchị {n} gafere oge
+379|Ụbọchị {n} gafere oge
+380|Hichapụ {name} na ihe ubi ya niile na nlele ya niile?
+381|Hichapụ {name} na nlele ya?
+382|Hichapụ akaụntụ gị na data gị niile? Enweghị ike ịlaghachi azụ.
+383|Hichapụ ndenye a?
+384|Owuwe ihe ubi: {q} {u}
+385|E wepụtara: {list}
+386|{hello}, {name}
+387|ruo {date}
+388|Oge owuwe ihe ubi: site {from} ruo {to}
+389|Oge owuwe ihe ubi a na-ahụkarị agafeela (site {from} ruo {to}). Ọ bụrụ na ihe ubi ka nọ n'ubi, lelee ma ọ dị njikere.
+390|· Izu {n} n'ime ihe dị ka {total}
+391|Ụbọchị ịkụ bụ {date}. Lee ka izu ndị mbụ si dị.
+392|Tinye ụbọchị ịkụ ka ị hụ ihe ị ga-eme n'izu ọ bụla maka {crop}, na mgbe ị ga-atụ anya owuwe ihe ubi.
+393|Enweghị ndekọ oge maka ihe ubi a ugbu a. Jụọ onye ọrụ ndụmọdụ ugbo gị maka kalịnda ịkụ nke mpaghara gị.
+394|Ọrụ {n} gafere oge
+395|Ọrụ {n} gafere oge
+396|Lelee {crop} ọzọ
+397|{farm}: achọtara {condition} ụbọchị {n} gara aga.
+398|{condition} nso {farm}
+399|Ubi {n} kọrọ ya na {crop} n'ime {km} km
+400|. Ị hụkwara ya.
+401|. Lelee osisi gị.
+402|E kụrụ na {date}
+403|Owuwe ihe ubi {date}
+404|Nlele {n}
+405|Nlele {n}
+406|Uru {amount}
+407|Mfu {amount}
+408|Ọrụ {n} oge ruru
+409|Ọrụ {n} oge ruru
+410|Ụbọchị {n} agafeela kemgbe nlele ikpeazụ ({condition}). Were foto ọhụrụ ka ị hụ ma osisi ahụ na-agbake.
+411|Ụbọchị {n} agafeela kemgbe nlele ikpeazụ ({condition}). Were foto ọhụrụ ka ị hụ ma osisi ahụ na-agbake.
+412|Lelee ọzọ n'ime ụbọchị {n}
+413|Lelee ọzọ n'ime ụbọchị {n}
+414|Nlele ikpeazụ chọtara {condition}. Foto n'ime otu izu ga-egosi ma ọgwụgwọ ahụ na-arụ ọrụ.
+415|Ubi {n} ndị ọzọ n'ime {km} km kọkwara ya
+416|O nwere ike ịbụ na ọ na-agbasa n'ógbè gị. Lelee ubi ndị dị nso ma gwa onye ọrụ ndụmọdụ ugbo gị.
+417|E tinyere ọrụ {n} n'atụmatụ gị
+418|E tinyere ọrụ {n} n'atụmatụ gị
+419|Tụọ ha akara n'okpuru mgbe ị na-eme ha.
+420|Na-agbake
+421|Enweghị mgbanwe
+422|Na-akawanye njọ
+423|ntụkwasị obi dị ala
+424|ntụkwasị obi dị etiti
+425|ntụkwasị obi dị elu
+426|Tupu, {date}
+427|Ugbu a, {date}
+428|Ị jiriela nlele {limit} niile taa. Nke ọ bụla na-adị njikere ọzọ awa 24 ka e jiri ya gasịrị.
+429|Nlele {remaining} fọrọ n'ime {limit} taa.
+430|Ngụkọta ego e mefuru
+431|Ngụkọta ire ahịa
+432|Nsonaazụ
+433|Nlele AI
+434|E kwadebere na {date}
+435|Ihe achọtara
+436|Ogo njọ
+437|Ọganihu
+438|E wepụtara
+439|Ego
+440|E mefuru {amount}
+441|Ire ahịa {amount}
+442|Nlele AgriLens maka {crop}: {condition} ({severity}).
+443|Nlele AgriLens: {condition} ({severity}).
+444|Ihe a ga-eme:
+445|Na-akwado foto…
+446|Na-enyocha akwụkwọ…
+447|Na-akpọte sava. Nke a nwere ike were ruo otu nkeji oge mbụ. Biko chere...
+448|Isiokwu: {name}
+449|E lelela foto {n} echekwara.
+450|E lelela foto {n} echekwara.
+451|Anyị enweghị ike ịchọta ebe ubi a. Jiri aha obodo ma ọ bụ obodo ukwu, dịka Enugu, Nigeria.
+452|Gbanwee ụbọchị a kụrụ ihe ubi
+453|Ọ bụrụ na ị chefuo okwuntughe gị, koodu a bụ naanị ụzọ ị ga-esi banye n'akaụntụ gị ọzọ. Ọ na-arụ ọrụ otu ugboro, ị ga-enweta nke ọhụrụ.
+454|Debe ụbọchị a kụrụ ihe ubi

@@ -1,9 +1,13 @@
+// Languages the app can speak. "label" is the name shown in the picker (in that language),
+// "prompt" is how the AI is told which language to write diagnoses in.
 const LANGUAGES = {
   en: { label: "English", prompt: "English" },
-  pcm: { label: "Pidgin", prompt: "Nigerian Pidgin English" },
   ig: { label: "Igbo", prompt: "Igbo" },
-  ha: { label: "Hausa", prompt: "Hausa" },
-  yo: { label: "Yoruba", prompt: "Yoruba" },
+  pcm: { label: "Pidgin", prompt: "Nigerian Pidgin English" },
+  fr: { label: "Français", prompt: "French" },
+  es: { label: "Español", prompt: "Spanish" },
+  ja: { label: "日本語", prompt: "Japanese" },
+  nl: { label: "Nederlands", prompt: "Dutch" },
 };
 
 const isValidLanguage = (code) => Object.prototype.hasOwnProperty.call(LANGUAGES, code);

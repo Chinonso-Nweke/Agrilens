@@ -1,0 +1,455 @@
+0|Language wey results go use
+1|Sign out
+2|Put AgriLens for dis phone
+3|Download di Android app
+4|Add wetin you spend and wetin you harvest for crop ledger, and your money for di last 6 months go show here.
+5|Money wey you spend
+6|Money wey you collect
+7|Your leaf checks for di last 8 weeks go show here, e go dey arranged by how serious each one be.
+8|Healthy
+9|Small
+10|Medium
+11|Serious
+12|Open dem below and tick dem when you don finish.
+13|Dey need your attention
+14|Work for today
+15|Nothing dey due. Work from your treatment plan go show here when e reach time.
+16|Dey come soon
+17|Money and crop health
+18|Money wey enter and wey comot, last 6 months
+19|Where di money go
+20|Profit by crop
+21|Leaf checks, last 8 weeks
+22|No group of disease report dey near dis farm for di last 3 weeks.
+23|Dem report am near you
+24|Anonymous reports from oda farmers for di last 3 weeks.
+25|Sabi wetin dey do your crop before e spread.
+26|Snap leaf photo, get wetin fit cause am and wetin to do, and keep record for every farm.
+27|Your name
+28|Email
+29|At least 8 characters
+30|You forget password?
+31|You forget your password?
+32|Use di recovery code wey dem show you when you open your account, or di last one wey you make for
+33|Privacy and data
+34|Recovery code
+35|E go look like ABCD-EFGH-JKLM-NPQR. Big or small letter and dash no matter.
+36|New password
+37|Reset password
+38|Go back to sign in
+39|Keep dis code well.
+40|Your recovery code
+41|Copy
+42|Download
+43|I don save my recovery code for safe place
+44|Continue
+45|Dey load your farms…
+46|Your farms
+47|Pick one farm to see di crops.
+48|Open
+49|No farm yet
+50|Add your first farm for below, den add di crops wey you dey plant for am.
+51|Add farm
+52|Farm name
+53|Place
+54|Town and country, like Enugu, Nigeria. Dem dey use am for weather alert.
+55|Size (hectares)
+56|Save farm
+57|Dem dey keep your farms, costs, harvests and leaf photos for your account. Dem dey also send photos go one AI service to get each diagnosis. You fit download your data or delete your account anytime.
+58|Share my disease checks anonymously with farmers wey dey near
+59|Na only di disease name, crop and rough distance dem dey use, and na only when at least 2 different farmers report di same thing. Dem no dey ever show your name or farm.
+60|Download my data
+61|Delete my account
+62|Dis one go remove everything and you no fit undo am. Put your password to confirm.
+63|Delete account and all data
+64|Dey load…
+65|Farm record
+66|Delete farm
+67|Time to check again
+68|No crop dey dis farm
+69|Add crop to start to check leaves.
+70|Add crop
+71|Crop
+72|Variety
+73|Date wey you plant am
+74|Dem dey use am for crop calendar
+75|Harvest wey you dey expect
+76|Notes
+77|Save crop
+78|Farms
+79|Time to check again
+80|E fit spread
+81|E fit also be:
+82|Wetin to do
+83|How to stop am
+84|Share for WhatsApp
+85|Delete crop
+86|Add leaf photo
+87|Make one leaf wey get problem full di frame, with good light.
+88|Check dis leaf
+89|Results dey write for
+90|. You fit change dis one for top of di page. AgriLens dey give guidance, no be lab result. If damage serious or e dey spread, show di plant to your local extension officer.
+91|Past checks
+92|No check yet
+93|Your first result go show here.
+94|Go back to farm
+95|Your plan
+96|No work yet. After check, di treatment steps go turn work with date here.
+97|Add
+98|Costs and harvest
+99|Sales
+100|Add cost
+101|Wetin for
+102|Amount (₦)
+103|Date
+104|Note
+105|Save cost
+106|Record harvest or sale
+107|Amount wey you harvest
+108|Unit
+109|Money from sales (₦)
+110|Save harvest
+111|Delete
+112|Nothing don dey recorded yet
+113|Add wetin you spend and wetin you harvest to see your profit.
+114|Planting date
+115|Save date
+116|Di normal timing for common varieties for Nigeria. Your variety, soil and rain fit change dem, so follow your extension officer advice if e no be di same.
+117|Crop calendar
+118|Harvest window don open
+119|Do now
+120|No task dey due dis week.
+121|Print or save as PDF
+122|Download CSV
+123|Costs
+124|Harvests and sales
+125|Plant health checks
+126|Nothing dey recorded for dis crop yet.
+127|No crop dey recorded for dis farm yet.
+128|Dem prepare am with AgriLens from figures wey di farmer put. Di plant health checks come from AI tool and na guidance, no be lab result.
+129|Dey prepare di report…
+130|Check now
+131|Weather alerts
+132|Dey check di weather…
+133|Each day dey show high and low temperature, rain and humidity for di next 5 days. Di alerts na guidance only and dem dey show am for English.
+134|Delete work
+135|Today
+136|Enugu, Nigeria
+137|Cassava, maize, tomato…
+138|If you want
+139|Soil, fertiliser wey you use, anything wey you wan remember
+140|Leaf photo from dis check
+141|Di photo before
+142|Di latest photo
+143|Leaf photo
+144|Add work, like spray or weed
+145|Work
+146|Due date
+147|Spending by category
+148|If you want, like who buy am
+149|Delete dis entry
+150|Progress to di end of di harvest window
+151|Five day forecast
+152|Copy don complete.
+153|E no work to copy. Select di code and copy am by hand.
+154|You no get recovery code yet. Make one for Privacy and data.
+155|Dem don delete your account and all your data.
+156|No connection. Di photo dey saved for your phone and dem go check am when you come online.
+157|E no work to share di file:
+158|Connection still no dey. Di photos dey safe for dis phone.
+159|No internet connection. Check your data or Wi-Fi and try again.
+160|Abeg sign in again
+161|We no see di farm
+162|Dem no support to save for dis device
+163|Automatic
+164|Light
+165|Dark
+166|Tomorrow
+167|Done
+168|Good morning
+169|Good afternoon
+170|Good evening
+171|All clear. Nothing dey due today.
+172|Sign in
+173|Open your account
+174|Open account
+175|You be new here?
+176|You don get account already?
+177|Open account
+178|Your checks go help farmers wey dey near.
+179|Dem no dey share your checks again.
+180|Profit
+181|Loss
+182|Planted
+183|No damage
+184|Dem never set di planting date
+185|Dem no record di planting date
+186|Save or send
+187|Maize
+188|Germination and settling
+189|Vegetative growth
+190|Tasselling and silking
+191|Grain filling
+192|Maturity and drying
+193|Replace seeds wey no comot
+194|Fill di gaps inside di first 10 days make di stand dey even.
+195|First weeding, thin di plants and put NPK
+196|Thin am to 1 or 2 healthy plants for each stand and put NPK fertiliser small distance from di plants.
+197|Second weeding and top-dress with nitrogen
+198|Put urea or CAN when plants reach knee, when moisture dey for di soil.
+199|Watch for fall armyworm
+200|Look inside di leaf whorls for caterpillars and torn holes. Check two times for week and act early.
+201|Keep di crop watered when e dey tassel
+202|Dry spell when e dey tassel and silk go cut di yield well well. Mulch or irrigate if you fit.
+203|Check if di cobs don ready
+204|Di husk go dry and turn brown, di grains go hard. Harvest when e don mature.
+205|Dry di cobs well before you store
+206|Wet grain dey grow mould wey fit carry aflatoxin. Dry am until di grains hard, den store for clean, dry bags.
+207|Cassava
+208|Sprouting
+209|Canopy development
+210|Tuber bulking
+211|Maturity
+212|Replace cuttings wey no sprout
+213|Replant di gaps with fresh, healthy stems.
+214|First weeding
+215|Cassava dey grow slow for first, so weed fit cover am quick.
+216|Put NPK fertiliser and weed again
+217|Put fertiliser for ring small distance from each plant.
+218|Third weeding before di canopy close
+219|When leaves cover di ground, weed no go get sun again.
+220|Check leaves for mosaic and blight
+221|Comot and burn plants wey show yellow mosaic patterns or wilting shoots so dem no go spread.
+222|Dig one plant to check tuber size
+223|Dis one go show how near di field dey to harvest.
+224|Harvest window dey open
+225|Harvest when tubers big reach for your market. Cassava dey spoil inside few days after you pull am, so dig only wetin you fit sell or process quick.
+226|Yam
+227|Vine growth
+228|Weed with care so di mounds and young vines no go spoil.
+229|Stake di vines
+230|Give each vine wey dey sprout stake or support so leaves go get more light.
+231|Second weeding and mulch
+232|Mulch dey keep di mounds cool and wet.
+233|Third weeding
+234|Keep weed down while di vines still dey fill up.
+235|Watch for anthracnose and yam beetles
+236|Look for dark leaf spots, dieback and tubers wey dem chew. Comot di vines wey spoil well well.
+237|Harvest when di vines turn yellow and dry. Handle di tubers softly so dem no cut.
+238|Rice
+239|Settling
+240|Tillering
+241|Panicle formation and flowering
+242|First weeding and put NPK
+243|Weed early, because rice no fit compete with weed for di first weeks.
+244|Top-dress with nitrogen when e dey till
+245|Put urea when plants dey produce side shoots.
+246|Keep water for di field and check for blast
+247|Look for diamond-shape leaf spots wey get grey middle.
+248|Keep di field watered when e dey flower
+249|Water stress when e dey flower dey leave empty grains.
+250|Drain di field before harvest
+251|Drain 1 to 2 weeks before you cut so di ground go firm.
+252|Harvest when most grains don turn straw colour and di rest don firm.
+253|Tomato
+254|Settling after you transplant
+255|Flowering and fruit set
+256|Harvest period
+257|Stake di plants and mulch
+258|Staking dey keep fruit comot from wet soil, wey dey reduce rot.
+259|Weed and put fertiliser
+260|Put NPK small distance from di stems.
+261|Prune side shoots and tie di plants
+262|Comot di lower leaves wey touch di soil.
+263|Check for blights, leaf curl and whiteflies
+264|Check leaves two times for week. Comot infected leaves early and act for di first spots.
+265|Put fertiliser wey get plenty potassium when e dey flower
+266|Potassium dey help fruit set and quality.
+267|Pick when fruits start to turn red and handle dem softly so dem no spoil for transport.
+268|Pepper
+269|Weed and put NPK fertiliser
+270|Keep fertiliser away from di leaves and stems.
+271|Mulch dey cut weed and dey keep moisture inside.
+272|Check for leaf curl, thrips and mites
+273|Look under di leaves. Curling or silver marks na early signs.
+274|Dis one dey help fruit set.
+275|Pick fruits as dem dey colour and keep picking regular to get more.
+276|Cowpea (beans)
+277|Flowering and podding
+278|Pod filling and drying
+279|First weeding and thin di plants
+280|Comot weed before dem shade di young plants.
+281|Second weeding
+282|Keep di field clean until e flower.
+283|Check for aphids and pod borers
+284|Na when e dey flower pests dey do di most damage. Check di flowers and young pods two times for week.
+285|Pick pods when dem dry and brown, and harvest for batches as dem dey ripe.
+286|Dry and store for airtight bags
+287|Sealed bags dey protect against weevils.
+288|Groundnut
+289|Flowering and pegging
+290|Pod filling
+291|Weed and cover soil round di plants
+292|Light soil round di stems dey help di pegs enter di soil.
+293|Put gypsum when e dey flower
+294|Calcium dey help pods fill well.
+295|Check for leaf spot
+296|Look for dark spots for leaves and act early.
+297|Harvest when leaves turn yellow and pods dey rattle. Pull few plants to check.
+298|Dry di pods quick
+299|Slow drying dey allow mould grow wey fit carry aflatoxin.
+300|Okra
+301|Flowering
+302|Thin di plants and weed
+303|Keep 1 healthy plant for each stand.
+304|Put fertiliser
+305|Check for flea beetles and leaf curl
+306|Look for small holes for leaves and curled shoots.
+307|Pick pods every 2 or 3 days while dem still soft. Old pods dey make di plant stop to produce.
+308|Big risk of fungal diseases
+309|Fungal diseases fit spread
+310|Very hot days dey come
+311|Dry spell
+312|No big weather risk
+313|You must sign in
+314|Session don expire, abeg sign in again
+315|We no see di account, abeg sign in again
+316|Name, email and password dey required
+317|Password must reach at least 8 characters
+318|Dem don register dat email already
+319|Email and password dey required
+320|Wrong email or password
+321|Dat email and recovery code no match
+322|Wrong password
+323|We no see di user
+324|Dem no support dis language
+325|Dat password no correct
+326|Di photo too big (max 8 MB)
+327|We no see di crop
+328|Diagnosis fail, abeg try again
+329|We no see di image
+330|Farm name dey required
+331|Crop name dey required
+332|Put correct planting date
+333|Pick cost category
+334|Put di amount wey you spend as number wey pass 0
+335|We no see di cost
+336|Put di harvest amount as number wey pass 0
+337|Pick unit (kg, bags, tonnes or baskets)
+338|Sales must be number, or leave am empty
+339|We no see di harvest
+340|Describe di work
+341|Pick due date
+342|We no see di work
+343|Password
+344|Name
+345|Seed
+346|Fertiliser
+347|Pesticide
+348|Labour
+349|Water
+350|Transport
+351|Oda
+352|kg
+353|bags
+354|tonnes
+355|baskets
+356|{n} work to do today
+357|{n} works to do today
+358|{n} thing to watch
+359|{n} things to watch
+360|{n} work to do today.
+361|{n} works to do today.
+362|{n} thing to watch for your farms.
+363|{n} things to watch for your farms.
+364|{a} and {b}.
+365|work wey open
+366|works wey open
+367|late
+368|loss so far
+369|profit so far
+370|crop for {n} farm
+371|crop for {n} farms
+372|crops for {n} farm
+373|crops for {n} farms
+374|No place
+375|{n} ha
+376|{n} crop
+377|{n} crops
+378|{n} day late
+379|{n} days late
+380|Delete {name} and all im crops and checks?
+381|Delete {name} and im checks?
+382|Delete your account and all your data? You no fit undo dis one.
+383|Delete dis entry?
+384|Harvest: {q} {u}
+385|Wetin you harvest: {list}
+386|{hello}, {name}
+387|until {date}
+388|Harvest window: {from} to {to}
+389|Di normal harvest window don pass ({from} to {to}). If di crop still dey di field, check if e don ready.
+390|· Week {n} of about {total}
+391|Di planting date na {date}. Dis na how di first weeks go look.
+392|Add di planting date to see wetin to do every week for {crop}, and when to expect harvest.
+393|We no get timeline for dis crop yet. Ask your extension officer for di local planting calendar.
+394|{n} late work
+395|{n} late works
+396|Check {crop} again
+397|{farm}: dem see {condition} {n} days ago.
+398|{condition} near {farm}
+399|{n} farms report am for {crop} inside {km} km
+400|. You don see am too.
+401|. Check your own plants.
+402|Planted for {date}
+403|Harvest {date}
+404|{n} check
+405|{n} checks
+406|Profit {amount}
+407|Loss {amount}
+408|{n} task dey due
+409|{n} tasks dey due
+410|E don reach {n} day since di last check ({condition}). Take new photo make you see if di plant dey improve.
+411|E don reach {n} days since di last check ({condition}). Take new photo make you see if di plant dey improve.
+412|Check again inside {n} day
+413|Check again inside {n} days
+414|Di last check find {condition}. Photo after one week go show if di treatment dey work.
+415|{n} oda farms inside {km} km report dis one too
+416|E fit dey spread for your area. Look di farms wey dey near and tell your extension officer.
+417|{n} work don add to your plan
+418|{n} works don add to your plan
+419|Tick dem for below as you dey do dem.
+420|E dey improve
+421|No change
+422|E dey worse
+423|low confidence
+424|medium confidence
+425|high confidence
+426|Before, {date}
+427|Now, {date}
+428|You don use all {limit} checks for today. Each one go free again 24 hours after you use am.
+429|{remaining} of {limit} checks remain for today.
+430|Total money wey you spend
+431|Total sales
+432|Result
+433|AI checks
+434|Dem prepare am on {date}
+435|Wetin dem find
+436|How serious
+437|Progress
+438|Wetin you harvest
+439|Amount
+440|Spent {amount}
+441|Sales {amount}
+442|AgriLens check for {crop}: {condition} ({severity}).
+443|AgriLens check: {condition} ({severity}).
+444|Wetin to do:
+445|Dey prepare di photo…
+446|Dey look di leaf…
+447|Dey wake di server. E fit take up to one minute di first time. Abeg wait...
+448|Theme: {name}
+449|{n} saved photo don dey checked.
+450|{n} saved photos don dey checked.
+451|We no fit find where dis farm dey. Use town or city name, like Enugu, Nigeria.
+452|Change di date wey you plant
+453|If you ever forget your password, dis code na di only way to enter your account again. E dey work one time only, then you go get new one.
+454|Set di date wey you plant

@@ -85,6 +85,11 @@ All routes except `/api/auth/*` need `Authorization: Bearer <token>`.
 | GET | `/api/farms/:id/outbreaks` | Anonymous disease reports from other farmers within 40 km (last 21 days) |
 | PATCH | `/api/auth/signals` | Opt in or out of sharing your checks anonymously (`share`) |
 
+## What is new in 1.5
+
+- **Forgot password.** There is no email service, so each account gets a one-time recovery code (shown once at sign-up, stored only as a hash). On the sign-in screen, "Forgot password?" takes your email and recovery code and lets you set a new password; a fresh code is issued each time. Signed-in users can make a new code under Privacy and data (`POST /api/auth/recovery-code`). Accounts created before 1.5 have no code until they make one there.
+- **Seven languages for the whole app**: English, Igbo, Pidgin, French, Spanish, Japanese and Dutch. Menus, buttons, messages, dates and the AI diagnosis all follow the chosen language, on the sign-in screen too. English is the key text; translations live in `scripts/i18n-src/<lang>.txt`. After adding text to the app, run `node scripts/build-i18n.js` (appends keys), add the lines to each language file, then `node scripts/build-i18n-langs.js` (checks nothing is missing and `{placeholders}` match). Igbo and Pidgin should be reviewed by native speakers.
+
 ## What is new in 1.4
 
 - **Today screen**: jobs due, late jobs, weather and disease alerts, and charts for money (6 months), spending by category, profit by crop and leaf checks per week.

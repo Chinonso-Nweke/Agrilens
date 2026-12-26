@@ -11,7 +11,9 @@
     authMode: "login",
   };
 
-  const LANGUAGES = { en: "English", pcm: "Pidgin", ig: "Igbo", ha: "Hausa", yo: "Yoruba" };
+  const LANGUAGES = I18N.names; // English, Igbo, Pidgin, Français, Español, 日本語, Nederlands
+  const tx = I18N.t; // tx("Delete {name}?", { name }) -> translated text
+  const tr = I18N.tr; // translate a message that is already a whole sentence
   const naira = (n) =>
     new Intl.NumberFormat("en-NG", { style: "currency", currency: "NGN", maximumFractionDigits: 0 }).format(n || 0);
 
@@ -37,6 +39,10 @@
   });
 
   const currentLanguage = () => LANGUAGES[state.user?.language] || "English";
+  // Picks the app's language: loads it, then redraws the screen.
+  function setLanguage(code, done) {
+    I18N.load(code, done || (() => render()));
+  }
   const languageOptions = (selected) =>
     Object.entries(LANGUAGES)
       .map(([code, label]) => `<option value="${code}"${code === (selected || "en") ? " selected" : ""}>${label}</option>`)
@@ -83,7 +89,7 @@
     const next = THEMES[(THEMES.indexOf(getTheme()) + 1) % THEMES.length];
     try { localStorage.setItem("agrilens_theme", next); } catch {}
     applyTheme(next);
-    toast("Theme: " + THEME_NAMES[next]);
+    toast(tx("Theme: {name}", { name: tx(THEME_NAMES[next]) }));
   });
   // Theme buttons are drawn with every screen, so fill each new one in as it appears.
   new MutationObserver(() => {
@@ -100,7 +106,7 @@
   const fmtDate = (s) => {
     if (!s) return "";
     const d = new Date(s.includes("T") ? s : s.replace(" ", "T") + "Z");
-    return isNaN(d) ? s : d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+    return isNaN(d) ? s : d.toLocaleDateString(I18N.locale(), { day: "numeric", month: "short", year: "numeric" });
   };
 
   async function api(path, opts = {}) {
@@ -219,11 +225,10 @@
           await api("/auth/language", { method: "PATCH", body: { language } });
           state.user = { ...state.user, language };
           localStorage.setItem("agrilens_user", JSON.stringify(state.user));
-          const note = document.getElementById("langnote");
-          if (note) note.textContent = currentLanguage();
+          setLanguage(language); // the whole screen changes language, not just the results
         } catch (err) {
           sel.value = state.user?.language || "en";
-          alert(err.message);
+          alert(tr(err.message));
         }
       };
     }
@@ -236,7 +241,7 @@
     const div = document.createElement("div");
     div.className = "msg err";
     div.setAttribute("role", "alert");
-    div.textContent = message;
+    div.textContent = tr(message);
     container.prepend(div);
   }
 
@@ -248,11 +253,11 @@
     const v = a >= 1e6 ? (a / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M" : a >= 1e3 ? Math.round(a / 1e3) + "k" : String(Math.round(a));
     return (n < 0 ? "-" : "") + v;
   };
-  const monthName = (ym) => new Date(ym + "-01T00:00:00").toLocaleDateString(undefined, { month: "short" });
+  const monthName = (ym) => new Date(ym + "-01T00:00:00").toLocaleDateString(I18N.locale(), { month: "short" });
 
   function dueLabel(due, today) {
     const diff = Math.round((Date.parse(due) - Date.parse(today)) / 86400000);
-    if (diff < 0) return { text: `${-diff} day${diff === -1 ? "" : "s"} late`, cls: "late" };
+    if (diff < 0) return { text: tx(diff === -1 ? "{n} day late" : "{n} days late", { n: -diff }), cls: "late" };
     if (diff === 0) return { text: "Today", cls: "today" };
     if (diff === 1) return { text: "Tomorrow", cls: "" };
     return { text: fmtDate(due), cls: "" };
@@ -335,7 +340,7 @@
           })
           .join("");
         const d = new Date(w.week + "T00:00:00");
-        const lab = d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+        const lab = d.toLocaleDateString(I18N.locale(), { day: "numeric", month: "short" });
         return `${seg}${total(w) ? `<text class="val" x="${x + bw / 2}" y="${y - 3}" text-anchor="middle">${total(w)}</text>` : ""}<text class="lab sm" x="${x + bw / 2}" y="${base + 14}" text-anchor="middle">${esc(lab)}</text>`;
       })
       .join("");
@@ -356,14 +361,14 @@
 
   function dashboardHtml(d) {
     const hour = new Date().getHours();
-    const hello = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+    const hello = tx(hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening");
     const t = d.totals;
     const attention = [];
-    if (t.overdue) attention.push(`<li class="a-late"><strong>${t.overdue} late job${t.overdue === 1 ? "" : "s"}</strong><span>Open them below and tick them off when done.</span></li>`);
+    if (t.overdue) attention.push(`<li class="a-late"><strong>${tx(t.overdue === 1 ? "{n} late job" : "{n} late jobs", { n: t.overdue })}</strong><span>Open them below and tick them off when done.</span></li>`);
     for (const r of d.recheck)
-      attention.push(`<li class="a-warn"><strong>Re-check ${esc(r.crop)}</strong><span>${esc(r.farm)}: ${esc(r.condition)} was found ${r.days} days ago. <a href="#/crop/${r.crop_id}">Take a new photo</a>.</span></li>`);
+      attention.push(`<li class="a-warn"><strong>${esc(tx("Re-check {crop}", { crop: r.crop }))}</strong><span>${esc(tx("{farm}: {condition} was found {n} days ago.", { farm: r.farm, condition: r.condition, n: r.days }))} <a href="#/crop/${r.crop_id}">Take a new photo</a>.</span></li>`);
     for (const o of d.outbreaks)
-      attention.push(`<li class="a-out"><strong>${esc(o.condition)} near ${esc(o.farm)}</strong><span>${o.farms} farms reported it on ${esc(o.crop)} within ${o.within_km} km${o.matches_yours ? ". You have seen it too." : ". Check your own plants."}</span></li>`);
+      attention.push(`<li class="a-out"><strong>${esc(tx("{condition} near {farm}", { condition: o.condition, farm: o.farm }))}</strong><span>${esc(tx("{n} farms reported it on {crop} within {km} km", { n: o.farms, crop: o.crop, km: o.within_km }))}${esc(tx(o.matches_yours ? ". You have seen it too." : ". Check your own plants."))}</span></li>`);
     for (const w of d.weather)
       for (const a of w.alerts)
         attention.push(`<li class="${a.level === "high" ? "a-late" : "a-warn"}"><strong>${esc(a.title)}</strong><span><a href="#/farm/${w.farm_id}">${esc(w.farm)}</a></span></li>`);
@@ -374,19 +379,24 @@
     return `
       <section class="today" aria-label="Today">
         <div class="hero">
-          <p class="eyebrow">${esc(new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }))}</p>
-          <h2>${hello}, ${esc((state.user?.name || "").split(" ")[0] || "farmer")}</h2>
+          <p class="eyebrow">${esc(new Date().toLocaleDateString(I18N.locale(), { weekday: "long", day: "numeric", month: "long" }))}</p>
+          <h2>${esc(tx("{hello}, {name}", { hello, name: (state.user?.name || "").split(" ")[0] || "farmer" }))}</h2>
           <p class="hero-line">${
             d.tasks.length
-              ? `${d.tasks.length} job${d.tasks.length === 1 ? "" : "s"} to do today${attention.length ? ` and ${attention.length} thing${attention.length === 1 ? "" : "s"} to watch` : ""}.`
+              ? attention.length
+                ? tx("{a} and {b}.", {
+                    a: tx(d.tasks.length === 1 ? "{n} job to do today" : "{n} jobs to do today", { n: d.tasks.length }),
+                    b: tx(attention.length === 1 ? "{n} thing to watch" : "{n} things to watch", { n: attention.length }),
+                  })
+                : tx(d.tasks.length === 1 ? "{n} job to do today." : "{n} jobs to do today.", { n: d.tasks.length })
               : attention.length
-              ? `${attention.length} thing${attention.length === 1 ? "" : "s"} to watch on your farms.`
-              : "All clear. Nothing is due today."
+              ? tx(attention.length === 1 ? "{n} thing to watch on your farms." : "{n} things to watch on your farms.", { n: attention.length })
+              : tx("All clear. Nothing is due today.")
           }</p>
           <div class="tiles">
             <div class="tile"><span class="ti"><b>${t.open_tasks}</b>${icon("jobs")}</span><span>open job${t.open_tasks === 1 ? "" : "s"}</span></div>
             <div class="tile${t.overdue ? " warn" : ""}"><span class="ti"><b>${t.overdue}</b>${icon("late")}</span><span>late</span></div>
-            <div class="tile"><span class="ti"><b>${t.crops}</b>${icon("crops")}</span><span>crop${t.crops === 1 ? "" : "s"} on ${t.farms} farm${t.farms === 1 ? "" : "s"}</span></div>
+            <div class="tile"><span class="ti"><b>${t.crops}</b>${icon("crops")}</span><span>${tx((t.crops === 1 ? "crop" : "crops") + " on {n} " + (t.farms === 1 ? "farm" : "farms"), { n: t.farms })}</span></div>
             <div class="tile${profit < 0 ? " warn" : ""}"><span class="ti"><b>${profit < 0 ? "-" : ""}₦${short(Math.abs(profit))}</b>${icon("profit")}</span><span>${profit < 0 ? "loss" : "profit"} so far</span></div>
           </div>
         </div>
@@ -441,10 +451,11 @@
 
   // ---------- views ----------
   function viewAuth() {
+    if (state.authMode === "forgot") return viewForgot();
     const login = state.authMode === "login";
     app.innerHTML = `
       <div class="wrap">
-        <div class="authbar"><a class="brand" href="#/">Agri<span>Lens</span></a>${themeButton()}</div>
+        <div class="authbar"><a class="brand" href="#/">Agri<span>Lens</span></a>${authTools()}</div>
         <div class="auth">
           <div class="pitch">
             <h1>Know what is wrong with your crop before it spreads.</h1>
@@ -458,9 +469,10 @@
               <label class="field">Password${login ? "" : "<small>At least 8 characters</small>"}
                 <input name="password" type="password" autocomplete="${login ? "current-password" : "new-password"}" required>
               </label>
-              ${login ? "" : `<label class="field">Language for results<select name="language">${languageOptions("en")}</select></label>`}
+              ${login ? "" : `<label class="field">Language for results<select name="language">${languageOptions(I18N.lang)}</select></label>`}
               <button class="btn" type="submit">${login ? "Sign in" : "Create account"}</button>
             </form>
+            ${login ? `<p class="switch"><button class="linkish" id="forgotlink" type="button">Forgot password?</button></p>` : ""}
             <p class="switch">${login ? "New here?" : "Already have an account?"}
               <button class="linkish" id="switchmode">${login ? "Create an account" : "Sign in"}</button>
             </p>
@@ -472,7 +484,10 @@
       state.authMode = login ? "register" : "login";
       viewAuth();
     };
+    const forgot = document.getElementById("forgotlink");
+    if (forgot) forgot.onclick = () => { state.authMode = "forgot"; viewAuth(); };
     const form = document.getElementById("authform");
+    restoreDraft(form);
     form.onsubmit = async (e) => {
       e.preventDefault();
       const btn = form.querySelector("button[type=submit]");
@@ -481,13 +496,122 @@
       try {
         const body = Object.fromEntries(new FormData(form));
         const data = await api(`/auth/${login ? "login" : "register"}`, { method: "POST", body });
+        if (data.recovery_code) sessionStorage.setItem("agrilens_pending_code", data.recovery_code);
         setSession(data.token, data.user);
         location.hash = "#/";
-        render();
+        setLanguage(data.user.language);
       } catch (err) {
         showError(form, err.message);
         btn.disabled = false;
       }
+    };
+  }
+
+  // Theme and language switches shown at the top of the signed-out screens.
+  const authTools = () => `<div class="who">${themeButton()}
+    <label class="lang"><span class="sr">Language for results</span><select id="authlang">${languageOptions(I18N.lang)}</select></label></div>`;
+
+  // Switching language on a signed-out screen keeps what was typed (except passwords).
+  document.addEventListener("change", (e) => {
+    const el = e.target;
+    const isBar = el && el.id === "authlang";
+    const isForm = el && el.name === "language" && el.closest && el.closest("#authform");
+    if (!isBar && !isForm) return;
+    const form = document.getElementById("authform") || document.getElementById("resetform");
+    if (form) state.authDraft = { name: form.elements.name?.value || "", email: form.elements.email?.value || "" };
+    setLanguage(el.value);
+  });
+  function restoreDraft(form) {
+    const d = state.authDraft;
+    if (!form || !d) return;
+    if (form.elements.name && d.name) form.elements.name.value = d.name;
+    if (form.elements.email && d.email) form.elements.email.value = d.email;
+    state.authDraft = null;
+  }
+
+  // Forgot password: email + recovery code + new password.
+  function viewForgot() {
+    app.innerHTML = `
+      <div class="wrap">
+        <div class="authbar"><a class="brand" href="#/">Agri<span>Lens</span></a>${authTools()}</div>
+        <div class="auth">
+          <div class="pitch">
+            <h1>Forgot your password?</h1>
+            <p>Use the recovery code you were shown when you made your account, or the last one you made in <strong>Privacy and data</strong>.</p>
+          </div>
+          <div class="panel">
+            <h2>Set a new password</h2>
+            <form class="stack" id="resetform" style="margin-top:16px" novalidate>
+              <label class="field">Email<input name="email" type="email" autocomplete="email" required></label>
+              <label class="field">Recovery code<small>Looks like ABCD-EFGH-JKLM-NPQR. Capitals and dashes do not matter.</small>
+                <input name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" required></label>
+              <label class="field">New password<small>At least 8 characters</small>
+                <input name="password" type="password" autocomplete="new-password" required></label>
+              <button class="btn" type="submit">Reset password</button>
+            </form>
+            <p class="note" style="margin-top:12px">No code? It cannot be looked up, because we only keep a scrambled copy. If you are still signed in on another device, make a new one in Privacy and data.</p>
+            <p class="switch"><button class="linkish" id="backlogin" type="button">Back to sign in</button></p>
+          </div>
+        </div>
+      </div>`;
+    document.getElementById("backlogin").onclick = () => { state.authMode = "login"; viewAuth(); };
+    const form = document.getElementById("resetform");
+    restoreDraft(form);
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector("button[type=submit]");
+      btn.disabled = true;
+      showError(form, "");
+      try {
+        const data = await api("/auth/reset", { method: "POST", body: Object.fromEntries(new FormData(form)) });
+        sessionStorage.setItem("agrilens_pending_code", data.recovery_code);
+        state.authMode = "login";
+        setSession(data.token, data.user);
+        location.hash = "#/";
+        setLanguage(data.user.language);
+      } catch (err) {
+        showError(form, err.message);
+        btn.disabled = false;
+      }
+    };
+  }
+
+  // Shown once after sign-up or a password reset, and after making a new code.
+  function viewRecovery(code, onDone) {
+    code = code || sessionStorage.getItem("agrilens_pending_code");
+    app.innerHTML = `
+      <div class="wrap">
+        <div class="authbar"><a class="brand" href="#/">Agri<span>Lens</span></a>${authTools()}</div>
+        <div class="auth">
+          <div class="pitch">
+            <h1>Keep this code safe.</h1>
+            <p>If you ever forget your password, this code is the only way back into your account. It works one time, and then you get a new one.</p>
+          </div>
+          <div class="panel">
+            <h2>Your recovery code</h2>
+            <div class="codebox" id="codebox" aria-label="Recovery code">${esc(code)}</div>
+            <div class="row2" style="margin-top:12px">
+              <button class="btn ghost small" id="copycode" type="button">Copy</button>
+              <button class="btn ghost small" id="savecode" type="button">Download</button>
+            </div>
+            <label class="check" style="margin-top:16px"><input type="checkbox" id="codeok">
+              <span>I have saved my recovery code somewhere safe</span></label>
+            <button class="btn" id="codedone" type="button" disabled>Continue</button>
+          </div>
+        </div>
+      </div>`;
+    const ok = document.getElementById("codeok");
+    const go = document.getElementById("codedone");
+    ok.onchange = () => { go.disabled = !ok.checked; };
+    document.getElementById("copycode").onclick = async () => {
+      try { await navigator.clipboard.writeText(code); toast("Copied."); }
+      catch { toast("Could not copy. Select the code and copy it by hand."); }
+    };
+    document.getElementById("savecode").onclick = () =>
+      downloadFile("agrilens-recovery-code.txt", "text/plain", `AgriLens recovery code for ${state.user ? state.user.email : "your account"}\n\n${code}\n\nKeep this somewhere safe. It works once.\n`);
+    go.onclick = () => {
+      sessionStorage.removeItem("agrilens_pending_code");
+      if (onDone) onDone(); else render();
     };
   }
 
@@ -505,7 +629,7 @@
                 .map(
                   (f) => `<li><a class="item farm" href="#/farm/${f.id}">
                     <div><h3>${esc(f.name)}</h3>
-                    <div class="meta">${esc(f.location || "No location")}${f.size_hectares ? " · " + esc(f.size_hectares) + " ha" : ""} · ${f.crop_count} crop${f.crop_count === 1 ? "" : "s"}</div></div>
+                    <div class="meta">${esc(f.location || tx("No location"))}${f.size_hectares ? " · " + esc(tx("{n} ha", { n: f.size_hectares })) : ""} · ${esc(tx(f.crop_count === 1 ? "{n} crop" : "{n} crops", { n: f.crop_count }))}</div></div>
                     <span class="go">Open</span></a></li>`
                 )
                 .join("")}</ul>`
@@ -530,6 +654,11 @@
             <p style="margin:0 0 12px">Your farms, costs, harvests and leaf photos are stored in your account. Photos are also sent to an AI service to get each diagnosis. You can download your data or delete your account at any time.</p>
             <label class="check"><input type="checkbox" id="sharebox" checked>
               <span>Share my disease checks anonymously with nearby farmers<small>Only the disease name, crop and a rough distance are used, and only when at least 2 different farmers report the same thing. Your name and farm are never shown.</small></span></label>
+            <form class="stack" id="codeform" style="margin-bottom:16px">
+              <label class="field">Recovery code<small>Lets you set a new password if you forget it. Making a new one cancels the old one. Enter your password to confirm.</small>
+                <input name="password" type="password" autocomplete="current-password" required></label>
+              <button class="btn ghost small" type="submit">Make a new recovery code</button>
+            </form>
             <button class="btn ghost small" id="exportbtn" type="button">Download my data</button>
             <form class="stack" id="delform" style="margin-top:16px">
               <label class="field">Delete my account<small>This removes everything and cannot be undone. Enter your password to confirm.</small>
@@ -553,6 +682,21 @@
         }
       };
 
+      const codeForm = document.getElementById("codeform");
+      codeForm.onsubmit = async (e) => {
+        e.preventDefault();
+        showError(codeForm, "");
+        try {
+          const { recovery_code } = await api("/auth/recovery-code", { method: "POST", body: Object.fromEntries(new FormData(codeForm)) });
+          viewRecovery(recovery_code, () => render());
+        } catch (err) {
+          showError(codeForm, err.message);
+        }
+      };
+      api("/auth/me").then(({ user }) => {
+        if (user.has_recovery === false) toast("You have no recovery code yet. Make one in Privacy and data.");
+      }).catch(() => {});
+
       document.getElementById("exportbtn").onclick = async () => {
         try {
           const data = await api("/auth/export");
@@ -565,7 +709,7 @@
       delForm.onsubmit = async (e) => {
         e.preventDefault();
         showError(delForm, "");
-        if (!confirm("Delete your account and all your data? This cannot be undone.")) return;
+        if (!confirm(tx("Delete your account and all your data? This cannot be undone."))) return;
         try {
           await api("/auth/account", { method: "DELETE", body: { password: delForm.password.value } });
           await queueClearUser();
@@ -623,8 +767,8 @@
                 .map(
                   (c) => `<li><a class="item" href="#/crop/${c.id}">
                     <div><h3>${esc(c.name)}${c.variety ? " (" + esc(c.variety) + ")" : ""}</h3>
-                    <div class="meta">${c.planted_on ? "Planted " + esc(fmtDate(c.planted_on)) + " · " : ""}${c.diagnosis_count} check${c.diagnosis_count === 1 ? "" : "s"}${c.spent || c.revenue ? " · " + (c.revenue - c.spent >= 0 ? "Profit " : "Loss ") + naira(Math.abs(c.revenue - c.spent)) : ""}</div>
-                    ${recheckDue(c) ? `<span class="chip moderate">Re-check due</span>` : ""}${c.tasks_due ? `<span class="chip conf">${c.tasks_due} task${c.tasks_due === 1 ? "" : "s"} due</span>` : ""}</div>
+                    <div class="meta">${c.planted_on ? esc(tx("Planted {date}", { date: fmtDate(c.planted_on) })) + " · " : ""}${esc(tx(c.diagnosis_count === 1 ? "{n} check" : "{n} checks", { n: c.diagnosis_count }))}${c.spent || c.revenue ? " · " + esc(tx(c.revenue - c.spent >= 0 ? "Profit {amount}" : "Loss {amount}", { amount: naira(Math.abs(c.revenue - c.spent)) })) : ""}</div>
+                    ${recheckDue(c) ? `<span class="chip moderate">Re-check due</span>` : ""}${c.tasks_due ? `<span class="chip conf">${esc(tx(c.tasks_due === 1 ? "{n} task due" : "{n} tasks due", { n: c.tasks_due }))}</span>` : ""}</div>
                     <span class="go">Open</span></a></li>`
                 )
                 .join("")}</ul>`
@@ -654,7 +798,7 @@
       loadWeather(id);
       loadOutbreaks(id);
       document.getElementById("delfarm").onclick = async () => {
-        if (!confirm(`Delete ${farm.name} and all its crops and checks?`)) return;
+        if (!confirm(tx("Delete {name} and all its crops and checks?", { name: farm.name }))) return;
         await api(`/farms/${id}`, { method: "DELETE" });
         location.hash = "#/";
       };
@@ -682,25 +826,24 @@
     const left = RECHECK_DAYS - days;
     if (left <= 0) {
       return `<div class="banner due" role="status"><strong>Time to re-check</strong>
-        It has been ${days} day${days === 1 ? "" : "s"} since the last check (${esc(latest.condition)}).
-        Take a new photo to see if the plant is improving.</div>`;
+        ${esc(tx(days === 1 ? "It has been {n} day since the last check ({condition}). Take a new photo to see if the plant is improving." : "It has been {n} days since the last check ({condition}). Take a new photo to see if the plant is improving.", { n: days, condition: latest.condition }))}</div>`;
     }
-    return `<div class="banner" role="status"><strong>Re-check in ${left} day${left === 1 ? "" : "s"}</strong>
-      The last check found ${esc(latest.condition)}. A photo in a week shows whether the treatment is working.</div>`;
+    return `<div class="banner" role="status"><strong>${esc(tx(left === 1 ? "Re-check in {n} day" : "Re-check in {n} days", { n: left }))}</strong>
+      ${esc(tx("The last check found {condition}. A photo in a week shows whether the treatment is working.", { condition: latest.condition }))}</div>`;
   }
 
   function diagnosisCard(d, prev, cropName) {
     const treat = listItems(d.treatment);
     const prevent = listItems(d.prevention);
     const sev = ["none", "mild", "moderate", "severe"].includes(d.severity) ? d.severity : "none";
-    const sevLabel = { none: "No damage", mild: "Mild", moderate: "Moderate", severe: "Severe" }[sev];
-    const progress = { improving: ["none", "Improving"], same: ["mild", "No change"], worse: ["severe", "Getting worse"] }[d.progress];
+    const sevLabel = tx({ none: "No damage", mild: "Mild", moderate: "Moderate", severe: "Severe" }[sev]);
+    const progress = { improving: ["none", tx("Improving")], same: ["mild", tx("No change")], worse: ["severe", tx("Getting worse")] }[d.progress];
     const compare = Boolean(progress && prev);
     // WhatsApp is how many farmers share advice, so make that one tap.
     const shareText =
-      `AgriLens check${cropName ? " for " + cropName : ""}: ${d.condition} (${sevLabel.toLowerCase()}).` +
+      tx(cropName ? "AgriLens check for {crop}: {condition} ({severity})." : "AgriLens check: {condition} ({severity}).", { crop: cropName, condition: d.condition, severity: sevLabel.toLowerCase() }) +
       (d.summary ? `\n${d.summary}` : "") +
-      (treat.length ? `\n\nWhat to do:\n${treat.map((t) => "- " + t).join("\n")}` : "") +
+      (treat.length ? `\n\n${tx("What to do:")}\n${treat.map((t) => "- " + t).join("\n")}` : "") +
       `\n\n${location.origin}`;
     const shareHref = "https://wa.me/?text=" + encodeURIComponent(shareText);
     return `
@@ -713,7 +856,7 @@
               <span class="chip ${sev}">${sevLabel}</span>
               ${progress ? `<span class="chip ${progress[0]}">${progress[1]}</span>` : ""}
               ${d.spreads === true ? `<span class="chip moderate">Can spread</span>` : ""}
-              <span class="chip conf">${esc(d.confidence || "low")} confidence</span>
+              <span class="chip conf">${esc(tx((d.confidence || "low") + " confidence"))}</span>
             </div>
             <p class="when" style="margin-top:8px">${esc(fmtDate(d.created_at))}</p>
           </div>
@@ -722,8 +865,8 @@
           ${
             compare
               ? `<div class="compare">
-                  <figure><img alt="Previous photo" data-img="${prev.id}"><figcaption>Before, ${esc(fmtDate(prev.created_at))}</figcaption></figure>
-                  <figure><img alt="Latest photo" data-img="${d.id}"><figcaption>Now, ${esc(fmtDate(d.created_at))}</figcaption></figure>
+                  <figure><img alt="Previous photo" data-img="${prev.id}"><figcaption>${esc(tx("Before, {date}", { date: fmtDate(prev.created_at) }))}</figcaption></figure>
+                  <figure><img alt="Latest photo" data-img="${d.id}"><figcaption>${esc(tx("Now, {date}", { date: fmtDate(d.created_at) }))}</figcaption></figure>
                 </div>`
               : ""
           }
@@ -761,14 +904,14 @@
       state.flash = null;
       const flashBanner = flash
         ? `<div class="banner due" role="status">${
-            flash.nearby ? `<strong>${flash.nearby.farms} other farms within ${flash.nearby.within_km} km reported this too</strong>It may be spreading in your area. Look at nearby fields and tell your extension officer. ` : ""
-          }${flash.jobs ? `<strong>${flash.jobs} job${flash.jobs === 1 ? "" : "s"} added to your plan</strong>Tick them off below as you do them.` : ""}</div>`
+            flash.nearby ? `<strong>${esc(tx("{n} other farms within {km} km reported this too", { n: flash.nearby.farms, km: flash.nearby.within_km }))}</strong>${esc(tx("It may be spreading in your area. Look at nearby fields and tell your extension officer."))} ` : ""
+          }${flash.jobs ? `<strong>${esc(tx(flash.jobs === 1 ? "{n} job added to your plan" : "{n} jobs added to your plan", { n: flash.jobs }))}</strong>${esc(tx("Tick them off below as you do them."))}` : ""}</div>`
         : "";
       app.innerHTML = shell(
         `
         <div class="head">
           <div><h2>${esc(crop.name)}${crop.variety ? " (" + esc(crop.variety) + ")" : ""}</h2>
-          <p class="sub">${crop.planted_on ? "Planted " + esc(fmtDate(crop.planted_on)) : "Planting date not set"}${crop.expected_harvest ? " · Harvest " + esc(fmtDate(crop.expected_harvest)) : ""}</p></div>
+          <p class="sub">${crop.planted_on ? esc(tx("Planted {date}", { date: fmtDate(crop.planted_on) })) : tx("Planting date not set")}${crop.expected_harvest ? " · " + esc(tx("Harvest {date}", { date: fmtDate(crop.expected_harvest) })) : ""}</p></div>
           <button class="btn ghost small" id="delcrop">Delete crop</button>
         </div>
         ${crop.notes ? `<p class="note" style="margin:-6px 0 14px">${esc(crop.notes)}</p>` : ""}
@@ -809,7 +952,7 @@
       renderUsage();
 
       document.getElementById("delcrop").onclick = async () => {
-        if (!confirm(`Delete ${crop.name} and its checks?`)) return;
+        if (!confirm(tx("Delete {name} and its checks?", { name: crop.name }))) return;
         await api(`/crops/${id}`, { method: "DELETE" });
         location.hash = `#/farm/${crop.farm_id}`;
       };
@@ -950,7 +1093,7 @@
     const today = new Date().toLocaleDateString("en-CA");
     const entries = [
       ...lb.expenses.map((e) => ({ kind: "cost", id: e.id, date: e.spent_on, title: e.category, detail: e.note, amount: -e.amount })),
-      ...lb.harvests.map((h) => ({ kind: "harvest", id: h.id, date: h.harvested_on, title: `Harvest: ${h.quantity} ${h.unit}`, detail: h.note, amount: h.revenue })),
+      ...lb.harvests.map((h) => ({ kind: "harvest", id: h.id, date: h.harvested_on, title: tx("Harvest: {q} {u}", { q: h.quantity, u: tx(h.unit) }), detail: h.note, amount: h.revenue })),
     ].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : b.id - a.id));
 
     box.innerHTML = `
@@ -961,7 +1104,7 @@
           <div class="tile"><span>Sales</span><b>${naira(t.revenue)}</b></div>
           <div class="tile ${t.profit >= 0 ? "gain" : "loss"}"><span>${t.profit >= 0 ? "Profit" : "Loss"}</span><b>${naira(Math.abs(t.profit))}</b></div>
         </div>
-        ${lb.harvestTotals.length ? `<p class="note" style="margin:0">Harvested: ${lb.harvestTotals.map((h) => `${h.total} ${esc(h.unit)}`).join(", ")}</p>` : ""}
+        ${lb.harvestTotals.length ? `<p class="note" style="margin:0">${esc(tx("Harvested: {list}", { list: lb.harvestTotals.map((h) => `${h.total} ${tx(h.unit)}`).join(", ") }))}</p>` : ""}
         ${
           lb.byCategory.length
             ? `<div class="cats" role="list" aria-label="Spending by category">${lb.byCategory
@@ -978,7 +1121,7 @@
           <div class="panel">
             <form class="stack" id="expform">
               <div class="row2">
-                <label class="field">What for<select name="category">${lb.categories.map((c) => `<option>${esc(c)}</option>`).join("")}</select></label>
+                <label class="field">What for<select name="category">${lb.categories.map((c) => `<option value="${esc(c)}">${esc(tx(c))}</option>`).join("")}</select></label>
                 <label class="field">Amount (₦)<input name="amount" type="number" inputmode="decimal" min="0" step="any" required></label>
               </div>
               <div class="row2">
@@ -995,7 +1138,7 @@
             <form class="stack" id="harvform">
               <div class="row2">
                 <label class="field">Amount harvested<input name="quantity" type="number" inputmode="decimal" min="0" step="any" required></label>
-                <label class="field">Unit<select name="unit">${lb.units.map((u) => `<option>${esc(u)}</option>`).join("")}</select></label>
+                <label class="field">Unit<select name="unit">${lb.units.map((u) => `<option value="${esc(u)}">${esc(tx(u))}</option>`).join("")}</select></label>
               </div>
               <div class="row2">
                 <label class="field">Money from sales (₦)<input name="revenue" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></label>
@@ -1040,12 +1183,12 @@
 
     box.querySelectorAll("button.del").forEach((btn) => {
       btn.onclick = async () => {
-        if (!confirm("Delete this entry?")) return;
+        if (!confirm(tx("Delete this entry?"))) return;
         try {
           await api(`/${btn.dataset.kind === "cost" ? "expenses" : "harvests"}/${btn.dataset.id}`, { method: "DELETE" });
           renderLedger(cropId);
         } catch (err) {
-          alert(err.message);
+          alert(tr(err.message));
         }
       };
     });
@@ -1060,8 +1203,8 @@
       if (!document.getElementById("usage")) return;
       el.textContent =
         u.remaining === 0
-          ? `You have used all ${u.limit} checks for today. Each one frees up again 24 hours after it was used.`
-          : `${u.remaining} of ${u.limit} checks left today.`;
+          ? tx("You have used all {limit} checks for today. Each one frees up again 24 hours after it was used.", { limit: u.limit })
+          : tx("{remaining} of {limit} checks left today.", { remaining: u.remaining, limit: u.limit });
     } catch {
       el.textContent = "";
     }
@@ -1112,7 +1255,7 @@
     }
     if (!cal.hasDate) {
       box.innerHTML = `<section class="cal"><h2>Crop calendar</h2>
-        <p style="margin:0">Add the planting date to see what to do each week for ${esc(cal.label.toLowerCase())}, and when to expect harvest.</p>
+        <p style="margin:0">${esc(tx("Add the planting date to see what to do each week for {crop}, and when to expect harvest.", { crop: tx(cal.label).toLowerCase() }))}</p>
         ${dateForm(true, "Set planting date")}</section>`;
       bindDateForm();
       return;
@@ -1130,10 +1273,10 @@
     const h = cal.harvest;
     const harvestLine =
       h.state === "open"
-        ? `<span class="chip none">Harvest window is open</span> until ${esc(fmtDate(h.toDate))}`
+        ? `<span class="chip none">Harvest window is open</span> ${esc(tx("until {date}", { date: fmtDate(h.toDate) }))}`
         : h.state === "past"
-          ? `Past the typical harvest window (${esc(fmtDate(h.fromDate))} to ${esc(fmtDate(h.toDate))}). If the crop is still in the field, check whether it is ready.`
-          : `Harvest window: ${esc(fmtDate(h.fromDate))} to ${esc(fmtDate(h.toDate))}`;
+          ? esc(tx("Past the typical harvest window ({from} to {to}). If the crop is still in the field, check whether it is ready.", { from: fmtDate(h.fromDate), to: fmtDate(h.toDate) }))
+          : esc(tx("Harvest window: {from} to {to}", { from: fmtDate(h.fromDate), to: fmtDate(h.toDate) }));
 
     box.innerHTML = `
       <section class="cal" aria-label="Crop calendar">
@@ -1141,10 +1284,10 @@
         ${
           cal.started
             ? `<div><strong>${esc(cal.stage)}</strong>
-                <span class="meta"> · Week ${cal.weekNow + 1} of about ${h.toWeek}</span>
+                <span class="meta"> ${esc(tx("· Week {n} of about {total}", { n: cal.weekNow + 1, total: h.toWeek }))}</span>
                 <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${cal.progress}" aria-label="Progress to the end of the harvest window">
                   <span class="fill" style="width:${Math.max(3, cal.progress)}%"></span></div></div>`
-            : `<p style="margin:0">Planting date is ${esc(fmtDate(cal.plantedOn))}. Here is what the first weeks look like.</p>`
+            : `<p style="margin:0">${esc(tx("Planting date is {date}. Here is what the first weeks look like.", { date: fmtDate(cal.plantedOn) }))}</p>`
         }
         <p style="margin:0">${harvestLine}</p>
         ${doNow.length ? `<div><h3>Do now</h3>${taskList(doNow)}</div>` : cal.started ? `<p class="note" style="margin:0">No tasks due this week.</p>` : ""}
@@ -1178,7 +1321,7 @@
 
   function reportHtml(r) {
     const money = (n) => naira(n);
-    const result = (n) => `${n >= 0 ? "Profit" : "Loss"} ${naira(Math.abs(n))}`;
+    const result = (n) => tx(n >= 0 ? "Profit {amount}" : "Loss {amount}", { amount: naira(Math.abs(n)) });
     const table = (head, rows) =>
       `<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
        <tbody>${rows.map((row) => `<tr>${row.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -1192,7 +1335,7 @@
         <article class="sheet">
           <h1>Farm record</h1>
           <p class="sub">${esc(r.farm.name)} · ${esc(r.farm.owner)}${r.farm.location ? " · " + esc(r.farm.location) : ""}${r.farm.size_hectares ? " · " + esc(r.farm.size_hectares) + " ha" : ""}</p>
-          <p class="sub">Prepared on ${esc(fmtDate(r.generated_at))}</p>
+          <p class="sub">${esc(tx("Prepared on {date}", { date: fmtDate(r.generated_at) }))}</p>
           ${table(
             ["Total spent", "Total sales", "Result", "AI checks"],
             [[money(r.totals.spent), money(r.totals.revenue), `<strong>${result(r.totals.profit)}</strong>`, String(r.totals.checks)]]
@@ -1204,10 +1347,10 @@
                     (c) => `
             <section class="crop-sec">
               <h2>${esc(c.crop.name)}${c.crop.variety ? " (" + esc(c.crop.variety) + ")" : ""}</h2>
-              <p class="sub">${c.crop.planted_on ? "Planted " + esc(fmtDate(c.crop.planted_on)) : "Planting date not recorded"} · Spent ${money(c.spent)} · Sales ${money(c.revenue)} · ${result(c.profit)}</p>
-              ${c.expenses.length ? `<h3>Costs</h3>${table(["Date", "What for", "Note", "Amount"], c.expenses.map((e) => [esc(fmtDate(e.spent_on)), esc(e.category), esc(e.note || ""), money(e.amount)]))}` : ""}
-              ${c.harvests.length ? `<h3>Harvests and sales</h3>${table(["Date", "Harvested", "Note", "Sales"], c.harvests.map((h) => [esc(fmtDate(h.harvested_on)), esc(h.quantity + " " + h.unit), esc(h.note || ""), money(h.revenue)]))}` : ""}
-              ${c.checks.length ? `<h3>Plant health checks</h3>${table(["Date", "Finding", "Severity", "Progress"], c.checks.map((k) => [esc(fmtDate(k.created_at)), esc(k.condition), esc(k.severity), esc(k.progress || "")]))}` : ""}
+              <p class="sub">${c.crop.planted_on ? esc(tx("Planted {date}", { date: fmtDate(c.crop.planted_on) })) : tx("Planting date not recorded")} · ${esc(tx("Spent {amount}", { amount: "" }))}${money(c.spent)} · ${esc(tx("Sales {amount}", { amount: "" }))}${money(c.revenue)} · ${result(c.profit)}</p>
+              ${c.expenses.length ? `<h3>Costs</h3>${table(["Date", "What for", "Note", "Amount"], c.expenses.map((e) => [esc(fmtDate(e.spent_on)), esc(tx(e.category)), esc(e.note || ""), money(e.amount)]))}` : ""}
+              ${c.harvests.length ? `<h3>Harvests and sales</h3>${table(["Date", "Harvested", "Note", "Sales"], c.harvests.map((h) => [esc(fmtDate(h.harvested_on)), esc(h.quantity + " " + tx(h.unit)), esc(h.note || ""), money(h.revenue)]))}` : ""}
+              ${c.checks.length ? `<h3>Plant health checks</h3>${table(["Date", "Finding", "Severity", "Progress"], c.checks.map((k) => [esc(fmtDate(k.created_at)), esc(k.condition), esc(tx({ none: "No damage", mild: "Mild", moderate: "Moderate", severe: "Severe" }[k.severity] || k.severity)), esc(k.progress ? tx({ improving: "Improving", same: "No change", worse: "Getting worse" }[k.progress] || k.progress) : "")]))}` : ""}
               ${!c.expenses.length && !c.harvests.length && !c.checks.length ? `<p class="note">Nothing recorded for this crop yet.</p>` : ""}
             </section>`
                   )
@@ -1259,7 +1402,7 @@
       el.setAttribute("role", "status");
       document.body.appendChild(el);
     }
-    el.textContent = message;
+    el.textContent = tr(message);
     el.classList.add("show");
     clearTimeout(toast.timer);
     toast.timer = setTimeout(() => el.classList.remove("show"), 7000);
@@ -1366,7 +1509,7 @@
       processing = false;
     }
     if (done) {
-      toast(`${done} saved photo${done === 1 ? " was" : "s were"} checked.`);
+      toast(tx(done === 1 ? "{n} saved photo was checked." : "{n} saved photos were checked.", { n: done }));
       const m = location.hash.match(/^#\/crop\/(\d+)$/);
       if (m && touched.has(m[1])) viewCrop(m[1]);
     }
@@ -1435,7 +1578,7 @@
 
   // ---------- weather alerts ----------
   const weekday = (date) =>
-    new Date(date + "T12:00:00").toLocaleDateString(undefined, { weekday: "short" });
+    new Date(date + "T12:00:00").toLocaleDateString(I18N.locale(), { weekday: "short" });
 
   async function loadWeather(farmId) {
     const box = document.getElementById("weather");
@@ -1477,6 +1620,7 @@
   // ---------- router ----------
   function render() {
     if (!state.token) return viewAuth();
+    if (sessionStorage.getItem("agrilens_pending_code")) return viewRecovery();
     processQueue(); // send any photos saved while offline
     const hash = location.hash || "#/";
     let m;
@@ -1490,7 +1634,9 @@
   window.addEventListener("online", () => {
     if (state.token) processQueue();
   });
-  render();
+  // Start in the language of the signed-in account, else the last one picked, else English.
+  const wanted = [state.user && state.user.language, I18N.saved()].find((c) => c && LANGUAGES[c]) || "en";
+  setLanguage(wanted);
   // Wake the server early, while the person is still looking at the screen.
   fetch(API_BASE + "/api/health").catch(() => {});
 

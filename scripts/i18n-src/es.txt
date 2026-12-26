@@ -1,0 +1,455 @@
+0|Idioma de los resultados
+1|Cerrar sesión
+2|Instalar AgriLens en este dispositivo
+3|Descargar la app de Android
+4|Añade costes y cosechas en el registro de un cultivo y aquí verás tu dinero de los últimos 6 meses.
+5|Gastado
+6|Ganado
+7|Aquí verás tus revisiones de hojas de las últimas 8 semanas, según la gravedad de cada hallazgo.
+8|Sana
+9|Leve
+10|Moderada
+11|Grave
+12|Ábrelos abajo y márcalos cuando termines.
+13|Requiere tu atención
+14|Tareas de hoy
+15|Nada pendiente. Las tareas de tus planes de tratamiento aparecen aquí cuando les toca.
+16|Próximamente
+17|Dinero y salud de los cultivos
+18|Entradas y salidas de dinero, últimos 6 meses
+19|En qué se fue el dinero
+20|Beneficio por cultivo
+21|Revisiones de hojas, últimas 8 semanas
+22|No hay grupos de casos de enfermedad cerca de esta finca en las últimas 3 semanas.
+23|Reportado cerca de ti
+24|Reportes anónimos de otros agricultores en las últimas 3 semanas.
+25|Descubre qué le pasa a tu cultivo antes de que se extienda.
+26|Fotografía una hoja, recibe la causa probable y qué hacer, y lleva un registro de cada campo.
+27|Tu nombre
+28|Correo electrónico
+29|Al menos 8 caracteres
+30|¿Olvidaste tu contraseña?
+31|¿Olvidaste tu contraseña?
+32|Usa el código de recuperación que te mostramos al crear tu cuenta, o el último que creaste en
+33|Privacidad y datos
+34|Código de recuperación
+35|Se parece a ABCD-EFGH-JKLM-NPQR. Las mayúsculas y los guiones no importan.
+36|Contraseña nueva
+37|Restablecer contraseña
+38|Volver a iniciar sesión
+39|Guarda este código en un lugar seguro.
+40|Tu código de recuperación
+41|Copiar
+42|Descargar
+43|He guardado mi código de recuperación en un lugar seguro
+44|Continuar
+45|Cargando tus fincas…
+46|Tus fincas
+47|Elige una finca para ver sus cultivos.
+48|Abrir
+49|Aún no hay fincas
+50|Añade tu primera finca abajo y luego los cultivos que siembras en ella.
+51|Añadir una finca
+52|Nombre de la finca
+53|Ubicación
+54|Ciudad y país, por ejemplo Enugu, Nigeria. Se usa para las alertas del tiempo.
+55|Tamaño (hectáreas)
+56|Guardar finca
+57|Tus fincas, costes, cosechas y fotos de hojas se guardan en tu cuenta. Las fotos también se envían a un servicio de IA para obtener cada diagnóstico. Puedes descargar tus datos o eliminar tu cuenta en cualquier momento.
+58|Compartir mis revisiones de enfermedades de forma anónima con agricultores cercanos
+59|Solo se usan el nombre de la enfermedad, el cultivo y una distancia aproximada, y solo cuando al menos 2 agricultores distintos reportan lo mismo. Tu nombre y tu finca nunca se muestran.
+60|Descargar mis datos
+61|Eliminar mi cuenta
+62|Esto elimina todo y no se puede deshacer. Escribe tu contraseña para confirmar.
+63|Eliminar la cuenta y todos los datos
+64|Cargando…
+65|Ficha de la finca
+66|Eliminar finca
+67|Revisión pendiente
+68|No hay cultivos en esta finca
+69|Añade un cultivo para empezar a revisar hojas.
+70|Añadir un cultivo
+71|Cultivo
+72|Variedad
+73|Sembrado el
+74|Se usa para el calendario del cultivo
+75|Cosecha prevista
+76|Notas
+77|Guardar cultivo
+78|Fincas
+79|Hora de volver a revisar
+80|Puede propagarse
+81|También podría ser:
+82|Qué hacer
+83|Cómo prevenirlo
+84|Compartir por WhatsApp
+85|Eliminar cultivo
+86|Añadir una foto de hoja
+87|Llena el encuadre con una sola hoja afectada y buena luz.
+88|Revisar esta hoja
+89|Los resultados se escriben en
+90|. Puedes cambiarlo en la parte superior de la página. AgriLens ofrece orientación, no un resultado de laboratorio. Si el daño es grave o se extiende, muestra la planta a tu técnico agrícola local.
+91|Revisiones anteriores
+92|Aún no hay revisiones
+93|Tu primer resultado aparecerá aquí.
+94|Volver a la finca
+95|Tu plan
+96|Aún no hay tareas. Después de una revisión, los pasos del tratamiento se convierten aquí en tareas con fecha.
+97|Añadir
+98|Costes y cosecha
+99|Ventas
+100|Añadir un coste
+101|Para qué
+102|Importe (₦)
+103|Fecha
+104|Nota
+105|Guardar coste
+106|Registrar una cosecha o una venta
+107|Cantidad cosechada
+108|Unidad
+109|Dinero de las ventas (₦)
+110|Guardar cosecha
+111|Eliminar
+112|Aún no hay nada registrado
+113|Añade lo que gastas y lo que cosechas para ver tu beneficio.
+114|Fecha de siembra
+115|Guardar fecha
+116|Plazos habituales de las variedades comunes en Nigeria. Tu variedad, el suelo y la lluvia pueden cambiarlos, así que sigue el consejo de tu técnico agrícola si es distinto.
+117|Calendario del cultivo
+118|La ventana de cosecha está abierta
+119|Para hacer ahora
+120|No hay tareas pendientes esta semana.
+121|Imprimir o guardar como PDF
+122|Descargar CSV
+123|Costes
+124|Cosechas y ventas
+125|Revisiones de salud de las plantas
+126|Aún no hay nada registrado para este cultivo.
+127|Aún no hay cultivos registrados en esta finca.
+128|Preparado con AgriLens a partir de las cifras que introdujo el agricultor. Las revisiones de salud de las plantas vienen de una herramienta de IA y son orientación, no resultados de laboratorio.
+129|Preparando el informe…
+130|Revisar ahora
+131|Alertas del tiempo
+132|Consultando el tiempo…
+133|Cada día muestra la temperatura máxima y mínima, la lluvia y la humedad de los próximos 5 días. Las alertas son solo orientativas y se muestran en inglés.
+134|Eliminar tarea
+135|Hoy
+136|Enugu, Nigeria
+137|Yuca, maíz, tomate…
+138|Opcional
+139|Suelo, fertilizante usado, cualquier cosa que valga la pena recordar
+140|Foto de la hoja de esta revisión
+141|Foto anterior
+142|Última foto
+143|Foto de la hoja
+144|Añade una tarea, como fumigar o desherbar
+145|Tarea
+146|Fecha límite
+147|Gastos por categoría
+148|Opcional, por ejemplo quién lo compró
+149|Eliminar esta entrada
+150|Avance hasta el final de la ventana de cosecha
+151|Previsión a cinco días
+152|Copiado.
+153|No se pudo copiar. Selecciona el código y cópialo a mano.
+154|Todavía no tienes un código de recuperación. Crea uno en Privacidad y datos.
+155|Tu cuenta y todos tus datos se eliminaron.
+156|Sin conexión. La foto está guardada en tu teléfono y se revisará cuando vuelvas a tener conexión.
+157|No se pudo compartir el archivo:
+158|Sigue sin haber conexión. Las fotos están a salvo en este teléfono.
+159|Sin conexión a internet. Revisa tus datos móviles o el wifi e inténtalo de nuevo.
+160|Inicia sesión de nuevo
+161|Finca no encontrada
+162|Guardar en este dispositivo no es compatible
+163|Automático
+164|Claro
+165|Oscuro
+166|Mañana
+167|Hecho
+168|Buenos días
+169|Buenas tardes
+170|Buenas noches
+171|Todo en orden. Hoy no hay nada pendiente.
+172|Iniciar sesión
+173|Crea tu cuenta
+174|Crear cuenta
+175|¿Eres nuevo?
+176|¿Ya tienes una cuenta?
+177|Crear una cuenta
+178|Tus revisiones ayudarán a los agricultores cercanos.
+179|Tus revisiones ya no se comparten.
+180|Beneficio
+181|Pérdida
+182|Sembrado
+183|Sin daños
+184|Fecha de siembra sin definir
+185|Fecha de siembra sin registrar
+186|Guardar o enviar
+187|Maíz
+188|Germinación y establecimiento
+189|Crecimiento vegetativo
+190|Espigado y floración
+191|Llenado del grano
+192|Madurez y secado
+193|Reponer las semillas que no nacieron
+194|Rellena los huecos en los primeros 10 días para que la plantación quede pareja.
+195|Primer deshierbe, aclareo y aplicación de NPK
+196|Deja 1 o 2 plantas sanas por mata y pon el fertilizante NPK a unos centímetros de las plantas.
+197|Segundo deshierbe y abonado de cobertera con nitrógeno
+198|Aplica urea o CAN cuando las plantas lleguen a la rodilla y haya humedad en el suelo.
+199|Vigilar el gusano cogollero
+200|Mira dentro del cogollo de las hojas: orugas y agujeros irregulares. Revisa dos veces por semana y actúa pronto.
+201|Mantener el cultivo regado durante la floración
+202|Las sequías durante la floración reducen mucho el rendimiento. Cubre el suelo con mantillo o riega si puedes.
+203|Comprobar si las mazorcas están listas
+204|Las brácteas se ponen secas y marrones y los granos duros. Cosecha cuando estén maduras.
+205|Secar bien las mazorcas antes de almacenarlas
+206|El grano húmedo se llena de moho que puede contener aflatoxina. Seca hasta que los granos estén duros y guarda en sacos limpios y secos.
+207|Yuca
+208|Brotación
+209|Desarrollo del follaje
+210|Engrosamiento de las raíces
+211|Madurez
+212|Reponer los esquejes que no brotaron
+213|Vuelve a plantar los huecos con tallos frescos y sanos.
+214|Primer deshierbe
+215|La yuca crece despacio al principio, así que las malas hierbas pueden invadirla rápido.
+216|Aplicar fertilizante NPK y deshierbar otra vez
+217|Pon el fertilizante en anillo, a poca distancia de cada planta.
+218|Tercer deshierbe antes de que se cierre el follaje
+219|Cuando las hojas cubren el suelo, las malas hierbas quedan a la sombra.
+220|Revisar las hojas por mosaico y tizón
+221|Arranca y quema las plantas con manchas amarillas de mosaico o brotes marchitos para que no se extiendan.
+222|Desenterrar una planta para ver el tamaño de las raíces
+223|Así sabrás cuánto falta para la cosecha.
+224|Se abre la ventana de cosecha
+225|Cosecha cuando las raíces tengan el tamaño que pide tu mercado. La yuca se echa a perder a los pocos días de arrancarla, así que saca solo lo que puedas vender o procesar rápido.
+226|Ñame
+227|Crecimiento de las guías
+228|Deshierba con cuidado para no dañar los montículos ni las guías jóvenes.
+229|Entutorar las guías
+230|Da a cada guía que brota un palo o soporte para que las hojas reciban más luz.
+231|Segundo deshierbe y acolchado
+232|El acolchado mantiene los montículos frescos y húmedos.
+233|Tercer deshierbe
+234|Mantén a raya las malas hierbas mientras las guías siguen creciendo.
+235|Vigilar la antracnosis y los escarabajos del ñame
+236|Busca manchas oscuras en las hojas, muerte de puntas y tubérculos mordidos. Quita las guías muy afectadas.
+237|Cosecha cuando las guías se pongan amarillas y se sequen. Manipula los tubérculos con cuidado para evitar cortes.
+238|Arroz
+239|Establecimiento
+240|Macollaje
+241|Formación de panículas y floración
+242|Primer deshierbe y aplicación de NPK
+243|Deshierba pronto, porque el arroz no puede competir con las malas hierbas en sus primeras semanas.
+244|Abonado de cobertera con nitrógeno en el macollaje
+245|Aplica urea cuando las plantas echen hijuelos.
+246|Mantener agua en el campo y vigilar la piriculariosis
+247|Busca manchas en forma de rombo con el centro gris.
+248|Mantener el campo con agua durante la floración
+249|El estrés hídrico en la floración deja granos vacíos.
+250|Drenar el campo antes de la cosecha
+251|Drena 1 o 2 semanas antes de cortar para que el suelo esté firme.
+252|Cosecha cuando la mayoría de los granos sean color paja y el resto estén firmes.
+253|Tomate
+254|Establecimiento tras el trasplante
+255|Floración y cuajado de frutos
+256|Periodo de cosecha
+257|Entutorar las plantas y acolchar
+258|El tutorado mantiene los frutos lejos del suelo mojado, lo que reduce la pudrición.
+259|Deshierbar y aplicar fertilizante
+260|Aplica NPK a poca distancia de los tallos.
+261|Podar los chupones y atar las plantas
+262|Quita las hojas bajas que tocan el suelo.
+263|Vigilar tizones, enrollamiento de hojas y mosca blanca
+264|Revisa las hojas dos veces por semana. Quita pronto las hojas infectadas y actúa a las primeras manchas.
+265|Aplicar fertilizante rico en potasio en la floración
+266|El potasio ayuda al cuajado y a la calidad de los frutos.
+267|Cosecha cuando los frutos empiecen a ponerse rojos y manéjalos con cuidado para evitar daños en el transporte.
+268|Pimiento
+269|Deshierbar y aplicar fertilizante NPK
+270|Mantén el fertilizante lejos de las hojas y los tallos.
+271|El acolchado reduce las malas hierbas y conserva la humedad.
+272|Vigilar enrollamiento de hojas, trips y ácaros
+273|Mira debajo de las hojas. Hojas enrolladas o marcas plateadas son señales tempranas.
+274|Esto favorece el cuajado de los frutos.
+275|Cosecha los frutos a medida que cojan color y sigue recolectando con regularidad para que den más.
+276|Caupí (frijol)
+277|Floración y formación de vainas
+278|Llenado y secado de las vainas
+279|Primer deshierbe y aclareo
+280|Quita las malas hierbas antes de que den sombra a las plantas jóvenes.
+281|Segundo deshierbe
+282|Mantén el campo limpio hasta la floración.
+283|Vigilar pulgones y barrenadores de vainas
+284|La floración es cuando las plagas hacen más daño. Revisa las flores y las vainas jóvenes dos veces por semana.
+285|Cosecha las vainas cuando estén secas y marrones, y recolecta por tandas a medida que maduran.
+286|Secar y guardar en sacos herméticos
+287|Los sacos bien cerrados protegen contra los gorgojos.
+288|Cacahuete
+289|Floración y clavado de ginóforos
+290|Llenado de vainas
+291|Deshierbar y aporcar alrededor de las plantas
+292|La tierra suelta alrededor de los tallos ayuda a que los ginóforos entren en el suelo.
+293|Aplicar yeso agrícola en la floración
+294|El calcio ayuda a que las vainas se llenen bien.
+295|Vigilar la mancha foliar
+296|Busca manchas oscuras en las hojas y actúa pronto.
+297|Cosecha cuando las hojas amarilleen y las vainas suenen al agitarlas. Arranca unas cuantas plantas para comprobar.
+298|Secar las vainas rápido
+299|El secado lento deja que crezca moho, que puede contener aflatoxina.
+300|Quimbombó
+301|Floración
+302|Aclarear las plantas y deshierbar
+303|Deja 1 planta sana por mata.
+304|Aplicar fertilizante
+305|Vigilar pulguillas y enrollamiento de hojas
+306|Busca agujeros pequeños en las hojas y brotes enrollados.
+307|Cosecha las vainas cada 2 o 3 días mientras estén tiernas. Las vainas viejas hacen que la planta deje de producir.
+308|Alto riesgo de enfermedades por hongos
+309|Las enfermedades por hongos podrían extenderse
+310|Días muy calurosos por delante
+311|Periodo seco
+312|Sin riesgos meteorológicos importantes
+313|Inicio de sesión requerido
+314|La sesión expiró, inicia sesión de nuevo
+315|Cuenta no encontrada, inicia sesión de nuevo
+316|Se requieren nombre, correo electrónico y contraseña
+317|La contraseña debe tener al menos 8 caracteres
+318|Ese correo electrónico ya está registrado
+319|Se requieren correo electrónico y contraseña
+320|Correo electrónico o contraseña incorrectos
+321|Ese correo electrónico y ese código de recuperación no coinciden
+322|Contraseña incorrecta
+323|Usuario no encontrado
+324|Idioma no compatible
+325|Esa contraseña no es correcta
+326|La foto es demasiado grande (máx. 8 MB)
+327|Cultivo no encontrado
+328|El diagnóstico falló, inténtalo de nuevo
+329|Imagen no encontrada
+330|El nombre de la finca es obligatorio
+331|El nombre del cultivo es obligatorio
+332|Introduce una fecha de siembra válida
+333|Elige una categoría de coste
+334|Introduce el importe gastado como un número mayor que 0
+335|Coste no encontrado
+336|Introduce la cantidad cosechada como un número mayor que 0
+337|Elige una unidad (kg, sacos, toneladas o cestas)
+338|Las ventas deben ser un número, o déjalo vacío
+339|Cosecha no encontrada
+340|Describe la tarea
+341|Elige una fecha límite
+342|Tarea no encontrada
+343|Contraseña
+344|Nombre
+345|Semillas
+346|Fertilizante
+347|Pesticida
+348|Mano de obra
+349|Agua
+350|Transporte
+351|Otro
+352|kg
+353|sacos
+354|toneladas
+355|cestas
+356|{n} tarea para hoy
+357|{n} tareas para hoy
+358|{n} cosa que vigilar
+359|{n} cosas que vigilar
+360|{n} tarea para hoy.
+361|{n} tareas para hoy.
+362|{n} cosa que vigilar en tus fincas.
+363|{n} cosas que vigilar en tus fincas.
+364|{a} y {b}.
+365|tarea abierta
+366|tareas abiertas
+367|con retraso
+368|de pérdida hasta ahora
+369|de beneficio hasta ahora
+370|cultivo en {n} finca
+371|cultivo en {n} fincas
+372|cultivos en {n} finca
+373|cultivos en {n} fincas
+374|Sin ubicación
+375|{n} ha
+376|{n} cultivo
+377|{n} cultivos
+378|{n} día de retraso
+379|{n} días de retraso
+380|¿Eliminar {name} y todos sus cultivos y revisiones?
+381|¿Eliminar {name} y sus revisiones?
+382|¿Eliminar tu cuenta y todos tus datos? Esto no se puede deshacer.
+383|¿Eliminar esta entrada?
+384|Cosecha: {q} {u}
+385|Cosechado: {list}
+386|{hello}, {name}
+387|hasta el {date}
+388|Ventana de cosecha: del {from} al {to}
+389|Ya pasó la ventana de cosecha habitual (del {from} al {to}). Si el cultivo sigue en el campo, comprueba si está listo.
+390|· Semana {n} de unas {total}
+391|La fecha de siembra es el {date}. Así se ven las primeras semanas.
+392|Añade la fecha de siembra para ver qué hacer cada semana con {crop} y cuándo esperar la cosecha.
+393|Todavía no tenemos un calendario para este cultivo. Pide a tu técnico agrícola el calendario de siembra local.
+394|{n} tarea atrasada
+395|{n} tareas atrasadas
+396|Volver a revisar {crop}
+397|{farm}: se detectó {condition} hace {n} días.
+398|{condition} cerca de {farm}
+399|{n} fincas lo reportaron en {crop} a menos de {km} km
+400|. Tú también lo has visto.
+401|. Revisa tus propias plantas.
+402|Sembrado el {date}
+403|Cosecha {date}
+404|{n} revisión
+405|{n} revisiones
+406|Beneficio {amount}
+407|Pérdida {amount}
+408|{n} tarea pendiente
+409|{n} tareas pendientes
+410|Ha pasado {n} día desde la última revisión ({condition}). Haz una foto nueva para ver si la planta mejora.
+411|Han pasado {n} días desde la última revisión ({condition}). Haz una foto nueva para ver si la planta mejora.
+412|Revisar de nuevo en {n} día
+413|Revisar de nuevo en {n} días
+414|La última revisión encontró {condition}. Una foto dentro de una semana mostrará si el tratamiento funciona.
+415|{n} fincas más a menos de {km} km también lo reportaron
+416|Puede estar extendiéndose en tu zona. Mira los campos cercanos y avisa a tu técnico agrícola.
+417|{n} tarea añadida a tu plan
+418|{n} tareas añadidas a tu plan
+419|Márcalas abajo a medida que las hagas.
+420|Mejorando
+421|Sin cambios
+422|Empeorando
+423|confianza baja
+424|confianza media
+425|confianza alta
+426|Antes, {date}
+427|Ahora, {date}
+428|Has usado las {limit} revisiones de hoy. Cada una vuelve a estar disponible 24 horas después de usarla.
+429|Te quedan {remaining} de {limit} revisiones hoy.
+430|Total gastado
+431|Total de ventas
+432|Resultado
+433|Revisiones de IA
+434|Preparado el {date}
+435|Hallazgo
+436|Gravedad
+437|Evolución
+438|Cosechado
+439|Importe
+440|Gastado {amount}
+441|Ventas {amount}
+442|Revisión de AgriLens para {crop}: {condition} ({severity}).
+443|Revisión de AgriLens: {condition} ({severity}).
+444|Qué hacer:
+445|Preparando la foto…
+446|Examinando la hoja…
+447|Despertando el servidor. La primera vez puede tardar hasta un minuto. Espera, por favor...
+448|Tema: {name}
+449|Se revisó {n} foto guardada.
+450|Se revisaron {n} fotos guardadas.
+451|No pudimos encontrar la ubicación de esta finca. Usa el nombre de una ciudad, como Enugu, Nigeria.
+452|Cambiar la fecha de siembra
+453|Si algún día olvidas tu contraseña, este código es la única forma de volver a entrar en tu cuenta. Funciona una sola vez y después recibes uno nuevo.
+454|Establecer la fecha de siembra

@@ -46,6 +46,8 @@ app.use(express.static(path.join(__dirname, "..", "public")));
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 30 });
 app.use("/api/auth/login", authLimiter);
 app.use("/api/auth/register", authLimiter);
+app.use("/api/auth/reset", rateLimit({ windowMs: 15 * 60 * 1000, max: 8 }));
+app.use("/api/auth/recovery-code", rateLimit({ windowMs: 15 * 60 * 1000, max: 10 }));
 
 // Health page comes before the /api routers, which all require sign-in
 app.get("/api/health", (req, res) => res.json({ ok: true }));

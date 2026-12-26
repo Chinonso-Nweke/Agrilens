@@ -498,3 +498,6 @@ a.item:active { transform: none; }
   body { background-image: none; }
   .themebtn { display: none; }
 }
+
+/* Recovery code */
+.codebox { margin-top: 14px; padding: 18px 12px; border-radius: 14px; border: 1px dashed var(--line); background: var(--soft, rgba(127,127,127,.08)); font: 700 1.25rem/1.3 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.08em; text-align: center; word-break: break-all; user-select: all; }

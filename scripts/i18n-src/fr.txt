@@ -1,0 +1,455 @@
+0|Langue des résultats
+1|Se déconnecter
+2|Installer AgriLens sur cet appareil
+3|Télécharger l'application Android
+4|Ajoutez les coûts et les récoltes dans le registre d'une culture, et votre argent des 6 derniers mois s'affichera ici.
+5|Dépensé
+6|Gagné
+7|Vos contrôles de feuilles des 8 dernières semaines s'afficheront ici, classés selon la gravité de chaque constat.
+8|Saine
+9|Légère
+10|Modérée
+11|Grave
+12|Ouvrez-les ci-dessous et cochez-les une fois terminés.
+13|À surveiller
+14|Travaux du jour
+15|Rien à faire. Les travaux de vos plans de traitement apparaissent ici à leur échéance.
+16|À venir
+17|Argent et santé des cultures
+18|Entrées et sorties d'argent, 6 derniers mois
+19|Où est parti l'argent
+20|Bénéfice par culture
+21|Contrôles de feuilles, 8 dernières semaines
+22|Aucun foyer de maladie signalé près de cette ferme ces 3 dernières semaines.
+23|Signalé près de chez vous
+24|Signalements anonymes d'autres agriculteurs ces 3 dernières semaines.
+25|Sachez ce qui ne va pas avec votre culture avant que cela ne se propage.
+26|Photographiez une feuille, obtenez la cause probable et quoi faire, et gardez une trace pour chaque champ.
+27|Votre nom
+28|E-mail
+29|Au moins 8 caractères
+30|Mot de passe oublié ?
+31|Mot de passe oublié ?
+32|Utilisez le code de récupération qui vous a été montré à la création de votre compte, ou le dernier que vous avez créé dans
+33|Confidentialité et données
+34|Code de récupération
+35|Ressemble à ABCD-EFGH-JKLM-NPQR. Les majuscules et les tirets n'ont pas d'importance.
+36|Nouveau mot de passe
+37|Réinitialiser le mot de passe
+38|Retour à la connexion
+39|Gardez ce code en lieu sûr.
+40|Votre code de récupération
+41|Copier
+42|Télécharger
+43|J'ai enregistré mon code de récupération en lieu sûr
+44|Continuer
+45|Chargement de vos fermes…
+46|Vos fermes
+47|Choisissez une ferme pour voir ses cultures.
+48|Ouvrir
+49|Aucune ferme pour l'instant
+50|Ajoutez votre première ferme ci-dessous, puis les cultures que vous y faites pousser.
+51|Ajouter une ferme
+52|Nom de la ferme
+53|Lieu
+54|Ville et pays, par exemple Enugu, Nigeria. Utilisé pour les alertes météo.
+55|Surface (hectares)
+56|Enregistrer la ferme
+57|Vos fermes, coûts, récoltes et photos de feuilles sont stockés dans votre compte. Les photos sont aussi envoyées à un service d'IA pour obtenir chaque diagnostic. Vous pouvez télécharger vos données ou supprimer votre compte à tout moment.
+58|Partager mes contrôles de maladies de façon anonyme avec les agriculteurs proches
+59|Seuls le nom de la maladie, la culture et une distance approximative sont utilisés, et uniquement quand au moins 2 agriculteurs différents signalent la même chose. Votre nom et votre ferme ne sont jamais affichés.
+60|Télécharger mes données
+61|Supprimer mon compte
+62|Cela supprime tout et ne peut pas être annulé. Entrez votre mot de passe pour confirmer.
+63|Supprimer le compte et toutes les données
+64|Chargement…
+65|Dossier de la ferme
+66|Supprimer la ferme
+67|Contrôle à refaire
+68|Aucune culture dans cette ferme
+69|Ajoutez une culture pour commencer à contrôler les feuilles.
+70|Ajouter une culture
+71|Culture
+72|Variété
+73|Plantée le
+74|Utilisé pour le calendrier cultural
+75|Récolte prévue
+76|Notes
+77|Enregistrer la culture
+78|Fermes
+79|Il est temps de recontrôler
+80|Peut se propager
+81|Cela pourrait aussi être :
+82|Que faire
+83|Comment l'éviter
+84|Partager sur WhatsApp
+85|Supprimer la culture
+86|Ajouter une photo de feuille
+87|Cadrez une seule feuille atteinte, avec une bonne lumière.
+88|Contrôler cette feuille
+89|Les résultats sont rédigés en
+90|. Vous pouvez le changer en haut de la page. AgriLens donne des conseils, pas un résultat de laboratoire. En cas de dégâts graves ou qui s'étendent, montrez la plante à votre agent de vulgarisation local.
+91|Contrôles précédents
+92|Aucun contrôle pour l'instant
+93|Votre premier résultat apparaîtra ici.
+94|Retour à la ferme
+95|Votre plan
+96|Aucun travail pour l'instant. Après un contrôle, les étapes du traitement deviennent ici des travaux datés.
+97|Ajouter
+98|Coûts et récolte
+99|Ventes
+100|Ajouter un coût
+101|Pour quoi
+102|Montant (₦)
+103|Date
+104|Note
+105|Enregistrer le coût
+106|Enregistrer une récolte ou une vente
+107|Quantité récoltée
+108|Unité
+109|Argent des ventes (₦)
+110|Enregistrer la récolte
+111|Supprimer
+112|Rien d'enregistré pour l'instant
+113|Ajoutez vos dépenses et vos récoltes pour voir votre bénéfice.
+114|Date de plantation
+115|Enregistrer la date
+116|Délais habituels pour les variétés courantes au Nigeria. Votre variété, votre sol et les pluies peuvent les modifier ; suivez donc les conseils de votre agent de vulgarisation s'ils diffèrent.
+117|Calendrier cultural
+118|La fenêtre de récolte est ouverte
+119|À faire maintenant
+120|Aucune tâche à faire cette semaine.
+121|Imprimer ou enregistrer en PDF
+122|Télécharger en CSV
+123|Coûts
+124|Récoltes et ventes
+125|Contrôles de santé des plantes
+126|Rien d'enregistré pour cette culture pour l'instant.
+127|Aucune culture enregistrée pour cette ferme.
+128|Préparé avec AgriLens à partir des chiffres saisis par l'agriculteur. Les contrôles de santé des plantes viennent d'un outil d'IA et sont des conseils, pas des résultats de laboratoire.
+129|Préparation du rapport…
+130|Contrôler maintenant
+131|Alertes météo
+132|Vérification de la météo…
+133|Chaque jour indique les températures maximale et minimale, la pluie et l'humidité pour les 5 prochains jours. Les alertes ne sont que des conseils et sont affichées en anglais.
+134|Supprimer le travail
+135|Aujourd'hui
+136|Enugu, Nigeria
+137|Manioc, maïs, tomate…
+138|Facultatif
+139|Sol, engrais utilisé, tout ce qui mérite d'être retenu
+140|Photo de feuille de ce contrôle
+141|Photo précédente
+142|Dernière photo
+143|Photo de feuille
+144|Ajoutez un travail, par exemple pulvériser ou désherber
+145|Travail
+146|Date d'échéance
+147|Dépenses par catégorie
+148|Facultatif, par exemple qui l'a acheté
+149|Supprimer cette entrée
+150|Progression jusqu'à la fin de la fenêtre de récolte
+151|Prévisions sur cinq jours
+152|Copié.
+153|Impossible de copier. Sélectionnez le code et copiez-le à la main.
+154|Vous n'avez pas encore de code de récupération. Créez-en un dans Confidentialité et données.
+155|Votre compte et toutes vos données ont été supprimés.
+156|Pas de connexion. La photo est enregistrée sur votre téléphone et sera contrôlée dès que vous serez de nouveau en ligne.
+157|Impossible de partager le fichier :
+158|Toujours pas de connexion. Les photos sont en sécurité sur ce téléphone.
+159|Pas de connexion Internet. Vérifiez vos données mobiles ou le Wi-Fi et réessayez.
+160|Veuillez vous reconnecter
+161|Ferme introuvable
+162|L'enregistrement sur cet appareil n'est pas pris en charge
+163|Automatique
+164|Clair
+165|Sombre
+166|Demain
+167|Terminé
+168|Bonjour
+169|Bon après-midi
+170|Bonsoir
+171|Tout va bien. Rien n'est à faire aujourd'hui.
+172|Se connecter
+173|Créez votre compte
+174|Créer le compte
+175|Nouveau ici ?
+176|Vous avez déjà un compte ?
+177|Créer un compte
+178|Vos contrôles aideront les agriculteurs proches.
+179|Vos contrôles ne sont plus partagés.
+180|Bénéfice
+181|Perte
+182|Plantée
+183|Aucun dégât
+184|Date de plantation non définie
+185|Date de plantation non enregistrée
+186|Enregistrer ou envoyer
+187|Maïs
+188|Germination et installation
+189|Croissance végétative
+190|Floraison mâle et femelle
+191|Remplissage des grains
+192|Maturité et séchage
+193|Remplacer les graines qui n'ont pas levé
+194|Comblez les vides dans les 10 premiers jours pour que le peuplement reste régulier.
+195|Premier désherbage, éclaircissage et apport de NPK
+196|Éclaircissez à 1 ou 2 plants sains par poquet et placez l'engrais NPK à quelques centimètres des plants.
+197|Deuxième désherbage et apport d'azote en couverture
+198|Apportez de l'urée ou du CAN quand les plants arrivent aux genoux, si le sol est humide.
+199|Surveiller la chenille légionnaire d'automne
+200|Regardez dans le cornet des feuilles : chenilles et trous irréguliers. Vérifiez deux fois par semaine et agissez tôt.
+201|Garder la culture arrosée à la floraison
+202|Les périodes sèches à la floraison réduisent fortement le rendement. Paillez ou irriguez si vous le pouvez.
+203|Vérifier si les épis sont prêts
+204|Les spathes deviennent sèches et brunes, et les grains durs. Récoltez à maturité.
+205|Bien sécher les épis avant le stockage
+206|Les grains humides moisissent et peuvent contenir de l'aflatoxine. Séchez jusqu'à ce que les grains soient durs, puis stockez dans des sacs propres et secs.
+207|Manioc
+208|Germination
+209|Développement du feuillage
+210|Grossissement des tubercules
+211|Maturité
+212|Remplacer les boutures qui n'ont pas germé
+213|Replantez les vides avec des tiges fraîches et saines.
+214|Premier désherbage
+215|Le manioc pousse lentement au début, donc les mauvaises herbes peuvent vite l'envahir.
+216|Apporter de l'engrais NPK et désherber à nouveau
+217|Placez l'engrais en anneau, à courte distance de chaque plant.
+218|Troisième désherbage avant la fermeture du feuillage
+219|Quand les feuilles couvrent le sol, les mauvaises herbes sont étouffées.
+220|Vérifier les feuilles : mosaïque et brûlure
+221|Arrachez et brûlez les plants qui montrent des marbrures jaunes ou des pousses flétries, pour éviter la propagation.
+222|Déterrer un plant pour vérifier la taille des tubercules
+223|Cela montre si le champ est proche de la récolte.
+224|La fenêtre de récolte s'ouvre
+225|Récoltez quand les tubercules sont assez gros pour votre marché. Le manioc s'abîme en quelques jours après l'arrachage : ne déterrez que ce que vous pouvez vendre ou transformer vite.
+226|Igname
+227|Croissance des lianes
+228|Désherbez avec soin pour ne pas abîmer les buttes ni les jeunes lianes.
+229|Tuteurer les lianes
+230|Donnez à chaque liane qui pousse un tuteur ou un support pour que les feuilles reçoivent plus de lumière.
+231|Deuxième désherbage et paillage
+232|Le paillage garde les buttes fraîches et humides.
+233|Troisième désherbage
+234|Gardez les mauvaises herbes sous contrôle pendant que les lianes se développent.
+235|Surveiller l'anthracnose et les coléoptères de l'igname
+236|Cherchez des taches sombres sur les feuilles, le dessèchement et des tubercules rongés. Retirez les lianes très atteintes.
+237|Récoltez quand les lianes jaunissent et sèchent. Manipulez les tubercules avec douceur pour éviter les coupures.
+238|Riz
+239|Installation
+240|Tallage
+241|Formation des panicules et floraison
+242|Premier désherbage et apport de NPK
+243|Désherbez tôt, car le riz ne peut pas concurrencer les mauvaises herbes pendant ses premières semaines.
+244|Apport d'azote en couverture au tallage
+245|Apportez de l'urée quand les plants produisent des talles.
+246|Garder de l'eau dans le champ et surveiller la pyriculariose
+247|Cherchez des taches en forme de losange avec un centre gris.
+248|Garder le champ arrosé pendant la floraison
+249|Le stress hydrique à la floraison laisse des grains vides.
+250|Drainer le champ avant la récolte
+251|Drainez 1 à 2 semaines avant la coupe pour que le sol soit ferme.
+252|Récoltez quand la plupart des grains sont couleur paille et que les autres sont fermes.
+253|Tomate
+254|Installation après le repiquage
+255|Floraison et nouaison
+256|Période de récolte
+257|Tuteurer les plants et pailler
+258|Le tuteurage garde les fruits hors du sol humide, ce qui réduit la pourriture.
+259|Désherber et apporter de l'engrais
+260|Apportez le NPK à courte distance des tiges.
+261|Supprimer les gourmands et attacher les plants
+262|Retirez les feuilles du bas qui touchent le sol.
+263|Surveiller mildiou, enroulement des feuilles et aleurodes
+264|Vérifiez les feuilles deux fois par semaine. Retirez tôt les feuilles infectées et agissez dès les premières taches.
+265|Apporter un engrais riche en potassium à la floraison
+266|Le potassium aide la nouaison et la qualité des fruits.
+267|Cueillez quand les fruits commencent à rougir et manipulez-les avec douceur pour éviter les dégâts pendant le transport.
+268|Piment
+269|Désherber et apporter de l'engrais NPK
+270|Gardez l'engrais loin des feuilles et des tiges.
+271|Le paillage limite les mauvaises herbes et garde l'humidité.
+272|Surveiller l'enroulement des feuilles, les thrips et les acariens
+273|Regardez sous les feuilles. Des feuilles enroulées ou des marques argentées sont des signes précoces.
+274|Cela favorise la nouaison.
+275|Cueillez les fruits quand ils se colorent et continuez régulièrement pour en favoriser d'autres.
+276|Niébé (haricot)
+277|Floraison et formation des gousses
+278|Remplissage et séchage des gousses
+279|Premier désherbage et éclaircissage
+280|Enlevez les mauvaises herbes avant qu'elles ne fassent de l'ombre aux jeunes plants.
+281|Deuxième désherbage
+282|Gardez le champ propre jusqu'à la floraison.
+283|Surveiller pucerons et foreurs de gousses
+284|La floraison est le moment où les ravageurs causent le plus de dégâts. Vérifiez les fleurs et les jeunes gousses deux fois par semaine.
+285|Cueillez les gousses quand elles sont sèches et brunes, et récoltez en plusieurs fois à mesure qu'elles mûrissent.
+286|Sécher et stocker dans des sacs hermétiques
+287|Des sacs bien fermés protègent contre les charançons.
+288|Arachide
+289|Floraison et pénétration des gynophores
+290|Remplissage des gousses
+291|Désherber et butter autour des plants
+292|De la terre meuble autour des tiges aide les gynophores à pénétrer dans le sol.
+293|Apporter du gypse à la floraison
+294|Le calcium aide les gousses à bien se remplir.
+295|Surveiller la cercosporiose
+296|Cherchez des taches sombres sur les feuilles et agissez tôt.
+297|Récoltez quand les feuilles jaunissent et que les gousses sonnent. Arrachez quelques plants pour vérifier.
+298|Sécher rapidement les gousses
+299|Un séchage lent permet aux moisissures de se développer, et elles peuvent contenir de l'aflatoxine.
+300|Gombo
+301|Floraison
+302|Éclaircir les plants et désherber
+303|Gardez 1 plant sain par poquet.
+304|Apporter de l'engrais
+305|Surveiller les altises et l'enroulement des feuilles
+306|Cherchez de petits trous dans les feuilles et des pousses enroulées.
+307|Cueillez les gousses tous les 2 ou 3 jours quand elles sont tendres. Les vieilles gousses empêchent la plante de produire.
+308|Risque élevé de maladies fongiques
+309|Les maladies fongiques pourraient se propager
+310|Journées très chaudes à venir
+311|Période sèche
+312|Pas de risque météo majeur
+313|Connexion requise
+314|Session expirée, veuillez vous reconnecter
+315|Compte introuvable, veuillez vous reconnecter
+316|Le nom, l'e-mail et le mot de passe sont obligatoires
+317|Le mot de passe doit contenir au moins 8 caractères
+318|Cet e-mail est déjà enregistré
+319|L'e-mail et le mot de passe sont obligatoires
+320|E-mail ou mot de passe incorrect
+321|Cet e-mail et ce code de récupération ne correspondent pas
+322|Mot de passe incorrect
+323|Utilisateur introuvable
+324|Langue non prise en charge
+325|Ce mot de passe n'est pas correct
+326|La photo est trop volumineuse (8 Mo maximum)
+327|Culture introuvable
+328|Le diagnostic a échoué, veuillez réessayer
+329|Image introuvable
+330|Le nom de la ferme est obligatoire
+331|Le nom de la culture est obligatoire
+332|Saisissez une date de plantation valide
+333|Choisissez une catégorie de coût
+334|Saisissez le montant dépensé sous forme de nombre supérieur à 0
+335|Coût introuvable
+336|Saisissez la quantité récoltée sous forme de nombre supérieur à 0
+337|Choisissez une unité (kg, sacs, tonnes ou paniers)
+338|Les ventes doivent être un nombre, ou laissez vide
+339|Récolte introuvable
+340|Décrivez le travail
+341|Choisissez une date d'échéance
+342|Travail introuvable
+343|Mot de passe
+344|Nom
+345|Semences
+346|Engrais
+347|Pesticide
+348|Main-d'œuvre
+349|Eau
+350|Transport
+351|Autre
+352|kg
+353|sacs
+354|tonnes
+355|paniers
+356|{n} travail à faire aujourd'hui
+357|{n} travaux à faire aujourd'hui
+358|{n} point à surveiller
+359|{n} points à surveiller
+360|{n} travail à faire aujourd'hui.
+361|{n} travaux à faire aujourd'hui.
+362|{n} point à surveiller dans vos fermes.
+363|{n} points à surveiller dans vos fermes.
+364|{a} et {b}.
+365|travail en cours
+366|travaux en cours
+367|en retard
+368|de perte jusqu'ici
+369|de bénéfice jusqu'ici
+370|culture dans {n} ferme
+371|culture dans {n} fermes
+372|cultures dans {n} ferme
+373|cultures dans {n} fermes
+374|Aucun lieu
+375|{n} ha
+376|{n} culture
+377|{n} cultures
+378|{n} jour de retard
+379|{n} jours de retard
+380|Supprimer {name} ainsi que toutes ses cultures et tous ses contrôles ?
+381|Supprimer {name} et ses contrôles ?
+382|Supprimer votre compte et toutes vos données ? Cette action est irréversible.
+383|Supprimer cette entrée ?
+384|Récolte : {q} {u}
+385|Récolté : {list}
+386|{hello}, {name}
+387|jusqu'au {date}
+388|Fenêtre de récolte : du {from} au {to}
+389|La fenêtre de récolte habituelle est passée (du {from} au {to}). Si la culture est encore au champ, vérifiez si elle est prête.
+390|· Semaine {n} sur environ {total}
+391|La date de plantation est le {date}. Voici à quoi ressemblent les premières semaines.
+392|Ajoutez la date de plantation pour voir quoi faire chaque semaine pour {crop}, et quand attendre la récolte.
+393|Nous n'avons pas encore de calendrier pour cette culture. Demandez à votre agent de vulgarisation le calendrier de plantation local.
+394|{n} travail en retard
+395|{n} travaux en retard
+396|Recontrôler {crop}
+397|{farm} : {condition} a été détecté il y a {n} jours.
+398|{condition} près de {farm}
+399|{n} fermes l'ont signalé sur {crop} à moins de {km} km
+400|. Vous l'avez vu aussi.
+401|. Vérifiez vos propres plants.
+402|Plantée le {date}
+403|Récolte {date}
+404|{n} contrôle
+405|{n} contrôles
+406|Bénéfice {amount}
+407|Perte {amount}
+408|{n} tâche à faire
+409|{n} tâches à faire
+410|Cela fait {n} jour depuis le dernier contrôle ({condition}). Prenez une nouvelle photo pour voir si la plante va mieux.
+411|Cela fait {n} jours depuis le dernier contrôle ({condition}). Prenez une nouvelle photo pour voir si la plante va mieux.
+412|Recontrôle dans {n} jour
+413|Recontrôle dans {n} jours
+414|Le dernier contrôle a trouvé : {condition}. Une photo dans une semaine montrera si le traitement fonctionne.
+415|{n} autres fermes à moins de {km} km l'ont signalé aussi
+416|Cela se propage peut-être dans votre région. Regardez les champs voisins et prévenez votre agent de vulgarisation.
+417|{n} travail ajouté à votre plan
+418|{n} travaux ajoutés à votre plan
+419|Cochez-les ci-dessous au fur et à mesure.
+420|En amélioration
+421|Aucun changement
+422|S'aggrave
+423|confiance faible
+424|confiance moyenne
+425|confiance élevée
+426|Avant, {date}
+427|Maintenant, {date}
+428|Vous avez utilisé les {limit} contrôles d'aujourd'hui. Chacun redevient disponible 24 heures après son utilisation.
+429|{remaining} contrôles restants sur {limit} aujourd'hui.
+430|Total dépensé
+431|Total des ventes
+432|Résultat
+433|Contrôles IA
+434|Préparé le {date}
+435|Constat
+436|Gravité
+437|Évolution
+438|Récolté
+439|Montant
+440|Dépensé {amount}
+441|Ventes {amount}
+442|Contrôle AgriLens pour {crop} : {condition} ({severity}).
+443|Contrôle AgriLens : {condition} ({severity}).
+444|Que faire :
+445|Préparation de la photo…
+446|Examen de la feuille…
+447|Réveil du serveur. Cela peut prendre jusqu'à une minute la première fois. Veuillez patienter...
+448|Thème : {name}
+449|{n} photo enregistrée a été contrôlée.
+450|{n} photos enregistrées ont été contrôlées.
+451|Nous n'avons pas trouvé l'emplacement de cette ferme. Utilisez le nom d'une ville, par exemple Enugu, Nigeria.
+452|Changer la date de plantation
+453|Si vous oubliez un jour votre mot de passe, ce code est le seul moyen de retrouver votre compte. Il ne fonctionne qu'une fois, puis vous en recevez un nouveau.
+454|Définir la date de plantation

@@ -82,6 +82,9 @@ const SCHEMA = `
   -- Whether a person's confirmed cases may be counted (anonymously) in nearby farmers' outbreak alerts.
   ALTER TABLE users ADD COLUMN IF NOT EXISTS share_signals BOOLEAN NOT NULL DEFAULT TRUE;
 
+  -- Hashed one-time recovery code, used to set a new password when it is forgotten (no email service needed).
+  ALTER TABLE users ADD COLUMN IF NOT EXISTS recovery_hash TEXT;
+
   -- Follow-up jobs: created from a diagnosis's treatment plan, or added by the farmer.
   CREATE TABLE IF NOT EXISTS tasks (
     id SERIAL PRIMARY KEY,
