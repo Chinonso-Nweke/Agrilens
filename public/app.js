@@ -1,7 +1,8 @@
 (() => {
   // In the Android app the screens are bundled inside it and config.js says where the server is.
   const API_BASE = String(window.AGRILENS_API || "").replace(/\/$/, "");
-  const IS_NATIVE = Boolean(API_BASE);
+  // "web" means the screens are hosted separately (Vercel) but it is still a normal website, not the phone app.
+  const IS_NATIVE = Boolean(API_BASE) && window.AGRILENS_SHELL !== "web";
   const APK_URL = "https://github.com/Chinonso-Nweke/Agrilens/releases/download/android-latest/AgriLens.apk";
   const app = document.getElementById("app");
   const state = {

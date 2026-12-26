@@ -27,7 +27,9 @@ app.set("trust proxy", 1);
 const APP_ORIGINS = new Set(["https://localhost", "http://localhost", "capacitor://localhost", "ionic://localhost"]);
 app.use("/api", (req, res, next) => {
   const origin = req.headers.origin;
-  if (origin && (APP_ORIGINS.has(origin) || (process.env.EXTRA_ORIGINS || "").split(",").includes(origin))) {
+  // The Vercel copy of the website lives at agrilens*.vercel.app. No cookies are used, so this only lets those pages call the API.
+  const vercelSite = /^https:\/\/agrilens[a-z0-9-]*\.vercel\.app$/.test(origin || "");
+  if (origin && (APP_ORIGINS.has(origin) || vercelSite || (process.env.EXTRA_ORIGINS || "").split(",").includes(origin))) {
     res.set("Access-Control-Allow-Origin", origin);
     res.set("Vary", "Origin");
     res.set("Access-Control-Allow-Headers", "Authorization, Content-Type");
