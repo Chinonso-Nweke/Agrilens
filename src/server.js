@@ -22,6 +22,21 @@ const { rateLimit } = require("./rateLimit");
 const app = express();
 // Render and similar hosts sit behind a proxy, so trust it to get each visitor's real IP.
 app.set("trust proxy", 1);
+
+// The Android app loads its screens from the phone itself, so its requests come from another origin.
+const APP_ORIGINS = new Set(["https://localhost", "http://localhost", "capacitor://localhost", "ionic://localhost"]);
+app.use("/api", (req, res, next) => {
+  const origin = req.headers.origin;
+  if (origin && (APP_ORIGINS.has(origin) || (process.env.EXTRA_ORIGINS || "").split(",").includes(origin))) {
+    res.set("Access-Control-Allow-Origin", origin);
+    res.set("Vary", "Origin");
+    res.set("Access-Control-Allow-Headers", "Authorization, Content-Type");
+    res.set("Access-Control-Allow-Methods", "GET, POST, PATCH, DELETE, OPTIONS");
+    res.set("Access-Control-Max-Age", "86400");
+    if (req.method === "OPTIONS") return res.sendStatus(204);
+  }
+  next();
+});
 app.use(express.json());
 app.use(express.static(path.join(__dirname, "..", "public")));
 

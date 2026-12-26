@@ -1,0 +1,7 @@
+{
+  "appId": "com.agrilens.app",
+  "appName": "AgriLens",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": false }
+}

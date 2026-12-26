@@ -1,4 +1,8 @@
 (() => {
+  // In the Android app the screens are bundled inside it and config.js says where the server is.
+  const API_BASE = String(window.AGRILENS_API || "").replace(/\/$/, "");
+  const IS_NATIVE = Boolean(API_BASE);
+  const APK_URL = "https://github.com/Chinonso-Nweke/Agrilens/releases/download/android-latest/AgriLens.apk";
   const app = document.getElementById("app");
   const state = {
     token: localStorage.getItem("agrilens_token"),
@@ -63,7 +67,7 @@
     try {
       for (let attempt = 0; ; attempt++) {
         try {
-          res = await fetch("/api" + path, { ...opts, headers, body });
+          res = await fetch(API_BASE + "/api" + path, { ...opts, headers, body });
         } catch {
           const err = new Error("No internet connection. Check your data or Wi-Fi and try again.");
           err.offline = true;
@@ -130,7 +134,11 @@
             <button class="linkish" id="signout">Sign out</button>
           </div>
         </header>
-        <div class="installrow"><button class="btn ghost small" id="install" hidden>Install AgriLens on this device</button></div>
+        <div class="installrow"><button class="btn ghost small" id="install" hidden>Install AgriLens on this device</button>${
+          !IS_NATIVE && /Android/i.test(navigator.userAgent)
+            ? ` <a class="btn ghost small" href="${APK_URL}">Download the Android app</a>`
+            : ""
+        }</div>
         ${crumbs ? `<nav class="crumbs">${crumbs}</nav>` : ""}
         ${inner}
       </div>`;
@@ -667,7 +675,7 @@
   async function loadImages(root) {
     for (const img of root.querySelectorAll("img[data-img]")) {
       try {
-        const res = await fetch(`/api/diagnoses/${img.dataset.img}/image`, {
+        const res = await fetch(`${API_BASE}/api/diagnoses/${img.dataset.img}/image`, {
           headers: { Authorization: "Bearer " + state.token },
         });
         if (!res.ok) throw new Error();
@@ -1193,6 +1201,15 @@
   }
 
   function downloadFile(filename, mime, text) {
+    // Android WebView cannot save blob downloads, so the app saves a file and opens the share sheet.
+    const plugins = window.Capacitor && window.Capacitor.Plugins;
+    if (IS_NATIVE && plugins && plugins.Filesystem && plugins.Share) {
+      const data = btoa(unescape(encodeURIComponent(text)));
+      plugins.Filesystem.writeFile({ path: filename, data, directory: "CACHE" })
+        .then((r) => plugins.Share.share({ title: filename, url: r.uri, dialogTitle: "Save or send " + filename }))
+        .catch((err) => toast("Could not share the file: " + (err && err.message ? err.message : "cancelled")));
+      return;
+    }
     const url = URL.createObjectURL(new Blob([text], { type: mime }));
     const a = document.createElement("a");
     a.href = url;
@@ -1410,10 +1427,10 @@
   });
   render();
   // Wake the server early, while the person is still looking at the screen.
-  fetch("/api/health").catch(() => {});
+  fetch(API_BASE + "/api/health").catch(() => {});
 
   // Makes the app installable and keeps its pages available offline.
-  if ("serviceWorker" in navigator) {
+  if ("serviceWorker" in navigator && !IS_NATIVE) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("/sw.js").catch(() => {});
     });

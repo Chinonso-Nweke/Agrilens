@@ -92,6 +92,16 @@ All routes except `/api/auth/*` need `Authorization: Bearer <token>`.
 - **Smarter diagnosis**: the AI also lists other possible causes, says whether the problem can spread, and is told the crop's growth stage and what nearby farmers have reported.
 - **Outbreak watch**: anonymous, nearby (40 km, 3 weeks) disease reports from other users. A pattern shows only when at least 2 different farmers report it, only disease, crop and a distance band are shown, and people can switch sharing off in Privacy and data.
 
+## Android app
+
+The `mobile/` folder wraps AgriLens as a real Android app with Capacitor. The screens are bundled inside the app, so it opens instantly even while the free Render server is waking up. Data still comes from the server.
+
+- **Get it:** open https://github.com/Chinonso-Nweke/Agrilens/releases/tag/android-latest on an Android phone, download `AgriLens.apk`, tap it and allow installs from your browser when asked.
+- **How it is built:** the workflow `.github/workflows/android.yml` builds the APK on every push that changes `public/` or `mobile/`, then replaces the `android-latest` release. You can also run it by hand from the Actions tab.
+- **Server address:** `mobile/scripts/prepare-web.js` writes it into the app (default is the Render URL). Change it there if you move the server.
+- **Signing:** every build is signed with `mobile/keystore/agrilens-debug.jks`, a sideload key that lives in the repo on purpose, so a new APK installs over the old one. Do not use it for the Play Store; make a private key for that.
+- **Extra allowed web origins:** set `EXTRA_ORIGINS` (comma separated) on the server if you serve the screens from another address.
+
 ## Project layout
 
 ```
