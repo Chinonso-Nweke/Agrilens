@@ -76,6 +76,23 @@ const SCHEMA = `
 
   ALTER TABLE diagnoses ADD COLUMN IF NOT EXISTS progress TEXT;
   ALTER TABLE diagnoses ADD COLUMN IF NOT EXISTS progress_note TEXT;
+  ALTER TABLE diagnoses ADD COLUMN IF NOT EXISTS alternatives TEXT;
+  ALTER TABLE diagnoses ADD COLUMN IF NOT EXISTS spreads BOOLEAN;
+
+  -- Whether a person's confirmed cases may be counted (anonymously) in nearby farmers' outbreak alerts.
+  ALTER TABLE users ADD COLUMN IF NOT EXISTS share_signals BOOLEAN NOT NULL DEFAULT TRUE;
+
+  -- Follow-up jobs: created from a diagnosis's treatment plan, or added by the farmer.
+  CREATE TABLE IF NOT EXISTS tasks (
+    id SERIAL PRIMARY KEY,
+    crop_id INTEGER NOT NULL REFERENCES crops(id) ON DELETE CASCADE,
+    diagnosis_id INTEGER REFERENCES diagnoses(id) ON DELETE SET NULL,
+    title TEXT NOT NULL,
+    due_on TEXT NOT NULL,
+    done_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  );
+  CREATE INDEX IF NOT EXISTS idx_tasks_crop ON tasks(crop_id);
 
   CREATE TABLE IF NOT EXISTS expenses (
     id SERIAL PRIMARY KEY,
@@ -98,6 +115,16 @@ const SCHEMA = `
     created_at TIMESTAMPTZ NOT NULL DEFAULT now()
   );
 
+  -- One row per AI check attempt, used for the daily limit. Kept separate from diagnoses
+  -- so that deleting a crop or a failed attempt cannot be used to get around the limit.
+  CREATE TABLE IF NOT EXISTS usage_events (
+    id SERIAL PRIMARY KEY,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_usage_user_time ON usage_events(user_id, created_at);
   CREATE INDEX IF NOT EXISTS idx_expenses_crop ON expenses(crop_id);
   CREATE INDEX IF NOT EXISTS idx_harvests_crop ON harvests(crop_id);
   CREATE INDEX IF NOT EXISTS idx_farms_user ON farms(user_id);

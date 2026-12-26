@@ -1,6 +1,6 @@
 // AgriLens service worker: keeps the app shell available offline.
 // Farm data and photos (/api/*) are never cached, because they are private.
-const CACHE = "agrilens-shell-v2";
+const CACHE = "agrilens-shell-v5";
 const SHELL = [
   "/",
   "/styles.css",
@@ -32,16 +32,26 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return; // fonts etc. go straight to the network
   if (url.pathname.startsWith("/api/")) return; // never cache private data
 
-  // Opening the app: try the network first so updates arrive, fall back to the saved page.
+  // Opening the app: show the saved page instantly (so the app opens even while the server
+  // is still waking up), and refresh the saved copy in the background.
+  // Only a genuine app page is saved, never a host's "waking up" page or an error.
   if (req.mode === "navigate") {
     event.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put("/", copy));
-          return res;
-        })
-        .catch(() => caches.match("/"))
+      caches.match("/").then((cached) => {
+        const refresh = fetch(req)
+          .then(async (res) => {
+            if (res.ok) {
+              const text = await res.clone().text();
+              if (text.includes('id="app"')) {
+                const c = await caches.open(CACHE);
+                await c.put("/", new Response(text, { headers: { "Content-Type": "text/html; charset=utf-8" } }));
+              }
+            }
+            return res;
+          })
+          .catch(() => cached);
+        return cached || refresh;
+      })
     );
     return;
   }

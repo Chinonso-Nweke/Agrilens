@@ -3,6 +3,7 @@ const { query } = require("../db");
 const { requireAuth } = require("../auth");
 const { wrap, toId } = require("../util");
 const { geocode, getForecast, assessRisks } = require("../weather");
+const { dueCount } = require("../cropCalendar");
 
 const router = express.Router();
 router.use(requireAuth);
@@ -121,7 +122,8 @@ router.get(
        FROM crops c WHERE c.farm_id = $1 ORDER BY c.created_at DESC`,
       [farm.id]
     );
-    res.json({ crops });
+    // tasks_due: crop calendar tasks that are due this week or were due last week
+    res.json({ crops: crops.map((c) => ({ ...c, tasks_due: dueCount(c.name, c.planted_on) })) });
   })
 );
 
@@ -145,6 +147,27 @@ router.post(
       ]
     );
     res.status(201).json({ crop: rows[0] });
+  })
+);
+
+// Set or change the planting date (used by the crop calendar).
+router.patch(
+  "/crops/:id",
+  wrap(async (req, res) => {
+    const id = toId(req.params.id);
+    const { planted_on } = req.body || {};
+    if (planted_on && !/^\d{4}-\d{2}-\d{2}$/.test(planted_on)) {
+      return res.status(400).json({ error: "Enter a valid planting date" });
+    }
+    const rows = id
+      ? await query(
+          `UPDATE crops SET planted_on = $1 WHERE id = $2
+           AND farm_id IN (SELECT id FROM farms WHERE user_id = $3) RETURNING *`,
+          [planted_on || null, id, req.userId]
+        )
+      : [];
+    if (!rows.length) return res.status(404).json({ error: "Crop not found" });
+    res.json({ crop: rows[0] });
   })
 );
 

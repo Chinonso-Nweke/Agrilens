@@ -49,7 +49,7 @@ router.post(
     try {
       rows = await query(
         `INSERT INTO users (name, email, password_hash, language)
-         VALUES ($1, $2, $3, $4) RETURNING id, name, email, language`,
+         VALUES ($1, $2, $3, $4) RETURNING id, name, email, language, share_signals`,
         [String(name).trim(), String(email).trim().toLowerCase(), hash, lang]
       );
     } catch (err) {
@@ -77,7 +77,7 @@ router.post(
     if (!row || !(await bcrypt.compare(String(password), row.password_hash))) {
       return res.status(401).json({ error: "Wrong email or password" });
     }
-    const user = { id: row.id, name: row.name, email: row.email, language: row.language };
+    const user = { id: row.id, name: row.name, email: row.email, language: row.language, share_signals: row.share_signals };
     res.json({ token: sign(user), user });
   })
 );
@@ -86,7 +86,7 @@ router.get(
   "/me",
   requireAuth,
   wrap(async (req, res) => {
-    const rows = await query("SELECT id, name, email, language FROM users WHERE id = $1", [
+    const rows = await query("SELECT id, name, email, language, share_signals FROM users WHERE id = $1", [
       req.userId,
     ]);
     if (!rows.length) return res.status(404).json({ error: "User not found" });
@@ -104,6 +104,84 @@ router.patch(
     }
     await query("UPDATE users SET language = $1 WHERE id = $2", [language, req.userId]);
     res.json({ language });
+  })
+);
+
+// Opt in or out of adding your cases (anonymously) to nearby farmers' outbreak alerts.
+router.patch(
+  "/signals",
+  requireAuth,
+  wrap(async (req, res) => {
+    const share = Boolean((req.body || {}).share);
+    await query("UPDATE users SET share_signals = $1 WHERE id = $2", [share, req.userId]);
+    res.json({ share_signals: share });
+  })
+);
+
+// Everything stored about the signed-in user, as JSON (photos are left out because of their size).
+router.get(
+  "/export",
+  requireAuth,
+  wrap(async (req, res) => {
+    const [users, farms, crops, expenses, harvests, diagnoses, tasks] = await Promise.all([
+      query("SELECT id, name, email, language, share_signals, created_at FROM users WHERE id = $1", [req.userId]),
+      query("SELECT * FROM farms WHERE user_id = $1 ORDER BY id", [req.userId]),
+      query(
+        `SELECT c.* FROM crops c JOIN farms f ON f.id = c.farm_id
+         WHERE f.user_id = $1 ORDER BY c.id`,
+        [req.userId]
+      ),
+      query(
+        `SELECT e.* FROM expenses e JOIN crops c ON c.id = e.crop_id JOIN farms f ON f.id = c.farm_id
+         WHERE f.user_id = $1 ORDER BY e.id`,
+        [req.userId]
+      ),
+      query(
+        `SELECT h.* FROM harvests h JOIN crops c ON c.id = h.crop_id JOIN farms f ON f.id = c.farm_id
+         WHERE f.user_id = $1 ORDER BY h.id`,
+        [req.userId]
+      ),
+      query(
+        `SELECT d.id, d.crop_id, d.condition_name AS condition, d.confidence, d.severity, d.summary,
+                d.treatment, d.prevention, d.language, d.progress, d.progress_note, d.created_at
+         FROM diagnoses d JOIN crops c ON c.id = d.crop_id JOIN farms f ON f.id = c.farm_id
+         WHERE f.user_id = $1 ORDER BY d.id`,
+        [req.userId]
+      ),
+      query(
+        `SELECT t.id, t.crop_id, t.title, t.due_on, t.done_at FROM tasks t
+         JOIN crops c ON c.id = t.crop_id JOIN farms f ON f.id = c.farm_id
+         WHERE f.user_id = $1 ORDER BY t.id`,
+        [req.userId]
+      ),
+    ]);
+    res.json({
+      exported_at: new Date().toISOString(),
+      account: users[0],
+      farms,
+      crops,
+      expenses,
+      harvests,
+      diagnoses,
+      tasks,
+      note: "Leaf photos are not included in this file.",
+    });
+  })
+);
+
+// Permanently deletes the account and everything that belongs to it.
+router.delete(
+  "/account",
+  requireAuth,
+  wrap(async (req, res) => {
+    const { password } = req.body || {};
+    const rows = await query("SELECT password_hash FROM users WHERE id = $1", [req.userId]);
+    // 403, not 401, so a wrong password does not sign the person out in the app.
+    if (!rows.length || !password || !(await bcrypt.compare(String(password), rows[0].password_hash))) {
+      return res.status(403).json({ error: "That password is not correct" });
+    }
+    await query("DELETE FROM users WHERE id = $1", [req.userId]); // cascades to all their data
+    res.json({ ok: true });
   })
 );
 

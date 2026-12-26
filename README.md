@@ -45,7 +45,9 @@ Open http://localhost:3000. The tables are created automatically the first time 
 
 ## 3. Deploy on Render
 
-Add the same four variables under **Environment** (plus `NODE_VERSION` = `22.12.0` if you like to pin Node). Build command `npm install`, start command `npm start`. The free plan still sleeps when idle, but your data now lives in Neon and survives restarts and redeploys.
+Add the same four variables under **Environment** (plus `NODE_VERSION` = `22.12.0` if you like to pin Node). Build command `npm install`, start command `npm start`. Optional: `DAILY_CHECK_LIMIT` (default 10) caps AI checks per user per day so one person cannot use up your credit.
+
+The free plan sleeps when idle and takes up to a minute to wake. Your data lives in Neon, so nothing is lost. To avoid the wait, point a free uptime monitor (for example UptimeRobot) at `https://YOUR-APP.onrender.com/api/health` every 5 minutes, or use a paid Render instance. The app also opens instantly from the phone's saved copy and shows a "waking up" message while it retries.
 
 ## API
 
@@ -70,6 +72,25 @@ All routes except `/api/auth/*` need `Authorization: Bearer <token>`.
 | DELETE | `/api/expenses/:id` | Delete a cost |
 | POST | `/api/crops/:cropId/harvests` | Record a harvest (`quantity`, `unit`, optional `revenue`, `note`, `harvested_on`) |
 | DELETE | `/api/harvests/:id` | Delete a harvest |
+| GET | `/api/usage` | Checks used and left today |
+| PATCH | `/api/crops/:id` | Set the planting date (`planted_on`) |
+| GET | `/api/crops/:cropId/calendar` | Growth stage, tasks due and harvest window |
+| GET | `/api/farms/:id/report` | Farm record: costs, harvests, profit, checks |
+| GET | `/api/auth/export` | Download all your data as JSON |
+| DELETE | `/api/auth/account` | Delete your account (needs `password`) |
+| GET | `/api/health` | Health check (use for uptime monitors) |
+| GET | `/api/dashboard?today=YYYY-MM-DD` | Today screen: jobs due, alerts, outbreaks, 6-month money, spend by category, crop profit, weekly checks |
+| GET / POST | `/api/crops/:cropId/tasks` | A crop's jobs / add a job (`title`, `due_on`) |
+| PATCH / DELETE | `/api/tasks/:id` | Tick a job off (`done: true/false`) / delete it |
+| GET | `/api/farms/:id/outbreaks` | Anonymous disease reports from other farmers within 40 km (last 21 days) |
+| PATCH | `/api/auth/signals` | Opt in or out of sharing your checks anonymously (`share`) |
+
+## What is new in 1.4
+
+- **Today screen**: jobs due, late jobs, weather and disease alerts, and charts for money (6 months), spending by category, profit by crop and leaf checks per week.
+- **Treatment plan**: each diagnosis returns 1 to 4 dated jobs (including a re-check photo). They appear in the crop's plan and on the Today screen and can be ticked off. Farmers can add their own jobs.
+- **Smarter diagnosis**: the AI also lists other possible causes, says whether the problem can spread, and is told the crop's growth stage and what nearby farmers have reported.
+- **Outbreak watch**: anonymous, nearby (40 km, 3 weeks) disease reports from other users. A pattern shows only when at least 2 different farmers report it, only disease, crop and a distance band are shown, and people can switch sharing off in Privacy and data.
 
 ## Project layout
 

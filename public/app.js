@@ -55,18 +55,42 @@
       headers["Content-Type"] = "application/json";
       body = JSON.stringify(body);
     }
+    const isGet = !opts.method || opts.method === "GET";
+    // Render's free plan puts the server to sleep when idle. While it wakes up (up to a
+    // minute) requests fail with 502/503/504 or return Render's HTML page, so we wait and retry.
+    const slow = setTimeout(() => showWaking(true), 3500);
     let res;
     try {
-      res = await fetch("/api" + path, { ...opts, headers, body });
-    } catch {
-      throw new Error("No internet connection. Check your data or Wi-Fi and try again.");
+      for (let attempt = 0; ; attempt++) {
+        try {
+          res = await fetch("/api" + path, { ...opts, headers, body });
+        } catch {
+          const err = new Error("No internet connection. Check your data or Wi-Fi and try again.");
+          err.offline = true;
+          throw err;
+        }
+        const type = res.headers.get("content-type") || "";
+        const waking = [502, 503, 504].includes(res.status) || (!type.includes("json") && res.status !== 204);
+        if (!waking || !isGet || attempt >= 12) break;
+        showWaking(true);
+        await new Promise((r) => setTimeout(r, 5000));
+      }
+    } finally {
+      clearTimeout(slow);
+      showWaking(false);
     }
     if (res.status === 401 && state.token) {
       signOut();
-      throw new Error("Please sign in again");
+      const err = new Error("Please sign in again");
+      err.status = 401;
+      throw err;
     }
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || "Something went wrong");
+    if (!res.ok) {
+      const err = new Error(data.error || "Something went wrong");
+      err.status = res.status;
+      throw err;
+    }
     return data;
   }
 
@@ -155,6 +179,194 @@
     container.prepend(div);
   }
 
+
+  // ---------- dashboard, jobs and charts ----------
+  const localISO = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  const short = (n) => {
+    const a = Math.abs(n);
+    const v = a >= 1e6 ? (a / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace(/\.0$/, "") + "M" : a >= 1e3 ? Math.round(a / 1e3) + "k" : String(Math.round(a));
+    return (n < 0 ? "-" : "") + v;
+  };
+  const monthName = (ym) => new Date(ym + "-01T00:00:00").toLocaleDateString(undefined, { month: "short" });
+
+  function dueLabel(due, today) {
+    const diff = Math.round((Date.parse(due) - Date.parse(today)) / 86400000);
+    if (diff < 0) return { text: `${-diff} day${diff === -1 ? "" : "s"} late`, cls: "late" };
+    if (diff === 0) return { text: "Today", cls: "today" };
+    if (diff === 1) return { text: "Tomorrow", cls: "" };
+    return { text: fmtDate(due), cls: "" };
+  }
+
+  function taskRow(t, today, opts = {}) {
+    const due = dueLabel(t.due_on, today);
+    const done = Boolean(t.done_at);
+    return `<li class="job${done ? " done" : ""}">
+      <label class="tick"><input type="checkbox" data-task="${t.id}"${done ? " checked" : ""}>
+        <span class="jobtext"><span class="jobtitle">${esc(t.title)}</span>
+        <span class="jobmeta">${opts.crop ? `<a href="#/crop/${t.crop_id}">${esc(t.crop_name)}</a> · ${esc(t.farm_name)} · ` : ""}<span class="due ${due.cls}">${done ? "Done" : due.text}</span></span></span>
+      </label>
+      ${opts.remove ? `<button class="x" type="button" data-deltask="${t.id}" aria-label="Delete job">×</button>` : ""}
+    </li>`;
+  }
+
+  // Ticking a job: save it, then let the caller refresh.
+  function bindTasks(root, after) {
+    root.querySelectorAll("input[data-task]").forEach((box) => {
+      box.onchange = async () => {
+        box.disabled = true;
+        try {
+          await api(`/tasks/${box.dataset.task}`, { method: "PATCH", body: { done: box.checked } });
+          after();
+        } catch (err) {
+          box.checked = !box.checked;
+          box.disabled = false;
+          toast(err.message);
+        }
+      };
+    });
+    root.querySelectorAll("button[data-deltask]").forEach((b) => {
+      b.onclick = async () => {
+        try {
+          await api(`/tasks/${b.dataset.deltask}`, { method: "DELETE" });
+          after();
+        } catch (err) {
+          toast(err.message);
+        }
+      };
+    });
+  }
+
+  function cashChart(cash) {
+    const max = Math.max(1, ...cash.flatMap((c) => [c.spent, c.revenue]));
+    if (cash.every((c) => !c.spent && !c.revenue)) {
+      return `<p class="note">Add costs and harvests in a crop's ledger and your money for the last 6 months shows here.</p>`;
+    }
+    const W = 320, H = 150, base = 120, top = 14, bw = 16, gap = W / cash.length;
+    const bars = cash
+      .map((c, i) => {
+        const x0 = i * gap + gap / 2;
+        const h = (v) => (v / max) * (base - top);
+        const bar = (v, dx, cls) =>
+          v ? `<rect class="${cls}" x="${x0 + dx}" y="${base - h(v)}" width="${bw}" height="${h(v)}" rx="2"></rect><text class="val" x="${x0 + dx + bw / 2}" y="${base - h(v) - 3}" text-anchor="middle">${short(v)}</text>` : "";
+        return `${bar(c.spent, -bw - 1, "b-spent")}${bar(c.revenue, 1, "b-rev")}<text class="lab" x="${x0}" y="${base + 16}" text-anchor="middle">${esc(monthName(c.month))}</text>`;
+      })
+      .join("");
+    const label = "Money in and out by month: " + cash.map((c) => `${monthName(c.month)} spent ${naira(c.spent)}, earned ${naira(c.revenue)}`).join("; ");
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><line class="axis" x1="0" y1="${base}" x2="${W}" y2="${base}"></line>${bars}</svg>
+      <div class="legend"><span><i class="sw spent"></i>Spent</span><span><i class="sw rev"></i>Earned</span></div>`;
+  }
+
+  function healthChart(weeks) {
+    const total = (w) => w.none + w.mild + w.moderate + w.severe;
+    const max = Math.max(...weeks.map(total));
+    if (!max) return `<p class="note">Your leaf checks over the last 8 weeks will show here, split by how serious each finding was.</p>`;
+    const W = 320, H = 140, base = 112, top = 16, bw = 24, gap = W / weeks.length;
+    const cols = weeks
+      .map((w, i) => {
+        const x = i * gap + (gap - bw) / 2;
+        let y = base;
+        const seg = ["none", "mild", "moderate", "severe"]
+          .map((k) => {
+            if (!w[k]) return "";
+            const h = (w[k] / max) * (base - top);
+            y -= h;
+            return `<rect class="s-${k}" x="${x}" y="${y}" width="${bw}" height="${h}"></rect>`;
+          })
+          .join("");
+        const d = new Date(w.week + "T00:00:00");
+        const lab = d.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+        return `${seg}${total(w) ? `<text class="val" x="${x + bw / 2}" y="${y - 3}" text-anchor="middle">${total(w)}</text>` : ""}<text class="lab sm" x="${x + bw / 2}" y="${base + 14}" text-anchor="middle">${esc(lab)}</text>`;
+      })
+      .join("");
+    const label = "Leaf checks per week: " + weeks.map((w) => `week of ${w.week}: ${total(w)}`).join("; ");
+    return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}"><line class="axis" x1="0" y1="${base}" x2="${W}" y2="${base}"></line>${cols}</svg>
+      <div class="legend"><span><i class="sw s-none"></i>Healthy</span><span><i class="sw s-mild"></i>Mild</span><span><i class="sw s-moderate"></i>Moderate</span><span><i class="sw s-severe"></i>Severe</span></div>`;
+  }
+
+  function barList(rows, valueOf, labelOf, fmt) {
+    const max = Math.max(1, ...rows.map((r) => Math.abs(valueOf(r))));
+    return `<ul class="bars">${rows
+      .map((r) => {
+        const v = valueOf(r);
+        return `<li><span class="bl">${labelOf(r)}</span><span class="track"><span class="fill${v < 0 ? " neg" : ""}" style="width:${Math.max(2, (Math.abs(v) / max) * 100)}%"></span></span><span class="bv">${fmt(v)}</span></li>`;
+      })
+      .join("")}</ul>`;
+  }
+
+  function dashboardHtml(d) {
+    const hour = new Date().getHours();
+    const hello = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
+    const t = d.totals;
+    const attention = [];
+    if (t.overdue) attention.push(`<li class="a-late"><strong>${t.overdue} late job${t.overdue === 1 ? "" : "s"}</strong><span>Open them below and tick them off when done.</span></li>`);
+    for (const r of d.recheck)
+      attention.push(`<li class="a-warn"><strong>Re-check ${esc(r.crop)}</strong><span>${esc(r.farm)}: ${esc(r.condition)} was found ${r.days} days ago. <a href="#/crop/${r.crop_id}">Take a new photo</a>.</span></li>`);
+    for (const o of d.outbreaks)
+      attention.push(`<li class="a-out"><strong>${esc(o.condition)} near ${esc(o.farm)}</strong><span>${o.farms} farms reported it on ${esc(o.crop)} within ${o.within_km} km${o.matches_yours ? ". You have seen it too." : ". Check your own plants."}</span></li>`);
+    for (const w of d.weather)
+      for (const a of w.alerts)
+        attention.push(`<li class="${a.level === "high" ? "a-late" : "a-warn"}"><strong>${esc(a.title)}</strong><span><a href="#/farm/${w.farm_id}">${esc(w.farm)}</a></span></li>`);
+
+    const today = d.tasks.map((x) => taskRow(x, d.today, { crop: true })).join("");
+    const soon = d.upcoming_tasks.map((x) => taskRow(x, d.today, { crop: true })).join("");
+    const profit = t.profit;
+    return `
+      <section class="today" aria-label="Today">
+        <p class="eyebrow">${esc(new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" }))}</p>
+        <h2>${hello}, ${esc((state.user?.name || "").split(" ")[0] || "farmer")}</h2>
+        <div class="tiles">
+          <div class="tile"><b>${t.open_tasks}</b><span>open job${t.open_tasks === 1 ? "" : "s"}</span></div>
+          <div class="tile${t.overdue ? " warn" : ""}"><b>${t.overdue}</b><span>late</span></div>
+          <div class="tile"><b>${t.crops}</b><span>crop${t.crops === 1 ? "" : "s"} on ${t.farms} farm${t.farms === 1 ? "" : "s"}</span></div>
+          <div class="tile${profit < 0 ? " warn" : ""}"><b>${profit < 0 ? "-" : ""}₦${short(Math.abs(profit))}</b><span>${profit < 0 ? "loss" : "profit"} so far</span></div>
+        </div>
+        ${attention.length ? `<h3 class="sec">Needs your attention</h3><ul class="attn">${attention.join("")}</ul>` : ""}
+        <h3 class="sec">Jobs for today</h3>
+        ${today ? `<ul class="jobs" id="todayjobs">${today}</ul>` : `<p class="note">Nothing due. Jobs from your treatment plans appear here when they are due.</p>`}
+        ${soon ? `<h3 class="sec">Coming up</h3><ul class="jobs">${soon}</ul>` : ""}
+        <details class="addbox insights" open>
+          <summary>Money and crop health</summary>
+          <div class="panel">
+            <h4>Money in and out, last 6 months</h4>${cashChart(d.cash)}
+            ${d.categories.length ? `<h4>Where the money went</h4>${barList(d.categories, (r) => r.amount, (r) => esc(r.category), naira)}` : ""}
+            ${d.crop_profit.length ? `<h4>Profit by crop</h4>${barList(d.crop_profit, (r) => r.profit, (r) => `<a href="#/crop/${r.crop_id}">${esc(r.crop)}</a>`, (v) => (v < 0 ? "-" : "") + naira(Math.abs(v)))}` : ""}
+            <h4>Leaf checks, last 8 weeks</h4>${healthChart(d.weeks)}
+          </div>
+        </details>
+      </section>`;
+  }
+
+  async function loadOutbreaks(farmId) {
+    const box = document.getElementById("outbreaks");
+    if (!box) return;
+    try {
+      const { outbreaks, located } = await api(`/farms/${farmId}/outbreaks`);
+      if (!located) return;
+      if (!outbreaks.length) {
+        box.innerHTML = `<p class="note" style="margin:0 0 14px">No clusters of disease reports near this farm in the last 3 weeks.</p>`;
+        return;
+      }
+      box.innerHTML = `<section class="panel outbreak"><h3>Reported near you</h3>
+        <p class="note" style="margin:2px 0 10px">Anonymous reports from other farmers in the last 3 weeks.</p>
+        <ul class="attn">${outbreaks
+          .map((o) => `<li class="a-out"><strong>${esc(o.condition)} on ${esc(o.crop)}</strong><span>${o.farms} farms within ${o.within_km} km, last report ${esc(fmtDate(o.last_seen))}.${o.matches_yours ? " You have seen it too." : " Look closely at your own plants."}</span></li>`)
+          .join("")}</ul></section>`;
+    } catch {
+      box.innerHTML = "";
+    }
+  }
+
+  async function loadDashboard(box) {
+    try {
+      const d = await api("/dashboard?today=" + localISO());
+      if (!d.totals.farms) { box.innerHTML = ""; return; }
+      box.innerHTML = dashboardHtml(d);
+      bindTasks(box, () => loadDashboard(box));
+    } catch (err) {
+      if (!err.offline) box.innerHTML = "";
+    }
+  }
+
   // ---------- views ----------
   function viewAuth() {
     const login = state.authMode === "login";
@@ -212,6 +424,7 @@
     try {
       const { farms } = await api("/farms");
       app.innerHTML = shell(`
+        <div id="dash"></div>
         <div class="head"><div><h2>Your farms</h2><p class="sub">Pick a farm to see its crops.</p></div></div>
         ${
           farms.length
@@ -237,8 +450,59 @@
               <button class="btn" type="submit">Save farm</button>
             </form>
           </div>
+        </details>
+        <details class="addbox privacy">
+          <summary>Privacy and data</summary>
+          <div class="panel">
+            <p style="margin:0 0 12px">Your farms, costs, harvests and leaf photos are stored in your account. Photos are also sent to an AI service to get each diagnosis. You can download your data or delete your account at any time.</p>
+            <label class="check"><input type="checkbox" id="sharebox" checked>
+              <span>Share my disease checks anonymously with nearby farmers<small>Only the disease name, crop and a rough distance are used, and only when at least 2 different farmers report the same thing. Your name and farm are never shown.</small></span></label>
+            <button class="btn ghost small" id="exportbtn" type="button">Download my data</button>
+            <form class="stack" id="delform" style="margin-top:16px">
+              <label class="field">Delete my account<small>This removes everything and cannot be undone. Enter your password to confirm.</small>
+                <input name="password" type="password" autocomplete="current-password" required></label>
+              <button class="btn danger" type="submit">Delete account and all data</button>
+            </form>
+          </div>
         </details>`);
       bindShell();
+      loadDashboard(document.getElementById("dash"));
+
+      const share = document.getElementById("sharebox");
+      api("/auth/me").then(({ user }) => { share.checked = user.share_signals !== false; }).catch(() => {});
+      share.onchange = async () => {
+        try {
+          await api("/auth/signals", { method: "PATCH", body: { share: share.checked } });
+          toast(share.checked ? "Your checks will help nearby farmers." : "Your checks are no longer shared.");
+        } catch (err) {
+          share.checked = !share.checked;
+          toast(err.message);
+        }
+      };
+
+      document.getElementById("exportbtn").onclick = async () => {
+        try {
+          const data = await api("/auth/export");
+          downloadFile("agrilens-my-data.json", "application/json", JSON.stringify(data, null, 2));
+        } catch (err) {
+          toast(err.message);
+        }
+      };
+      const delForm = document.getElementById("delform");
+      delForm.onsubmit = async (e) => {
+        e.preventDefault();
+        showError(delForm, "");
+        if (!confirm("Delete your account and all your data? This cannot be undone.")) return;
+        try {
+          await api("/auth/account", { method: "DELETE", body: { password: delForm.password.value } });
+          await queueClearUser();
+          signOut();
+          toast("Your account and all your data were deleted.");
+        } catch (err) {
+          showError(delForm, err.message);
+        }
+      };
+
       const form = document.getElementById("farmform");
       form.onsubmit = async (e) => {
         e.preventDefault();
@@ -273,9 +537,13 @@
         `
         <div class="head">
           <div><h2>${esc(farm.name)}</h2><p class="sub">${esc(farm.location || "No location")}${farm.size_hectares ? " · " + esc(farm.size_hectares) + " ha" : ""}${farmMoney}</p></div>
-          <button class="btn ghost small" id="delfarm">Delete farm</button>
+          <div class="headbtns">
+            <a class="btn ghost small" href="#/farm/${farm.id}/report">Farm record</a>
+            <button class="btn ghost small" id="delfarm">Delete farm</button>
+          </div>
         </div>
         <div id="weather"></div>
+        <div id="outbreaks"></div>
         ${
           crops.length
             ? `<ul class="list">${crops
@@ -283,7 +551,7 @@
                   (c) => `<li><a class="item" href="#/crop/${c.id}">
                     <div><h3>${esc(c.name)}${c.variety ? " (" + esc(c.variety) + ")" : ""}</h3>
                     <div class="meta">${c.planted_on ? "Planted " + esc(fmtDate(c.planted_on)) + " · " : ""}${c.diagnosis_count} check${c.diagnosis_count === 1 ? "" : "s"}${c.spent || c.revenue ? " · " + (c.revenue - c.spent >= 0 ? "Profit " : "Loss ") + naira(Math.abs(c.revenue - c.spent)) : ""}</div>
-                    ${recheckDue(c) ? `<span class="chip moderate">Re-check due</span>` : ""}</div>
+                    ${recheckDue(c) ? `<span class="chip moderate">Re-check due</span>` : ""}${c.tasks_due ? `<span class="chip conf">${c.tasks_due} task${c.tasks_due === 1 ? "" : "s"} due</span>` : ""}</div>
                     <span class="go">Open</span></a></li>`
                 )
                 .join("")}</ul>`
@@ -298,7 +566,7 @@
                 <label class="field">Variety<input name="variety" placeholder="Optional"></label>
               </div>
               <div class="row2">
-                <label class="field">Planted on<input name="planted_on" type="date"></label>
+                <label class="field">Planted on<small>Used for the crop calendar</small><input name="planted_on" type="date"></label>
                 <label class="field">Expected harvest<input name="expected_harvest" type="date"></label>
               </div>
               <label class="field">Notes<textarea name="notes" rows="2" placeholder="Soil, fertiliser used, anything worth remembering"></textarea></label>
@@ -311,6 +579,7 @@
       bindShell();
 
       loadWeather(id);
+      loadOutbreaks(id);
       document.getElementById("delfarm").onclick = async () => {
         if (!confirm(`Delete ${farm.name} and all its crops and checks?`)) return;
         await api(`/farms/${id}`, { method: "DELETE" });
@@ -347,13 +616,20 @@
       The last check found ${esc(latest.condition)}. A photo in a week shows whether the treatment is working.</div>`;
   }
 
-  function diagnosisCard(d, prev) {
+  function diagnosisCard(d, prev, cropName) {
     const treat = listItems(d.treatment);
     const prevent = listItems(d.prevention);
     const sev = ["none", "mild", "moderate", "severe"].includes(d.severity) ? d.severity : "none";
     const sevLabel = { none: "No damage", mild: "Mild", moderate: "Moderate", severe: "Severe" }[sev];
     const progress = { improving: ["none", "Improving"], same: ["mild", "No change"], worse: ["severe", "Getting worse"] }[d.progress];
     const compare = Boolean(progress && prev);
+    // WhatsApp is how many farmers share advice, so make that one tap.
+    const shareText =
+      `AgriLens check${cropName ? " for " + cropName : ""}: ${d.condition} (${sevLabel.toLowerCase()}).` +
+      (d.summary ? `\n${d.summary}` : "") +
+      (treat.length ? `\n\nWhat to do:\n${treat.map((t) => "- " + t).join("\n")}` : "") +
+      `\n\n${location.origin}`;
+    const shareHref = "https://wa.me/?text=" + encodeURIComponent(shareText);
     return `
       <article class="diag" data-id="${d.id}">
         <div class="top${compare ? " solo" : ""}">
@@ -363,6 +639,7 @@
             <div class="chips">
               <span class="chip ${sev}">${sevLabel}</span>
               ${progress ? `<span class="chip ${progress[0]}">${progress[1]}</span>` : ""}
+              ${d.spreads === true ? `<span class="chip moderate">Can spread</span>` : ""}
               <span class="chip conf">${esc(d.confidence || "low")} confidence</span>
             </div>
             <p class="when" style="margin-top:8px">${esc(fmtDate(d.created_at))}</p>
@@ -379,8 +656,10 @@
           }
           ${d.progress_note ? `<p class="progress">${esc(d.progress_note)}</p>` : ""}
           ${d.summary ? `<p>${esc(d.summary)}</p>` : ""}
+          ${listItems(d.alternatives).length ? `<p class="alts"><strong>Could also be:</strong> ${listItems(d.alternatives).map(esc).join("; ")}</p>` : ""}
           ${treat.length ? `<div><h4>What to do</h4><ul>${treat.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
           ${prevent.length ? `<div><h4>How to prevent it</h4><ul>${prevent.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>` : ""}
+          <div><a class="btn ghost small" href="${shareHref}" target="_blank" rel="noopener">Share on WhatsApp</a></div>
         </div>
       </article>`;
   }
@@ -404,6 +683,14 @@
     bindShell();
     try {
       const { crop, diagnoses } = await api(`/crops/${id}/diagnoses`);
+      // Right after a check: tell the farmer about the new jobs and any nearby cases.
+      const flash = state.flash && String(state.flash.cropId) === String(id) ? state.flash : null;
+      state.flash = null;
+      const flashBanner = flash
+        ? `<div class="banner due" role="status">${
+            flash.nearby ? `<strong>${flash.nearby.farms} other farms within ${flash.nearby.within_km} km reported this too</strong>It may be spreading in your area. Look at nearby fields and tell your extension officer. ` : ""
+          }${flash.jobs ? `<strong>${flash.jobs} job${flash.jobs === 1 ? "" : "s"} added to your plan</strong>Tick them off below as you do them.` : ""}</div>`
+        : "";
       app.innerHTML = shell(
         `
         <div class="head">
@@ -412,6 +699,7 @@
           <button class="btn ghost small" id="delcrop">Delete crop</button>
         </div>
         ${crop.notes ? `<p class="note" style="margin:-6px 0 14px">${esc(crop.notes)}</p>` : ""}
+        ${flashBanner}
         ${recheckBanner(diagnoses[0])}
 
         <form id="scanform">
@@ -424,17 +712,28 @@
         </form>
         <p class="note">Results are written in <span id="langnote">${esc(currentLanguage())}</span>. Change this at the top of the page. AgriLens gives guidance, not a lab result. For severe or spreading damage, show the plant to your local extension officer.</p>
 
+        <p class="note" id="usage" style="margin-top:-4px"></p>
+        <div id="pending"></div>
+
+        <div id="tasks"></div>
+
+        <div id="calendar"></div>
+
         <div id="ledger"></div>
 
         <h2 style="margin-top:34px;font-size:1.3rem">Past checks</h2>
         <div class="history" id="history">
-          ${diagnoses.length ? diagnoses.map((d, i) => diagnosisCard(d, diagnoses[i + 1])).join("") : `<div class="empty"><strong>No checks yet</strong>Your first result will show up here.</div>`}
+          ${diagnoses.length ? diagnoses.map((d, i) => diagnosisCard(d, diagnoses[i + 1], crop.name)).join("") : `<div class="empty"><strong>No checks yet</strong>Your first result will show up here.</div>`}
         </div>`,
         `<a href="#/">Farms</a> / <a href="#/farm/${crop.farm_id}">Back to farm</a> / ${esc(crop.name)}`
       );
       bindShell();
       loadImages(document.getElementById("history"));
       renderLedger(id);
+      renderCalendar(id);
+      renderTasks(id);
+      renderPending(id);
+      renderUsage();
 
       document.getElementById("delcrop").onclick = async () => {
         if (!confirm(`Delete ${crop.name} and its checks?`)) return;
@@ -484,13 +783,44 @@
         btn.disabled = true;
         btn.textContent = "Examining leaf…";
         finder.classList.add("scanning");
+        // No connection: keep the photo on this phone and send it when the signal is back.
+        const saveForLater = async () => {
+          await queueAdd({
+            cropId: Number(id),
+            userId: state.user.id,
+            blob: chosen,
+            name: chosen.name || "leaf.jpg",
+            queuedAt: Date.now(),
+            attempts: 0,
+          });
+          chosen = null;
+          photo.value = "";
+          finder.querySelector("img.preview")?.remove();
+          finder.classList.remove("has-photo", "scanning");
+          hint.style.display = "";
+          btn.textContent = "Check this leaf";
+          btn.disabled = true;
+          toast("No connection. The photo is saved on your phone and will be checked when you are back online.");
+          renderPending(id);
+        };
+
         try {
+          if (!navigator.onLine) throw Object.assign(new Error("offline"), { offline: true });
           const fd = new FormData();
           fd.append("photo", chosen, chosen.name || "leaf.jpg");
-          await api(`/crops/${id}/diagnose`, { method: "POST", body: fd });
+          const out = await api(`/crops/${id}/diagnose`, { method: "POST", body: fd });
+          state.flash = { cropId: id, jobs: (out.tasks || []).length, nearby: out.nearby };
           viewCrop(id);
         } catch (err) {
           finder.classList.remove("scanning");
+          if (err.offline) {
+            try {
+              await saveForLater();
+              return;
+            } catch {
+              err.message = "No internet connection, and this phone could not save the photo. Try again when you are online.";
+            }
+          }
           btn.disabled = false;
           btn.textContent = "Check this leaf";
           showError(form, err.message);
@@ -499,6 +829,33 @@
     } catch (err) {
       app.innerHTML = shell(`<div class="msg err">${esc(err.message)}</div>`, `<a href="#/">Farms</a>`);
       bindShell();
+    }
+  }
+
+  // ---------- jobs for one crop ----------
+  async function renderTasks(cropId) {
+    const box = document.getElementById("tasks");
+    if (!box) return;
+    try {
+      const { tasks, today } = await api(`/crops/${cropId}/tasks?today=${localISO()}`);
+      const dflt = localISO(new Date(Date.now() + 86400000));
+      box.innerHTML = `<section class="panel plan"><h3>Your plan</h3>
+        ${tasks.length ? `<ul class="jobs">${tasks.map((t) => taskRow(t, today, { remove: true })).join("")}</ul>` : `<p class="note" style="margin:4px 0 10px">No jobs yet. After a check, the treatment steps become dated jobs here.</p>`}
+        <form class="addjob" id="addjob"><input name="title" placeholder="Add a job, like spray or weed" maxlength="200" required aria-label="Job"><input name="due_on" type="date" value="${dflt}" required aria-label="Due date"><button class="btn small" type="submit">Add</button></form>
+      </section>`;
+      bindTasks(box, () => renderTasks(cropId));
+      const form = box.querySelector("#addjob");
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        try {
+          await api(`/crops/${cropId}/tasks`, { method: "POST", body: Object.fromEntries(new FormData(form)) });
+          renderTasks(cropId);
+        } catch (err) {
+          toast(err.message);
+        }
+      };
+    } catch {
+      box.innerHTML = "";
     }
   }
 
@@ -621,6 +978,337 @@
     });
   }
 
+  // ---------- daily check allowance ----------
+  async function renderUsage() {
+    const el = document.getElementById("usage");
+    if (!el) return;
+    try {
+      const u = await api("/usage");
+      if (!document.getElementById("usage")) return;
+      el.textContent =
+        u.remaining === 0
+          ? `You have used all ${u.limit} checks for today. Each one frees up again 24 hours after it was used.`
+          : `${u.remaining} of ${u.limit} checks left today.`;
+    } catch {
+      el.textContent = "";
+    }
+  }
+
+  // ---------- crop calendar ----------
+  async function renderCalendar(cropId) {
+    const box = document.getElementById("calendar");
+    if (!box) return;
+    let cal;
+    try {
+      cal = (await api(`/crops/${cropId}/calendar`)).calendar;
+    } catch {
+      box.innerHTML = "";
+      return;
+    }
+    if (!document.getElementById("calendar")) return;
+
+    const dateForm = (open, label) => `
+      <details class="addbox"${open ? " open" : ""}>
+        <summary>${label}</summary>
+        <div class="panel">
+          <form class="stack" id="plantform">
+            <label class="field">Planting date<input name="planted_on" type="date" required></label>
+            <button class="btn" type="submit">Save date</button>
+          </form>
+        </div>
+      </details>`;
+    const bindDateForm = () => {
+      const form = box.querySelector("#plantform");
+      if (!form) return;
+      form.onsubmit = async (e) => {
+        e.preventDefault();
+        showError(form, "");
+        try {
+          await api(`/crops/${cropId}`, { method: "PATCH", body: { planted_on: form.planted_on.value } });
+          viewCrop(cropId);
+        } catch (err) {
+          showError(form, err.message);
+        }
+      };
+    };
+    const note = `<p class="note" style="margin:0">Typical timings for common varieties in Nigeria. Your variety, soil and rainfall can change them, so follow your extension officer's advice if it differs.</p>`;
+
+    if (!cal.known) {
+      box.innerHTML = `<section class="cal"><h2>Crop calendar</h2><p class="note" style="margin:0">${esc(cal.reason)}</p></section>`;
+      return;
+    }
+    if (!cal.hasDate) {
+      box.innerHTML = `<section class="cal"><h2>Crop calendar</h2>
+        <p style="margin:0">Add the planting date to see what to do each week for ${esc(cal.label.toLowerCase())}, and when to expect harvest.</p>
+        ${dateForm(true, "Set planting date")}</section>`;
+      bindDateForm();
+      return;
+    }
+
+    const taskList = (items) =>
+      `<ul class="tasks">${items
+        .map(
+          (t) => `<li><div><strong>${esc(t.title)}</strong><span class="meta">${esc(t.detail)}</span></div>
+            <time datetime="${esc(t.date)}">${esc(fmtDate(t.date))}</time></li>`
+        )
+        .join("")}</ul>`;
+    const g = cal.groups;
+    const doNow = [...g.recent, ...g.now];
+    const h = cal.harvest;
+    const harvestLine =
+      h.state === "open"
+        ? `<span class="chip none">Harvest window is open</span> until ${esc(fmtDate(h.toDate))}`
+        : h.state === "past"
+          ? `Past the typical harvest window (${esc(fmtDate(h.fromDate))} to ${esc(fmtDate(h.toDate))}). If the crop is still in the field, check whether it is ready.`
+          : `Harvest window: ${esc(fmtDate(h.fromDate))} to ${esc(fmtDate(h.toDate))}`;
+
+    box.innerHTML = `
+      <section class="cal" aria-label="Crop calendar">
+        <h2>Crop calendar</h2>
+        ${
+          cal.started
+            ? `<div><strong>${esc(cal.stage)}</strong>
+                <span class="meta"> · Week ${cal.weekNow + 1} of about ${h.toWeek}</span>
+                <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${cal.progress}" aria-label="Progress to the end of the harvest window">
+                  <span class="fill" style="width:${Math.max(3, cal.progress)}%"></span></div></div>`
+            : `<p style="margin:0">Planting date is ${esc(fmtDate(cal.plantedOn))}. Here is what the first weeks look like.</p>`
+        }
+        <p style="margin:0">${harvestLine}</p>
+        ${doNow.length ? `<div><h3>Do now</h3>${taskList(doNow)}</div>` : cal.started ? `<p class="note" style="margin:0">No tasks due this week.</p>` : ""}
+        ${g.soon.length ? `<div><h3>Coming up</h3>${taskList(g.soon)}</div>` : ""}
+        ${note}
+        ${dateForm(false, "Change planting date")}
+      </section>`;
+    bindDateForm();
+  }
+
+  // ---------- farm record (print or save as PDF, and CSV) ----------
+  const csvCell = (v) => {
+    let s = String(v ?? "");
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // stops spreadsheets from running text as a formula
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+
+  function recordToCsv(r) {
+    const rows = [["Farm", "Crop", "Record", "Date", "Item", "Amount (NGN)", "Quantity", "Unit", "Note"]];
+    for (const c of r.crops) {
+      const crop = c.crop.name + (c.crop.variety ? ` (${c.crop.variety})` : "");
+      for (const e of c.expenses) rows.push([r.farm.name, crop, "Cost", e.spent_on, e.category, e.amount, "", "", e.note || ""]);
+      for (const h of c.harvests) rows.push([r.farm.name, crop, "Harvest", h.harvested_on, "Harvest and sales", h.revenue, h.quantity, h.unit, h.note || ""]);
+      for (const k of c.checks) {
+        const note = `Severity: ${k.severity}${k.progress ? "; progress: " + k.progress : ""}`;
+        rows.push([r.farm.name, crop, "AI check", k.created_at.slice(0, 10), k.condition, "", "", "", note]);
+      }
+    }
+    return "﻿" + rows.map((row) => row.map(csvCell).join(",")).join("\r\n");
+  }
+
+  function reportHtml(r) {
+    const money = (n) => naira(n);
+    const result = (n) => `${n >= 0 ? "Profit" : "Loss"} ${naira(Math.abs(n))}`;
+    const table = (head, rows) =>
+      `<div class="table-wrap"><table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead>
+       <tbody>${rows.map((row) => `<tr>${row.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+    return `
+      <section class="report">
+        <div class="noprint actions">
+          <button class="btn" id="print">Print or save as PDF</button>
+          <button class="btn ghost" id="csv">Download CSV</button>
+        </div>
+        <article class="sheet">
+          <h1>Farm record</h1>
+          <p class="sub">${esc(r.farm.name)} · ${esc(r.farm.owner)}${r.farm.location ? " · " + esc(r.farm.location) : ""}${r.farm.size_hectares ? " · " + esc(r.farm.size_hectares) + " ha" : ""}</p>
+          <p class="sub">Prepared on ${esc(fmtDate(r.generated_at))}</p>
+          ${table(
+            ["Total spent", "Total sales", "Result", "AI checks"],
+            [[money(r.totals.spent), money(r.totals.revenue), `<strong>${result(r.totals.profit)}</strong>`, String(r.totals.checks)]]
+          )}
+          ${
+            r.crops.length
+              ? r.crops
+                  .map(
+                    (c) => `
+            <section class="crop-sec">
+              <h2>${esc(c.crop.name)}${c.crop.variety ? " (" + esc(c.crop.variety) + ")" : ""}</h2>
+              <p class="sub">${c.crop.planted_on ? "Planted " + esc(fmtDate(c.crop.planted_on)) : "Planting date not recorded"} · Spent ${money(c.spent)} · Sales ${money(c.revenue)} · ${result(c.profit)}</p>
+              ${c.expenses.length ? `<h3>Costs</h3>${table(["Date", "What for", "Note", "Amount"], c.expenses.map((e) => [esc(fmtDate(e.spent_on)), esc(e.category), esc(e.note || ""), money(e.amount)]))}` : ""}
+              ${c.harvests.length ? `<h3>Harvests and sales</h3>${table(["Date", "Harvested", "Note", "Sales"], c.harvests.map((h) => [esc(fmtDate(h.harvested_on)), esc(h.quantity + " " + h.unit), esc(h.note || ""), money(h.revenue)]))}` : ""}
+              ${c.checks.length ? `<h3>Plant health checks</h3>${table(["Date", "Finding", "Severity", "Progress"], c.checks.map((k) => [esc(fmtDate(k.created_at)), esc(k.condition), esc(k.severity), esc(k.progress || "")]))}` : ""}
+              ${!c.expenses.length && !c.harvests.length && !c.checks.length ? `<p class="note">Nothing recorded for this crop yet.</p>` : ""}
+            </section>`
+                  )
+                  .join("")
+              : `<p class="note">No crops recorded on this farm yet.</p>`
+          }
+          <p class="fine">Prepared with AgriLens from figures entered by the farmer. Plant health checks come from an AI tool and are guidance, not laboratory results.</p>
+        </article>
+      </section>`;
+  }
+
+  async function viewReport(id) {
+    app.innerHTML = shell(`<p>Preparing the report…</p>`);
+    bindShell();
+    try {
+      const r = await api(`/farms/${id}/report`);
+      app.innerHTML = shell(
+        reportHtml(r),
+        `<a href="#/">Farms</a> / <a href="#/farm/${r.farm.id}">${esc(r.farm.name)}</a> / Farm record`
+      );
+      bindShell();
+      document.getElementById("print").onclick = () => window.print();
+      document.getElementById("csv").onclick = () =>
+        downloadFile(`agrilens-${slug(r.farm.name)}-record.csv`, "text/csv;charset=utf-8", recordToCsv(r));
+    } catch (err) {
+      app.innerHTML = shell(`<div class="msg err">${esc(err.message)}</div>`, `<a href="#/">Farms</a>`);
+      bindShell();
+    }
+  }
+
+  // ---------- small messages ----------
+  function showWaking(on) {
+    let el = document.getElementById("waking");
+    if (!on) { if (el) el.remove(); return; }
+    if (el) return;
+    el = document.createElement("div");
+    el.id = "waking";
+    el.className = "banner";
+    el.textContent = "Waking up the server. This can take up to a minute the first time. Please wait...";
+    const app = document.getElementById("app");
+    app.parentNode.insertBefore(el, app);
+  }
+
+  function toast(message) {
+    let el = document.getElementById("toast");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "toast";
+      el.setAttribute("role", "status");
+      document.body.appendChild(el);
+    }
+    el.textContent = message;
+    el.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => el.classList.remove("show"), 7000);
+  }
+
+  function downloadFile(filename, mime, text) {
+    const url = URL.createObjectURL(new Blob([text], { type: mime }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
+  const slug = (s) => String(s || "farm").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "farm";
+
+  // ---------- offline photo queue ----------
+  // Photos taken without a connection are kept on the phone (IndexedDB) and sent later.
+  function openQueue() {
+    return new Promise((resolve, reject) => {
+      if (!window.indexedDB) return reject(new Error("Saving on this device is not supported"));
+      const req = indexedDB.open("agrilens-offline", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("photos", { keyPath: "id", autoIncrement: true });
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function queueRun(mode, fn) {
+    const db = await openQueue();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction("photos", mode);
+      const request = fn(tx.objectStore("photos"));
+      tx.oncomplete = () => {
+        db.close();
+        resolve(request ? request.result : undefined);
+      };
+      tx.onerror = tx.onabort = () => {
+        db.close();
+        reject(tx.error);
+      };
+    });
+  }
+
+  const queueAdd = (item) => queueRun("readwrite", (s) => s.add(item));
+  const queueAll = () => queueRun("readonly", (s) => s.getAll());
+  const queueRemove = (id) => queueRun("readwrite", (s) => s.delete(id));
+  const queuePut = (item) => queueRun("readwrite", (s) => s.put(item));
+
+  async function queueForUser() {
+    const all = await queueAll().catch(() => []);
+    return all.filter((i) => i.userId === state.user?.id).sort((a, b) => a.id - b.id);
+  }
+
+  async function queueClearUser() {
+    for (const item of await queueForUser()) await queueRemove(item.id).catch(() => {});
+  }
+
+  let processing = false;
+  async function processQueue() {
+    if (processing || !state.token || !navigator.onLine) return 0;
+    processing = true;
+    let done = 0;
+    const touched = new Set();
+    try {
+      for (const item of await queueForUser()) {
+        try {
+          const fd = new FormData();
+          fd.append("photo", item.blob, item.name || "leaf.jpg");
+          await api(`/crops/${item.cropId}/diagnose`, { method: "POST", body: fd });
+          await queueRemove(item.id);
+          done += 1;
+          touched.add(String(item.cropId));
+        } catch (err) {
+          if (err.offline || err.status === 401) break; // still offline, or signed out: try later
+          if (err.status === 429) {
+            toast(err.message);
+            break; // daily limit reached: keep the photos for tomorrow
+          }
+          if (err.status === 404 || err.status === 400) {
+            await queueRemove(item.id); // the crop is gone or the photo is unusable, so it can never succeed
+            continue;
+          }
+          item.attempts = (item.attempts || 0) + 1;
+          if (item.attempts >= 3) await queueRemove(item.id);
+          else await queuePut(item);
+          break; // server trouble: stop and try again later
+        }
+      }
+    } catch {
+      /* the device cannot store photos: nothing to do */
+    } finally {
+      processing = false;
+    }
+    if (done) {
+      toast(`${done} saved photo${done === 1 ? " was" : "s were"} checked.`);
+      const m = location.hash.match(/^#\/crop\/(\d+)$/);
+      if (m && touched.has(m[1])) viewCrop(m[1]);
+    }
+    return done;
+  }
+
+  async function renderPending(cropId) {
+    const box = document.getElementById("pending");
+    if (!box) return;
+    const items = (await queueForUser().catch(() => [])).filter((i) => String(i.cropId) === String(cropId));
+    if (!items.length) {
+      box.innerHTML = "";
+      return;
+    }
+    box.innerHTML = `<div class="banner" role="status"><strong>${items.length} photo${items.length === 1 ? "" : "s"} waiting</strong>
+      Saved on this phone. ${items.length === 1 ? "It" : "They"} will be checked automatically when you are back online.
+      <button class="linkish" id="syncnow">Check now</button></div>`;
+    document.getElementById("syncnow").onclick = async () => {
+      if (!navigator.onLine) return toast("Still no connection. The photos are safe on this phone.");
+      const n = await processQueue();
+      if (!n) renderPending(cropId);
+    };
+  }
+
   // ---------- photo compression ----------
   async function loadBitmap(file) {
     if (window.createImageBitmap) {
@@ -707,15 +1395,22 @@
   // ---------- router ----------
   function render() {
     if (!state.token) return viewAuth();
+    processQueue(); // send any photos saved while offline
     const hash = location.hash || "#/";
     let m;
+    if ((m = hash.match(/^#\/farm\/(\d+)\/report$/))) return viewReport(m[1]);
     if ((m = hash.match(/^#\/farm\/(\d+)$/))) return viewFarm(m[1]);
     if ((m = hash.match(/^#\/crop\/(\d+)$/))) return viewCrop(m[1]);
     return viewFarms();
   }
 
   window.addEventListener("hashchange", render);
+  window.addEventListener("online", () => {
+    if (state.token) processQueue();
+  });
   render();
+  // Wake the server early, while the person is still looking at the screen.
+  fetch("/api/health").catch(() => {});
 
   // Makes the app installable and keeps its pages available offline.
   if ("serviceWorker" in navigator) {
